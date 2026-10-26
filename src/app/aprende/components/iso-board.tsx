@@ -91,6 +91,60 @@ function IsoSolid({ box, k, base, className }: { box: Box; k: Rotation; base: nu
 
 const highestPoint = (boxes: Box[]) => Math.max(...boxes.map((b) => (b.z ?? 0) + b.h));
 
+function Minimap({
+  rotation,
+  full,
+  view,
+  zoomed,
+  selected,
+  onCenter,
+}: {
+  rotation: Rotation;
+  full: { x: number; y: number; w: number; h: number };
+  view: { x: number; y: number; w: number; h: number };
+  zoomed: boolean;
+  selected: string | null;
+  onCenter: (x: number, y: number) => void;
+}) {
+  const flat = (r: { x: number; y: number; w: number; d: number }) => {
+    const q = rotateRect(r, rotation);
+    return poly([project(q.x, q.y, 0), project(q.x + q.w, q.y, 0), project(q.x + q.w, q.y + q.d, 0), project(q.x, q.y + q.d, 0)]);
+  };
+  // La flecha apunta hacia el borde de los puertos traseros (el "norte" de la placa).
+  const [nx, ny] = rotate(0, BOARD.depth / 2, rotation);
+  const [cx, cy] = rotate(BOARD.width / 2, BOARD.depth / 2, rotation);
+  const [ax, ay] = project(nx, ny, 0);
+  const [bx, by] = project(cx, cy, 0);
+  const angle = (Math.atan2(ay - by, ax - bx) * 180) / Math.PI + 90;
+
+  return (
+    <div className="ap-minimap">
+      <svg
+        viewBox={`${full.x} ${full.y} ${full.w} ${full.h}`}
+        aria-label="Minimapa: toca para centrar la vista"
+        role="img"
+        onClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          onCenter(full.x + ((event.clientX - rect.left) / rect.width) * full.w, full.y + ((event.clientY - rect.top) / rect.height) * full.h);
+        }}
+      >
+        <polygon points={flat({ x: 0, y: 0, w: BOARD.width, d: BOARD.depth })} className="ap-minimap-board" />
+        {parts.map((part) =>
+          part.boxes
+            .filter((box) => !box.z)
+            .map((box, i) => (
+              <polygon key={`${part.id}-${i}`} points={flat(box)} className={`ap-minimap-part${part.id === selected ? " is-selected" : ""}`} />
+            )),
+        )}
+        {zoomed && <rect x={view.x} y={view.y} width={view.w} height={view.h} className="ap-minimap-view" />}
+      </svg>
+      <svg className="ap-minimap-compass" viewBox="-10 -10 20 20" aria-hidden style={{ transform: `rotate(${angle}deg)` }}>
+        <path d="M0 -8 4 4 0 1.5 -4 4Z" />
+      </svg>
+    </div>
+  );
+}
+
 export type IsoBoardProps = {
   selected?: string | null;
   onSelectedChange?: (id: string | null) => void;
@@ -222,16 +276,16 @@ export default function IsoBoard({
 
   const activePart = parts.find((part) => part.id === selected);
 
-  const clampPan = (next: Point): Point => {
-    const limitX = (full.w - full.w / zoom) / 2;
-    const limitY = (full.h - full.h / zoom) / 2;
+  const clampPan = (next: Point, scale = zoom): Point => {
+    const limitX = (full.w - full.w / scale) / 2;
+    const limitY = (full.h - full.h / scale) / 2;
     return [Math.max(-limitX, Math.min(limitX, next[0])), Math.max(-limitY, Math.min(limitY, next[1]))];
   };
 
   const setZoom = (index: number) => {
     const nextIndex = Math.max(0, Math.min(ZOOMS.length - 1, index));
     setZoomIndex(nextIndex);
-    if (nextIndex === 0) setPan([0, 0]);
+    setPan((current) => (nextIndex === 0 ? [0, 0] : clampPan(current, ZOOMS[nextIndex])));
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -262,7 +316,7 @@ export default function IsoBoard({
     selected && (selected === from || selected === to) ? "ap-flow is-active" : "ap-flow";
 
   return (
-    <div className={`ap-stage ${className ?? ""}`}>
+    <div className={`ap-stage ap-stage-board ${className ?? ""}`}>
       <div
         ref={frameRef}
         className={`ap-board-frame${zoomIndex > 0 ? " is-pannable" : ""}`}
@@ -361,6 +415,18 @@ export default function IsoBoard({
           })}
         </div>
       </div>
+
+      <Minimap
+        rotation={rotation}
+        full={full}
+        view={view}
+        zoomed={zoomIndex > 0}
+        selected={selected}
+        onCenter={(x, y) => {
+          if (zoomIndex === 0) setZoom(1);
+          setPan(clampPan([x - (full.x + full.w / 2), y - (full.y + full.h / 2)], zoomIndex === 0 ? ZOOMS[1] : zoom));
+        }}
+      />
 
       <div className="ap-toolbar" role="toolbar" aria-label="Controles de la placa">
         <button type="button" className="ap-tool" onClick={() => setRotation(((rotation + 3) % 4) as Rotation)} aria-label="Girar a la izquierda">

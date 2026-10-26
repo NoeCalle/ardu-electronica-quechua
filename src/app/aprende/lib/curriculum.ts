@@ -12,11 +12,40 @@ export type LessonSection = {
   body: string[];
 };
 
+export type Thumb =
+  | "board"
+  | "energy"
+  | "ohm"
+  | "series"
+  | "heat"
+  | "resistor"
+  | "capacitor"
+  | "led"
+  | "transistor"
+  | "signal"
+  | "gate"
+  | "mcu"
+  | "arduino"
+  | "blink"
+  | "button"
+  | "sensor";
+
+export type HighlightIcon = "chip" | "bolt" | "book" | "flame" | "resistor" | "led" | "trace";
+
+export type Challenge =
+  | { prompt: string; kind: "part"; target: string }
+  | { prompt: string; kind: "current"; min: number; max: number }
+  | { prompt: string; kind: "burn" };
+
 export type Lesson = {
   slug: string;
   title: string;
   subtitle: string;
   ready: boolean;
+  thumb: Thumb;
+  highlights?: { icon: HighlightIcon; text: string }[];
+  challenges?: Challenge[];
+  circuitParts?: { name: string; summary: string }[];
   intro?: string;
   widget?: Widget;
   widgetHint?: string;
@@ -37,6 +66,18 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "conoce-la-placa-madre",
+        thumb: "board",
+        highlights: [
+          { icon: "chip", text: "12 piezas para explorar, del procesador a la pila CMOS" },
+          { icon: "trace", text: "Pistas de cobre: las calles que unen todo" },
+          { icon: "book", text: "3 preguntas para comprobar lo aprendido" },
+        ],
+        challenges: [
+          { kind: "part", target: "cmos", prompt: "Toca la pieza que guarda la hora cuando la computadora está apagada." },
+          { kind: "part", target: "ram", prompt: "Encuentra la memoria que se borra al apagar." },
+          { kind: "part", target: "atx", prompt: "¿Por dónde entra la energía de la fuente de poder?" },
+          { kind: "part", target: "pcie", prompt: "¿Dónde conectarías una tarjeta de video?" },
+        ],
         title: "Conoce la placa madre",
         subtitle: "El mapa de una computadora",
         ready: true,
@@ -91,6 +132,17 @@ export const modules: Module[] = [
       },
       {
         slug: "el-camino-de-la-energia",
+        thumb: "energy",
+        highlights: [
+          { icon: "bolt", text: "12 V entran por el conector ATX y el de 8 pines" },
+          { icon: "chip", text: "Los VRM los bajan a ≈ 1,2 V para el procesador" },
+          { icon: "flame", text: "Convertir energía siempre genera calor" },
+        ],
+        challenges: [
+          { kind: "part", target: "eps", prompt: "Encuentra el conector que alimenta solo al procesador." },
+          { kind: "part", target: "vrm", prompt: "Toca las piezas que bajan el voltaje para la CPU." },
+          { kind: "part", target: "cpu", prompt: "¿Qué pieza trabaja con apenas ≈ 1,2 V?" },
+        ],
         title: "El camino de la energía",
         subtitle: "De la fuente al procesador",
         ready: true,
@@ -153,6 +205,23 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "voltaje-corriente-resistencia",
+        thumb: "ohm",
+        highlights: [
+          { icon: "bolt", text: "V = I × R: la ley de Ohm en una línea" },
+          { icon: "resistor", text: "La resistencia limita cuánta corriente pasa" },
+          { icon: "led", text: "Un LED común aguanta unos 20 mA" },
+        ],
+        challenges: [
+          { kind: "current", min: 15, max: 20, prompt: "Haz que pasen entre 15 y 20 mA: brillo máximo sin forzar el LED." },
+          { kind: "burn", prompt: "Ahora quema el LED. En la simulación no cuesta nada." },
+          { kind: "current", min: 0, max: 0, prompt: "Deja el LED apagado bajando el voltaje por debajo de 2 V." },
+        ],
+        circuitParts: [
+          { name: "Batería", summary: "Da el empuje: el voltaje. En el simulador va de 0 a 12 V." },
+          { name: "Resistencia", summary: "Frena la corriente. Usamos valores comerciales de 47 Ω a 2,2 kΩ." },
+          { name: "LED", summary: "Un diodo que emite luz. Necesita ≈ 2 V para encender y aguanta ≈ 20 mA." },
+          { name: "Cables", summary: "Cierran el circuito: si el camino se corta, no pasa corriente." },
+        ],
         title: "Voltaje, corriente y resistencia",
         subtitle: "La ley de Ohm",
         ready: true,
@@ -203,37 +272,37 @@ export const modules: Module[] = [
           },
         ],
       },
-      { slug: "serie-y-paralelo", title: "Serie y paralelo", subtitle: "Cómo se conectan las piezas", ready: false },
-      { slug: "potencia-y-calor", title: "Potencia y calor", subtitle: "Por qué se calientan las cosas", ready: false },
+      { slug: "serie-y-paralelo", thumb: "series", title: "Serie y paralelo", subtitle: "Cómo se conectan las piezas", ready: false },
+      { slug: "potencia-y-calor", thumb: "heat", title: "Potencia y calor", subtitle: "Por qué se calientan las cosas", ready: false },
     ],
   },
   {
     id: "componentes",
     title: "Componentes",
     lessons: [
-      { slug: "resistencias", title: "Resistencias", subtitle: "El código de colores", ready: false },
-      { slug: "condensadores", title: "Condensadores", subtitle: "Pequeños depósitos de energía", ready: false },
-      { slug: "diodos-y-leds", title: "Diodos y LEDs", subtitle: "Calles de un solo sentido", ready: false },
-      { slug: "transistores", title: "Transistores", subtitle: "Interruptores sin manos", ready: false },
+      { slug: "resistencias", thumb: "resistor", title: "Resistencias", subtitle: "El código de colores", ready: false },
+      { slug: "condensadores", thumb: "capacitor", title: "Condensadores", subtitle: "Pequeños depósitos de energía", ready: false },
+      { slug: "diodos-y-leds", thumb: "led", title: "Diodos y LEDs", subtitle: "Calles de un solo sentido", ready: false },
+      { slug: "transistores", thumb: "transistor", title: "Transistores", subtitle: "Interruptores sin manos", ready: false },
     ],
   },
   {
     id: "digital",
     title: "Lo digital",
     lessons: [
-      { slug: "senales-digitales", title: "Señales digitales", subtitle: "Ceros y unos", ready: false },
-      { slug: "compuertas-logicas", title: "Compuertas lógicas", subtitle: "Y, O, NO", ready: false },
-      { slug: "el-microcontrolador", title: "El microcontrolador", subtitle: "Una computadora en un chip", ready: false },
+      { slug: "senales-digitales", thumb: "signal", title: "Señales digitales", subtitle: "Ceros y unos", ready: false },
+      { slug: "compuertas-logicas", thumb: "gate", title: "Compuertas lógicas", subtitle: "Y, O, NO", ready: false },
+      { slug: "el-microcontrolador", thumb: "mcu", title: "El microcontrolador", subtitle: "Una computadora en un chip", ready: false },
     ],
   },
   {
     id: "arduino",
     title: "Arduino",
     lessons: [
-      { slug: "conoce-el-arduino", title: "Conoce el Arduino", subtitle: "Arduino Uno", ready: false },
-      { slug: "parpadea-un-led", title: "Parpadea un LED", subtitle: "Tu primer programa", ready: false },
-      { slug: "pulsa-un-boton", title: "Pulsa un botón", subtitle: "Entradas digitales", ready: false },
-      { slug: "lee-un-sensor", title: "Lee un sensor", subtitle: "Entradas analógicas", ready: false },
+      { slug: "conoce-el-arduino", thumb: "arduino", title: "Conoce el Arduino", subtitle: "Arduino Uno", ready: false },
+      { slug: "parpadea-un-led", thumb: "blink", title: "Parpadea un LED", subtitle: "Tu primer programa", ready: false },
+      { slug: "pulsa-un-boton", thumb: "button", title: "Pulsa un botón", subtitle: "Entradas digitales", ready: false },
+      { slug: "lee-un-sensor", thumb: "sensor", title: "Lee un sensor", subtitle: "Entradas analógicas", ready: false },
     ],
   },
 ];

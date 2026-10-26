@@ -9,13 +9,26 @@ const RESISTORS = [47, 100, 150, 220, 330, 470, 680, 1000, 2200];
 
 const formatOhms = (ohms: number) => (ohms >= 1000 ? `${(ohms / 1000).toLocaleString("es-PE")} kΩ` : `${ohms} Ω`);
 
-export default function OhmSimulator() {
+export type OhmReading = { milliamps: number; burnt: boolean };
+
+export function readCircuit(voltage: number, resistance: number): OhmReading {
+  const milliamps = Math.max(0, ((voltage - LED_VOLTAGE) / resistance) * 1000);
+  return { milliamps, burnt: milliamps > LED_BURN_MA };
+}
+
+export const INITIAL_READING = readCircuit(5, RESISTORS[3]);
+
+export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmReading) => void }) {
   const [voltage, setVoltage] = useState(5);
   const [resistorIndex, setResistorIndex] = useState(3);
   const resistance = RESISTORS[resistorIndex];
+  const { milliamps, burnt } = readCircuit(voltage, resistance);
 
-  const milliamps = Math.max(0, ((voltage - LED_VOLTAGE) / resistance) * 1000);
-  const burnt = milliamps > LED_BURN_MA;
+  const update = (nextVoltage: number, nextIndex: number) => {
+    setVoltage(nextVoltage);
+    setResistorIndex(nextIndex);
+    onReading?.(readCircuit(nextVoltage, RESISTORS[nextIndex]));
+  };
   const brightness = burnt ? 0 : Math.min(1, milliamps / LED_MAX_MA);
   const status = burnt
     ? { tone: "danger", text: "¡Demasiada corriente! El LED se quemaría. Sube la resistencia o baja el voltaje." }
@@ -30,6 +43,7 @@ export default function OhmSimulator() {
   const flowStyle = { "--ap-flow-duration": `${flowDuration}s` } as CSSProperties;
 
   return (
+    <div className="ap-stage ap-stage-sim">
     <div className="ap-sim">
       <div className="ap-sim-head">
         <span className="ap-eyebrow-strong">Esquema</span>
@@ -109,7 +123,7 @@ export default function OhmSimulator() {
             <span>Voltaje</span>
             <output>{voltage.toLocaleString("es-PE")} V</output>
           </span>
-          <input type="range" min={0} max={12} step={0.5} value={voltage} onChange={(event) => setVoltage(Number(event.target.value))} />
+          <input type="range" min={0} max={12} step={0.5} value={voltage} onChange={(event) => update(Number(event.target.value), resistorIndex)} />
         </label>
         <label className="ap-slider">
           <span className="ap-slider-head">
@@ -122,7 +136,7 @@ export default function OhmSimulator() {
             max={RESISTORS.length - 1}
             step={1}
             value={resistorIndex}
-            onChange={(event) => setResistorIndex(Number(event.target.value))}
+            onChange={(event) => update(voltage, Number(event.target.value))}
           />
         </label>
       </div>
@@ -145,6 +159,7 @@ export default function OhmSimulator() {
       <p className={`ap-sim-status is-${status.tone}`} role="status">
         {status.text}
       </p>
+    </div>
     </div>
   );
 }

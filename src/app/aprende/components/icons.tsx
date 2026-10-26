@@ -150,3 +150,63 @@ export function BrandMark(props: IconProps) {
     </svg>
   );
 }
+
+export const BoltIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12Z" />
+  </svg>
+);
+
+export const ResistorIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M2 12h3.5l1.5-4 3 8 3-8 3 8 1.5-4H22" />
+  </svg>
+);
+
+export const LedIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M7 11a5 5 0 0 1 10 0v5H7Z" />
+    <path d="M5 16h14M9.5 16v6M14.5 16v5" />
+  </svg>
+);
+
+export const FlameIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 8 9.5 6.5 7 9 5 11.5 5 15a7 7 0 0 0 7 7Z" />
+  </svg>
+);
+
+export const TraceIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <circle cx="5" cy="5" r="2" />
+    <circle cx="19" cy="19" r="2" />
+    <path d="M7 5h5l5 5v7" />
+  </svg>
+);
+
+export const ChevronRightIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="m9 5 7 7-7 7" />
+  </svg>
+);
+
+export const ChevronLeftIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="m15 5-7 7 7 7" />
+  </svg>
+);
+
+export const ResetIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+    <path d="M3 3v5h5" />
+  </svg>
+);
+
+export const TargetIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+  </svg>
+);
