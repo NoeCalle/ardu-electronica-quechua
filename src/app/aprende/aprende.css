@@ -1144,6 +1144,137 @@ button.ap-lesson-row:hover {
   color: var(--ap-muted);
 }
 
+.ap-sim {
+  width: 100%;
+  container-type: inline-size;
+}
+
+/* Con espacio suficiente, el esquema va a la izquierda y los controles a la derecha. */
+@container (min-width: 680px) {
+  .ap-sim-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .ap-sim-panel > :first-child {
+    margin-top: 0;
+  }
+
+  .ap-sim-panel .ap-sim-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .ap-sim-panel .ap-sim-toggles {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .ap-sim-panel .ap-segment button,
+  .ap-sim-panel .ap-button-small {
+    padding-inline: 10px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .ap-sim-body .ap-sim-svg {
+    max-height: none;
+  }
+}
+
+.ap-readout {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+  font-family: var(--ap-font-mono), monospace;
+  font-size: clamp(0.76rem, 0.7rem + 0.3vw, 0.9rem);
+}
+
+.ap-readout > div {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.2fr 1fr;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--ap-paper);
+  text-align: right;
+}
+
+.ap-readout > .ap-readout-head {
+  padding-block: 2px;
+  background: none;
+  color: var(--ap-muted);
+  font-family: var(--ap-font-display), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ap-readout [role="rowheader"] {
+  font-family: var(--ap-font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ap-readout > .is-off {
+  opacity: 0.45;
+}
+
+.ap-sim-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 16px;
+}
+
+.ap-sim-note {
+  color: var(--ap-muted);
+  font-size: 0.9rem;
+}
+
+.ap-segment {
+  display: inline-flex;
+  padding: 3px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 12px;
+  background: var(--ap-paper);
+}
+
+.ap-root .ap-segment button {
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ap-ink-soft);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ap-root .ap-segment button.is-active {
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+}
+
+.ap-slider input:disabled {
+  opacity: 0.4;
+}
+
+.ap-smoke {
+  fill: none;
+  stroke: #8a8378;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
 /* Espacio de trabajo: en celular todo va apilado; en laptop, barra lateral + escenario + panel. */
 
 .ap-app {

@@ -1,4 +1,4 @@
-export type Widget = "board" | "energy" | "ohm";
+export type Widget = "board" | "energy" | "ohm" | "series" | "power";
 
 export type QuizQuestion = {
   question: string;
@@ -35,7 +35,9 @@ export type HighlightIcon = "chip" | "bolt" | "book" | "flame" | "resistor" | "l
 export type Challenge =
   | { prompt: string; kind: "part"; target: string }
   | { prompt: string; kind: "current"; min: number; max: number }
-  | { prompt: string; kind: "burn" };
+  | { prompt: string; kind: "burn" }
+  // `flag` es un estado que el simulador de la lección reporta como alcanzado.
+  | { prompt: string; kind: "flag"; flag: string };
 
 export type Lesson = {
   slug: string;
@@ -272,8 +274,145 @@ export const modules: Module[] = [
           },
         ],
       },
-      { slug: "serie-y-paralelo", thumb: "series", title: "Serie y paralelo", subtitle: "Cómo se conectan las piezas", ready: false },
-      { slug: "potencia-y-calor", thumb: "heat", title: "Potencia y calor", subtitle: "Por qué se calientan las cosas", ready: false },
+      {
+        slug: "serie-y-paralelo",
+        thumb: "series",
+        title: "Serie y paralelo",
+        subtitle: "Cómo se conectan las piezas",
+        ready: true,
+        intro:
+          "Hay dos maneras básicas de conectar piezas: una detrás de otra (en serie) o cada una en su propio camino (en paralelo). Con dos focos y una batería de 9 V vas a ver por qué las luces de tu casa no se apagan todas cuando se quema una.",
+        widget: "series",
+        widgetHint: "Cambia entre serie y paralelo, mueve la resistencia de cada foco y prueba a quitar uno.",
+        highlights: [
+          { icon: "trace", text: "En serie hay un solo camino: la corriente es la misma" },
+          { icon: "bolt", text: "En paralelo cada rama recibe el voltaje completo" },
+          { icon: "resistor", text: "En serie las resistencias se suman; en paralelo, el total baja" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "parallel", prompt: "Conecta los dos focos en paralelo." },
+          { kind: "flag", flag: "parallel-open", prompt: "En paralelo, quita el foco 2. ¿El foco 1 sigue encendido?" },
+          { kind: "flag", flag: "series-open", prompt: "Ahora pasa a serie con el foco 2 quitado y mira qué le pasa al foco 1." },
+          { kind: "flag", flag: "series-r1-brighter", prompt: "En serie y con los dos focos puestos, haz que el foco 1 brille más que el foco 2." },
+        ],
+        circuitParts: [
+          { name: "Batería de 9 V", summary: "Mantiene el mismo voltaje en los dos tipos de conexión." },
+          { name: "Foco 1 y foco 2", summary: "Cada foco se comporta como una resistencia: mientras más potencia recibe, más brilla." },
+          { name: "Rama", summary: "Cada camino separado por donde puede ir la corriente. En serie hay una sola; en paralelo, una por foco." },
+        ],
+        sections: [
+          {
+            title: "En serie: un solo camino",
+            body: [
+              "En serie, la corriente tiene un único camino y pasa por todas las piezas, una tras otra. Por eso la corriente es la misma en todo el circuito.",
+              "Las resistencias se suman: R total = R1 + R2. El voltaje de la batería se reparte, y a la pieza con más resistencia le toca más voltaje. Si una pieza se desconecta, el camino se corta y todo se apaga.",
+            ],
+          },
+          {
+            title: "En paralelo: un camino para cada una",
+            body: [
+              "En paralelo, cada pieza tiene su propia rama conectada directamente a la batería. Todas reciben el mismo voltaje y cada una toma la corriente que necesita.",
+              "Agregar ramas hace que la resistencia total baje, porque la corriente tiene más caminos por donde pasar. Y si una rama se desconecta, las demás siguen funcionando.",
+            ],
+          },
+          {
+            title: "¿Dónde lo ves?",
+            body: [
+              "Los enchufes y focos de una casa están en paralelo: por eso puedes apagar una lámpara sin apagar la refrigeradora. En la placa madre pasa lo mismo: cada pieza se conecta en paralelo a las líneas de energía que seguimos en la lección 2.",
+              "La serie también se usa a propósito. La resistencia que protege a un LED va en serie con él, para que toda la corriente tenga que pasar por ella.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "En un circuito en serie, si quitas un foco, el otro…",
+            options: ["Brilla más", "Se apaga", "Sigue igual"],
+            answer: 1,
+            explanation: "En serie hay un solo camino. Si se corta en cualquier punto, deja de pasar corriente por todo el circuito.",
+          },
+          {
+            question: "Dos resistencias de 100 Ω en serie equivalen a…",
+            options: ["50 Ω", "100 Ω", "200 Ω"],
+            answer: 2,
+            explanation: "En serie las resistencias se suman: 100 Ω + 100 Ω = 200 Ω. En paralelo, esas mismas dos darían 50 Ω.",
+          },
+          {
+            question: "En paralelo, cada foco recibe…",
+            options: ["El voltaje completo de la batería", "La mitad del voltaje", "Un voltaje distinto según su resistencia"],
+            answer: 0,
+            explanation: "Cada rama va conectada directamente a la batería, así que todas reciben el mismo voltaje.",
+          },
+        ],
+      },
+      {
+        slug: "potencia-y-calor",
+        thumb: "heat",
+        title: "Potencia y calor",
+        subtitle: "Por qué se calientan las cosas",
+        ready: true,
+        intro:
+          "Toda pieza por la que pasa corriente convierte parte de la energía en calor. La potencia nos dice cuánta. Aquí vas a calentar una resistencia, y hasta quemarla, sin ningún riesgo.",
+        widget: "power",
+        widgetHint: "Sube el voltaje o baja los ohmios y mira cómo cambia el color. Luego prueba con una resistencia más grande.",
+        highlights: [
+          { icon: "bolt", text: "P = V × I: la potencia se mide en vatios (W)" },
+          { icon: "flame", text: "En una resistencia, toda la potencia se vuelve calor" },
+          { icon: "resistor", text: "Cada pieza tiene una potencia máxima que aguanta" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "warm", prompt: "Haz que la resistencia disipe entre 0,1 y 0,25 W." },
+          { kind: "flag", flag: "overload", prompt: "Ahora sobrecárgala: pásate de su potencia máxima." },
+          { kind: "flag", flag: "big-safe", prompt: "Disipa más de 0,5 W sin sobrecargarla. Vas a necesitar una resistencia más grande." },
+        ],
+        circuitParts: [
+          { name: "Batería", summary: "En el simulador va de 0 a 12 V. Más voltaje empuja más corriente." },
+          { name: "Resistencia", summary: "Convierte la energía eléctrica en calor. Su valor en ohmios decide cuánta corriente pasa." },
+          { name: "Potencia máxima", summary: "Lo que la resistencia puede disipar sin dañarse: 1/4 W, 1/2 W, 1 W o 2 W. A más potencia, más grande es." },
+        ],
+        sections: [
+          {
+            title: "Potencia: energía por segundo",
+            body: [
+              "La potencia (P) mide cuánta energía usa una pieza cada segundo. Se mide en vatios (W) y se calcula multiplicando voltaje por corriente: P = V × I.",
+              "Para tener una idea: un foco LED de casa usa unos 9 W, un cargador de celular entrega entre 5 y 20 W, y una hervidora eléctrica ronda los 2000 W.",
+            ],
+          },
+          {
+            title: "Todo termina en calor",
+            body: [
+              "En una resistencia, toda esa potencia se convierte en calor. Si duplicas el voltaje, la corriente también se duplica, así que la potencia se multiplica por cuatro.",
+              "Cada pieza tiene una potencia máxima. Las resistencias pequeñas más comunes aguantan 1/4 de vatio. Si necesitas disipar más, usas una más grande, que tiene más superficie para soltar el calor.",
+            ],
+          },
+          {
+            title: "De vuelta a la placa",
+            body: [
+              "Ahora se entiende por qué el procesador lleva un disipador con ventilador: uno potente puede pedir unos 100 A a 1,2 V, es decir, 120 W concentrados en un chip más pequeño que una galleta.",
+              "Y por qué los VRM llevan disipadores: al convertir 12 V en 1,2 V, pierden una parte de la energía en forma de calor.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Cómo se calcula la potencia?",
+            options: ["P = V × I", "P = V ÷ I", "P = V + I"],
+            answer: 0,
+            explanation: "La potencia es el voltaje multiplicado por la corriente. V ÷ I es la resistencia.",
+          },
+          {
+            question: "Una pieza trabaja con 5 V y por ella pasan 0,5 A. ¿Cuánta potencia usa?",
+            options: ["2,5 W", "10 W", "5,5 W"],
+            answer: 0,
+            explanation: "5 V × 0,5 A = 2,5 W.",
+          },
+          {
+            question: "Si a la misma resistencia le duplicas el voltaje, la potencia…",
+            options: ["Se duplica", "Se multiplica por cuatro", "No cambia"],
+            answer: 1,
+            explanation: "Al duplicar el voltaje también se duplica la corriente, y 2 × 2 = 4.",
+          },
+        ],
+      },
     ],
   },
   {

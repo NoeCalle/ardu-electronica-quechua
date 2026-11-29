@@ -7,7 +7,7 @@ const LED_MAX_MA = 20;
 const LED_BURN_MA = 30;
 const RESISTORS = [47, 100, 150, 220, 330, 470, 680, 1000, 2200];
 
-const formatOhms = (ohms: number) => (ohms >= 1000 ? `${(ohms / 1000).toLocaleString("es-PE")} kΩ` : `${ohms} Ω`);
+const formatOhms = (ohms: number) => (ohms >= 1000 ? `${(ohms / 1000).toLocaleString("es")} kΩ` : `${ohms} Ω`);
 
 export type OhmReading = { milliamps: number; burnt: boolean };
 
@@ -44,122 +44,136 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
 
   return (
     <div className="ap-stage ap-stage-sim">
-    <div className="ap-sim">
-      <div className="ap-sim-head">
-        <span className="ap-eyebrow-strong">Esquema</span>
-        <span className="ap-eyebrow">Batería · resistencia · LED</span>
-      </div>
-
-      <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label="Circuito con batería, resistencia y LED">
-        <defs>
-          <radialGradient id="ap-led-glow">
-            <stop offset="0%" stopColor="#f2a541" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#f2a541" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <path d="M60 60 V30 H300 V160 H60 V120" className="ap-wire" />
-        {milliamps > 0 && !burnt && (
-          <path d="M60 60 V30 H300 V160 H60 V120" className="ap-wire-flow" style={flowStyle} />
-        )}
-
-        {/* Batería */}
-        <g transform="translate(60 90)">
-          <rect x="-26" y="-30" width="52" height="60" fill="var(--ap-card)" stroke="none" />
-          <line x1="-22" y1="-10" x2="22" y2="-10" className="ap-symbol" />
-          <line x1="-12" y1="2" x2="12" y2="2" className="ap-symbol ap-symbol-thick" />
-          <line x1="-22" y1="14" x2="22" y2="14" className="ap-symbol" />
-          <line x1="0" y1="-30" x2="0" y2="-10" className="ap-symbol" />
-          <line x1="0" y1="14" x2="0" y2="30" className="ap-symbol" />
-          <text x="-34" y="-12" className="ap-sim-sign">+</text>
-          <text x="30" y="7" className="ap-sim-value">
-            {voltage.toLocaleString("es-PE")} V
-          </text>
-        </g>
-
-        {/* Resistencia */}
-        <g transform="translate(150 30)">
-          <rect x="-34" y="-12" width="68" height="24" fill="var(--ap-card)" />
-          <path d="M-34 0 H-24 L-19 -9 L-11 9 L-3 -9 L5 9 L13 -9 L19 0 H34" className="ap-symbol" />
-          <text x="0" y="-18" className="ap-sim-value" textAnchor="middle">
-            {formatOhms(resistance)}
-          </text>
-        </g>
-
-        {/* LED */}
-        <g transform="translate(300 95)">
-          <rect x="-16" y="-20" width="32" height="40" fill="var(--ap-card)" />
-          {brightness > 0 && <circle r={18 + brightness * 26} fill="url(#ap-led-glow)" opacity={0.35 + brightness * 0.65} />}
-          <path
-            d="M-12 -10 H12 L0 10 Z"
-            className="ap-symbol"
-            fill={burnt ? "#5b5650" : brightness > 0 ? `rgba(242, 165, 65, ${0.35 + brightness * 0.65})` : "var(--ap-card)"}
-          />
-          <line x1="-12" y1="10" x2="12" y2="10" className="ap-symbol" />
-          <path d="M16 -6 l9 -9 m-5 0 h5 v5 M18 4 l9 -9 m-5 0 h5 v5" className="ap-symbol ap-symbol-thin" opacity={brightness > 0 ? 1 : 0.35} />
-          <text x="-22" y="4" className="ap-sim-value" textAnchor="end">
-            LED
-          </text>
-          {burnt && (
-            <text x="-22" y="22" className="ap-sim-alert" textAnchor="end">
-              QUEMADO
-            </text>
-          )}
-        </g>
-
-        <text x="180" y="150" className="ap-sim-current" textAnchor="middle">
-          I = {milliamps.toLocaleString("es-PE", { maximumFractionDigits: 1 })} mA
-        </text>
-      </svg>
-
-      <div className="ap-sim-formula">
-        I = (<b>{voltage.toLocaleString("es-PE")} V</b> − 2 V) ÷ <b>{formatOhms(resistance)}</b> ={" "}
-        <b className={`is-${status.tone}`}>{milliamps.toLocaleString("es-PE", { maximumFractionDigits: 1 })} mA</b>
-      </div>
-
-      <div className="ap-sim-controls">
-        <label className="ap-slider">
-          <span className="ap-slider-head">
-            <span>Voltaje</span>
-            <output>{voltage.toLocaleString("es-PE")} V</output>
-          </span>
-          <input type="range" min={0} max={12} step={0.5} value={voltage} onChange={(event) => update(Number(event.target.value), resistorIndex)} />
-        </label>
-        <label className="ap-slider">
-          <span className="ap-slider-head">
-            <span>Resistencia</span>
-            <output>{formatOhms(resistance)}</output>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={RESISTORS.length - 1}
-            step={1}
-            value={resistorIndex}
-            onChange={(event) => update(voltage, Number(event.target.value))}
-          />
-        </label>
-      </div>
-
-      <div className="ap-meter" aria-hidden>
-        <div className="ap-meter-track">
-          <div
-            className={`ap-meter-fill is-${status.tone}`}
-            style={{ width: `${Math.min(100, (milliamps / 40) * 100)}%` }}
-          />
-          <span className="ap-meter-mark" style={{ left: "50%" }} />
+      <div className="ap-sim">
+        <div className="ap-sim-head">
+          <span className="ap-eyebrow-strong">Esquema</span>
+          <span className="ap-eyebrow">Batería · resistencia · LED</span>
         </div>
-        <div className="ap-meter-scale">
-          <span>0 mA</span>
-          <span>20 mA · límite</span>
-          <span>40 mA</span>
+
+        <div className="ap-sim-body">
+          <div className="ap-sim-view">
+            <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label="Circuito con batería, resistencia y LED">
+              <defs>
+                <radialGradient id="ap-led-glow">
+                  <stop offset="0%" stopColor="#f2a541" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#f2a541" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <path d="M60 60 V30 H300 V160 H60 V120" className="ap-wire" />
+              {milliamps > 0 && !burnt && <path d="M60 60 V30 H300 V160 H60 V120" className="ap-wire-flow" style={flowStyle} />}
+
+              {/* Batería */}
+              <g transform="translate(60 90)">
+                <rect x="-26" y="-30" width="52" height="60" fill="var(--ap-card)" stroke="none" />
+                <line x1="-22" y1="-10" x2="22" y2="-10" className="ap-symbol" />
+                <line x1="-12" y1="2" x2="12" y2="2" className="ap-symbol ap-symbol-thick" />
+                <line x1="-22" y1="14" x2="22" y2="14" className="ap-symbol" />
+                <line x1="0" y1="-30" x2="0" y2="-10" className="ap-symbol" />
+                <line x1="0" y1="14" x2="0" y2="30" className="ap-symbol" />
+                <text x="-34" y="-12" className="ap-sim-sign">
+                  +
+                </text>
+                <text x="30" y="7" className="ap-sim-value">
+                  {voltage.toLocaleString("es")} V
+                </text>
+              </g>
+
+              {/* Resistencia */}
+              <g transform="translate(150 30)">
+                <rect x="-34" y="-12" width="68" height="24" fill="var(--ap-card)" />
+                <path d="M-34 0 H-24 L-19 -9 L-11 9 L-3 -9 L5 9 L13 -9 L19 0 H34" className="ap-symbol" />
+                <text x="0" y="-18" className="ap-sim-value" textAnchor="middle">
+                  {formatOhms(resistance)}
+                </text>
+              </g>
+
+              {/* LED */}
+              <g transform="translate(300 95)">
+                <rect x="-16" y="-20" width="32" height="40" fill="var(--ap-card)" />
+                {brightness > 0 && <circle r={18 + brightness * 26} fill="url(#ap-led-glow)" opacity={0.35 + brightness * 0.65} />}
+                <path
+                  d="M-12 -10 H12 L0 10 Z"
+                  className="ap-symbol"
+                  fill={burnt ? "#5b5650" : brightness > 0 ? `rgba(242, 165, 65, ${0.35 + brightness * 0.65})` : "var(--ap-card)"}
+                />
+                <line x1="-12" y1="10" x2="12" y2="10" className="ap-symbol" />
+                <path
+                  d="M16 -6 l9 -9 m-5 0 h5 v5 M18 4 l9 -9 m-5 0 h5 v5"
+                  className="ap-symbol ap-symbol-thin"
+                  opacity={brightness > 0 ? 1 : 0.35}
+                />
+                <text x="-22" y="4" className="ap-sim-value" textAnchor="end">
+                  LED
+                </text>
+                {burnt && (
+                  <text x="-22" y="22" className="ap-sim-alert" textAnchor="end">
+                    QUEMADO
+                  </text>
+                )}
+              </g>
+
+              <text x="180" y="150" className="ap-sim-current" textAnchor="middle">
+                I = {milliamps.toLocaleString("es", { maximumFractionDigits: 1 })} mA
+              </text>
+            </svg>
+
+            <div className="ap-sim-formula">
+              I = (<b>{voltage.toLocaleString("es")} V</b> − 2 V) ÷ <b>{formatOhms(resistance)}</b> ={" "}
+              <b className={`is-${status.tone}`}>{milliamps.toLocaleString("es", { maximumFractionDigits: 1 })} mA</b>
+            </div>
+          </div>
+
+          <div className="ap-sim-panel">
+            <div className="ap-sim-controls">
+              <label className="ap-slider">
+                <span className="ap-slider-head">
+                  <span>Voltaje</span>
+                  <output>{voltage.toLocaleString("es")} V</output>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={12}
+                  step={0.5}
+                  value={voltage}
+                  onChange={(event) => update(Number(event.target.value), resistorIndex)}
+                />
+              </label>
+              <label className="ap-slider">
+                <span className="ap-slider-head">
+                  <span>Resistencia</span>
+                  <output>{formatOhms(resistance)}</output>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={RESISTORS.length - 1}
+                  step={1}
+                  value={resistorIndex}
+                  onChange={(event) => update(voltage, Number(event.target.value))}
+                />
+              </label>
+            </div>
+
+            <div className="ap-meter" aria-hidden>
+              <div className="ap-meter-track">
+                <div className={`ap-meter-fill is-${status.tone}`} style={{ width: `${Math.min(100, (milliamps / 40) * 100)}%` }} />
+                <span className="ap-meter-mark" style={{ left: "50%" }} />
+              </div>
+              <div className="ap-meter-scale">
+                <span>0 mA</span>
+                <span>20 mA · límite</span>
+                <span>40 mA</span>
+              </div>
+            </div>
+
+            <p className={`ap-sim-status is-${status.tone}`} role="status">
+              {status.text}
+            </p>
+          </div>
         </div>
       </div>
-
-      <p className={`ap-sim-status is-${status.tone}`} role="status">
-        {status.text}
-      </p>
-    </div>
     </div>
   );
 }

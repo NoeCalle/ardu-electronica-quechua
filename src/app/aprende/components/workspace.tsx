@@ -30,6 +30,8 @@ import IsoBoard from "./iso-board";
 import LessonQuiz from "./lesson-quiz";
 import LessonThumb from "./lesson-thumb";
 import OhmSimulator, { INITIAL_READING, OhmReading } from "./ohm-simulator";
+import PowerSimulator from "./power-simulator";
+import SeriesSimulator from "./series-simulator";
 
 type Sheet = "lessons" | "parts" | "settings" | null;
 type Tab = "resumen" | "teoria" | "piezas" | "comprueba";
@@ -201,8 +203,9 @@ function CircuitBackdrop() {
   );
 }
 
-function isSolved(challenge: Challenge, selected: string | null, reading: OhmReading) {
+function isSolved(challenge: Challenge, selected: string | null, reading: OhmReading, flags: string[]) {
   if (challenge.kind === "part") return selected === challenge.target;
+  if (challenge.kind === "flag") return flags.includes(challenge.flag);
   if (challenge.kind === "burn") return reading.burnt;
   if (reading.burnt) return false;
   if (challenge.max === 0) return reading.milliamps === 0;
@@ -217,6 +220,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const [tab, setTab] = useState<Tab>("resumen");
   const [railOpen, setRailOpen] = useState(false);
   const [reading, setReading] = useState<OhmReading>(INITIAL_READING);
+  const [flags, setFlags] = useState<string[]>([]);
   const [challengeIndex, setChallengeIndex] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   const { completed, reset } = useProgress();
@@ -225,7 +229,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const isBoard = lesson.widget === "board" || lesson.widget === "energy";
   const challenges = lesson.challenges ?? [];
   const challenge = challenges[challengeIndex];
-  const solved = challenge ? isSolved(challenge, selected, reading) : false;
+  const solved = challenge ? isSolved(challenge, selected, reading, flags) : false;
   const allSolved = challengeIndex >= challenges.length && challenges.length > 0;
   const close = () => setSheet(null);
 
@@ -278,6 +282,10 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
     );
   } else if (lesson.widget === "ohm") {
     stage = <OhmSimulator onReading={setReading} />;
+  } else if (lesson.widget === "series") {
+    stage = <SeriesSimulator onFlags={setFlags} />;
+  } else if (lesson.widget === "power") {
+    stage = <PowerSimulator onFlags={setFlags} />;
   } else {
     stage = (
       <IsoBoard
