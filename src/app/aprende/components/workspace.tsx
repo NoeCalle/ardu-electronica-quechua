@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ReactNode, useEffect, useRef, useState } from "react";
-import { parts } from "../lib/board";
+import { Part, parts } from "../lib/board";
 import { Challenge, HighlightIcon, getLesson, getNextLesson, lessonNumberLabel, lessons, modules } from "../lib/curriculum";
 import { useClock, useProgress } from "../lib/progress";
 import {
@@ -30,6 +30,7 @@ import IsoBoard from "./iso-board";
 import LessonQuiz from "./lesson-quiz";
 import LessonThumb from "./lesson-thumb";
 import OhmSimulator, { INITIAL_READING, OhmReading } from "./ohm-simulator";
+import PartViewer from "./part-viewer";
 import PowerSimulator from "./power-simulator";
 import SeriesSimulator from "./series-simulator";
 
@@ -221,6 +222,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const [railOpen, setRailOpen] = useState(false);
   const [reading, setReading] = useState<OhmReading>(INITIAL_READING);
   const [flags, setFlags] = useState<string[]>([]);
+  const [viewerPart, setViewerPart] = useState<Part | null>(null);
   const [challengeIndex, setChallengeIndex] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   const { completed, reset } = useProgress();
@@ -291,6 +293,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       <IsoBoard
         selected={selected}
         onSelectedChange={setSelected}
+        onView3D={setViewerPart}
         defaultEnergy={lesson.widget === "energy"}
         focus={lesson.widget === "energy" ? ENERGY_FOCUS : undefined}
       />
@@ -565,6 +568,8 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       <nav className="ap-bottom-nav" aria-label="Navegación del curso">
         {navItems.map((item) => renderNavItem(item, "ap-nav-item"))}
       </nav>
+
+      {viewerPart && <PartViewer part={viewerPart} onClose={() => setViewerPart(null)} />}
 
       {sheet === "lessons" && (
         <SheetFrame title="Lecciones" meta={`${doneCount}/${lessons.length} hechas`} onClose={close}>

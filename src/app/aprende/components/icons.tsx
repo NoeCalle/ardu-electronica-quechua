@@ -210,3 +210,10 @@ export const TargetIcon = (props: IconProps) => (
     <circle cx="12" cy="12" r="1.5" fill="currentColor" />
   </svg>
 );
+
+export const CubeIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z" />
+    <path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" />
+  </svg>
+);

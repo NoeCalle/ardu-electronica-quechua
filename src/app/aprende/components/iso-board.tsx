@@ -1,9 +1,10 @@
 "use client";
 
 import { CSSProperties, PointerEvent, useEffect, useMemo, useRef, useState } from "react";
-import { BOARD, Box, decorations, parts, screwHoles, traces } from "../lib/board";
+import { BOARD, Box, Part, parts, traces } from "../lib/board";
 import {
   CloseIcon,
+  CubeIcon,
   CompassIcon,
   MinusIcon,
   PlusIcon,
@@ -52,7 +53,7 @@ type Rect = { x: number; y: number; w: number; h: number };
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
-type Solid = { key: string; partId?: string; box: Box; depth: number; z: number };
+type Solid = { key: string; partId: string; box: Box; depth: number; z: number };
 
 function IsoSolid({ box, k, base, className }: { box: Box; k: Rotation; base: number; className?: string }) {
   const r = rotateRect(box, k);
@@ -150,6 +151,7 @@ export type IsoBoardProps = {
   onSelectedChange?: (id: string | null) => void;
   defaultEnergy?: boolean;
   focus?: string[];
+  onView3D?: (part: Part) => void;
   className?: string;
 };
 
@@ -158,6 +160,7 @@ export default function IsoBoard({
   onSelectedChange,
   defaultEnergy = false,
   focus,
+  onView3D,
   className,
 }: IsoBoardProps) {
   const [rotation, setRotation] = useState<Rotation>(0);
@@ -178,6 +181,14 @@ export default function IsoBoard({
     );
     observer.observe(frame);
     return () => observer.disconnect();
+  }, []);
+
+  // Descarga las otras vistas en segundo plano para que el primer giro no parpadee.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      for (let k = 1; k < 4; k += 1) new Image().src = `/aprende/board-${k}.webp`;
+    }, 1500);
+    return () => window.clearTimeout(id);
   }, []);
 
   const selected = selectedProp !== undefined ? selectedProp : innerSelected;
@@ -212,16 +223,13 @@ export default function IsoBoard({
 
   const solids = useMemo(() => {
     const list: Solid[] = [];
-    const push = (key: string, box: Box, partId?: string) => {
+    const push = (key: string, box: Box, partId: string) => {
       const r = rotateRect(box, rotation);
       list.push({ key, partId, box, depth: r.x + r.w / 2 + r.y + r.d / 2, z: box.z ?? 0 });
     };
     parts.forEach((part) => part.boxes.forEach((box, i) => push(`${part.id}-${i}`, box, part.id)));
-    decorations.forEach((box, i) => push(`deco-${i}`, box));
     return list.sort((a, b) => a.depth - b.depth || a.z - b.z);
   }, [rotation]);
-
-  const boardRect = rotateRect({ x: 0, y: 0, w: BOARD.width, d: BOARD.depth }, rotation);
 
   const hotspots = parts.map((part) => {
     const [x, y] = rotate(part.hotspot.x, part.hotspot.y, rotation);
@@ -335,49 +343,27 @@ export default function IsoBoard({
             if (event.target === event.currentTarget) select(null);
           }}
         >
-          <polygon
-            className="ap-board-shadow"
-            points={poly([
-              project(boardRect.x + 14, boardRect.y + 14, -2),
-              project(boardRect.x + boardRect.w + 14, boardRect.y + 14, -2),
-              project(boardRect.x + boardRect.w + 14, boardRect.y + boardRect.d + 14, -2),
-              project(boardRect.x + 14, boardRect.y + boardRect.d + 14, -2),
-            ])}
-          />
-          <IsoSolid box={{ x: 0, y: 0, w: BOARD.width, d: BOARD.depth, h: base, color: "#34507c" }} k={rotation} base={0} />
-
-          {screwHoles.map((hole, i) => {
-            const [x, y] = rotate(hole.x, hole.y, rotation);
-            const [px, py] = project(x, y, base);
-            return <ellipse key={i} cx={px} cy={py} rx={4.6} ry={2.7} className="ap-screw" />;
-          })}
+          {/* Render de Blender (tools/blender/render_board.py) con la misma proyección que este visor. */}
+          <image href={`/aprende/board-${rotation}.webp`} x={full.x} y={full.y} width={full.w} height={full.h} />
 
           {traces.map((trace) => {
             const points = trace.points.map(([x, y]) => {
               const [rx, ry] = rotate(x, y, rotation);
               return project(rx, ry, base);
             });
-            return (
-              <g key={trace.id}>
-                <polyline points={poly(points)} className="ap-trace" />
-                {energy && <polyline points={poly(points)} className={traceClass(trace.from, trace.to)} />}
-              </g>
-            );
+            return energy ? <polyline key={trace.id} points={poly(points)} className={traceClass(trace.from, trace.to)} /> : null;
           })}
 
-          {solids.map((solid) => {
-            const isPart = Boolean(solid.partId);
-            const isSelected = solid.partId === selected;
-            return (
-              <g
-                key={solid.key}
-                className={`ap-solid${isPart ? " is-part" : ""}${isSelected ? " is-selected" : ""}`}
-                onClick={isPart ? () => select(solid.partId === selected ? null : solid.partId!) : undefined}
-              >
-                <IsoSolid box={solid.box} k={rotation} base={base} />
-              </g>
-            );
-          })}
+          {/* Zonas invisibles para tocar cada pieza; solo se dibujan al seleccionarla. */}
+          {solids.map((solid) => (
+            <g
+              key={solid.key}
+              className={`ap-solid${solid.partId === selected ? " is-selected" : ""}`}
+              onClick={() => select(solid.partId === selected ? null : solid.partId)}
+            >
+              <IsoSolid box={solid.box} k={rotation} base={base} />
+            </g>
+          ))}
         </svg>
 
         <div className="ap-hotspots">
@@ -482,6 +468,11 @@ export default function IsoBoard({
               </div>
             ))}
           </dl>
+          {activePart.model && onView3D && (
+            <button type="button" className="ap-button ap-button-small ap-view3d" onClick={() => onView3D(activePart)}>
+              <CubeIcon width={18} height={18} /> Ver la pieza en 3D
+            </button>
+          )}
         </section>
       )}
 

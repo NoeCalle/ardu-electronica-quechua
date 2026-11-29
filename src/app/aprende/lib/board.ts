@@ -16,8 +16,15 @@ export type Box = {
 
 export type PartFact = { label: string; value: string };
 
+// Modelo 3D de la pieza suelta (tools/blender), para verla de cerca y girarla.
+export type PartModel = {
+  src: string;
+  notes: { title: string; text: string }[];
+};
+
 export type Part = {
   id: string;
+  model?: PartModel;
   name: string;
   label: string;
   // Las piezas principales muestran etiqueta también en pantallas pequeñas.
@@ -113,6 +120,15 @@ export const parts: Part[] = [
   },
   {
     id: "ram",
+    model: {
+      src: "/aprende/models/ram.glb",
+      notes: [
+        { title: "Contactos dorados", text: "288 contactos bañados en oro, 144 por cara. Por ahí entran la energía y los datos." },
+        { title: "Muesca", text: "No está en el centro: así el módulo solo entra en la ranura en una posición." },
+        { title: "Chips de memoria", text: "Los ocho rectángulos negros. Guardan los datos mientras la computadora está encendida." },
+        { title: "Etiqueta", text: "Dale la vuelta al módulo: indica su capacidad y su velocidad." },
+      ],
+    },
     primary: true,
     name: "Memoria RAM",
     label: "Memoria RAM",
