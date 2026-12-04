@@ -9,13 +9,19 @@ const dict: Record<string, string> = {
     "Resistenciakunaqa ancha uchuychallam, chaymi yupayqa mana qillqasqachu kan. Chayraykum llimpiyuq siqikunata apan, chaykunam hayka ohmio kasqanta willan. Kay yachanapim chaykunata ñawinchayta yachakunki.",
   "Elige una banda y cámbiale el color. Mira cómo cambia el valor de la resistencia.":
     "Huk siqita akllaspa llimpinta tikray. Resistenciapa chanin imayna tikrakusqanta qaway.",
-  "Dos cifras, un multiplicador y una tolerancia": "Iskay yupay, huk miraq, huk tolerancia",
-  "Diez colores, del negro (0) al blanco (9)": "Chunka llimpi, yanamanta (0) yuraqkama (9)",
-  "Dorado significa ±5 %: el valor real varía un poco": "Quri llimpiqa ±5 % ninanmi: chiqap chaninqa pisillatam tikrakun",
-  "Arma una resistencia de 220 Ω: rojo, rojo, marrón.": "220 Ω-niyuq resistenciata ruway: puka, puka, chumpi.",
+  "Dos cifras, un multiplicador y una tolerancia":
+    "Iskay yupay, huk miraq, huk tolerancia",
+  "Diez colores, del negro (0) al blanco (9)":
+    "Chunka llimpi, yanamanta (0) yuraqkama (9)",
+  "Dorado significa ±5 %: el valor real varía un poco":
+    "Quri llimpiqa ±5 % ninanmi: chiqap chaninqa pisillatam tikrakun",
+  "Arma una resistencia de 220 Ω: rojo, rojo, marrón.":
+    "220 Ω-niyuq resistenciata ruway: puka, puka, chumpi.",
   "Cambia los colores de las bandas.": "Siqikunapa llimpinta tikray.",
-  "Ahora arma una de 10 kΩ (10 000 Ω).": "Kunanñataq 10 kΩ-niyuqta (10 000 Ω) ruway.",
-  "Arma una de 4,7 kΩ con tolerancia del 1 %.": "4,7 kΩ-niyuqta ruway, 1 % toleranciayuqta.",
+  "Ahora arma una de 10 kΩ (10 000 Ω).":
+    "Kunanñataq 10 kΩ-niyuqta (10 000 Ω) ruway.",
+  "Arma una de 4,7 kΩ con tolerancia del 1 %.":
+    "4,7 kΩ-niyuqta ruway, 1 % toleranciayuqta.",
   "Bandas 1 y 2": "1 hinaspa 2 siqikuna",
   "Las dos primeras cifras del valor. Rojo y rojo son 2 y 2: veintidós.":
     "Chaninpa ñawpaq iskay yupayninkuna. Puka hinaspa pukaqa 2 hinaspa 2-mi: iskay chunka iskayniyuq.",
@@ -38,20 +44,24 @@ const dict: Record<string, string> = {
     "Manam mayqin resistenciapas chiqap-chiqapchu. Qipa siqim haykata tikrakuyta atisqanta nin: quri llimpi ±5 %, chumpi ±1 %. 220 Ω-niyuq ±5 %-wanqa 209 Ω-manta 231 Ω-kamam tupukunman.",
   "Por eso no se fabrican todos los valores, sino una serie escalonada: 100, 220, 330, 470, 1 k, 2,2 k, 4,7 k, 10 k… Son los mismos números que ya usaste en los simuladores.":
     "Chayraykum mana llapa chaninkunatachu ruwanku, aswanmi akllasqa yupaykunallata: 100, 220, 330, 470, 1 k, 2,2 k, 4,7 k, 10 k… Chaykunaqa simuladorkunapi ña llamkachisqayki yupaykunallataqmi.",
-  "¿Qué valor tiene una resistencia marrón, negro, rojo?": "¿Chumpi, yana, puka resistenciaqa ima chaninniyuqtaq?",
+  "¿Qué valor tiene una resistencia marrón, negro, rojo?":
+    "¿Chumpi, yana, puka resistenciaqa ima chaninniyuqtaq?",
   "1000 Ω (1 kΩ)": "1000 Ω (1 kΩ)",
-  "Marrón es 1, negro es 0 y rojo agrega dos ceros: 1000 Ω.": "Chumpiqa 1-mi, yanaqa 0-mi, pukañataqmi iskay cerota yapan: 1000 Ω.",
+  "Marrón es 1, negro es 0 y rojo agrega dos ceros: 1000 Ω.":
+    "Chumpiqa 1-mi, yanaqa 0-mi, pukañataqmi iskay cerota yapan: 1000 Ω.",
   "¿Qué indica la banda dorada?": "¿Quri llimpi siqiqa imatataq willan?",
   "Que la resistencia es de oro": "Resistencia qurimanta kasqanta",
   "Una tolerancia de ±5 %": "±5 % toleranciata",
   "Que soporta más potencia": "Aswan potenciata aguantasqanta",
   "La última banda es la tolerancia. Dorado significa que el valor real puede variar hasta un 5 %.":
     "Qipa siqiqa toleranciam. Quri llimpiqa chiqap chanin 5 %-kama tikrakuyta atisqantam nin.",
-  "¿Qué colores tiene una resistencia de 470 Ω?": "¿470 Ω-niyuq resistenciaqa ima llimpikunayuqtaq?",
+  "¿Qué colores tiene una resistencia de 470 Ω?":
+    "¿470 Ω-niyuq resistenciaqa ima llimpikunayuqtaq?",
   "Amarillo, violeta, marrón": "Qillu, kulli, chumpi",
   "Amarillo, violeta, negro": "Qillu, kulli, yana",
   "Verde, azul, marrón": "Qumir, anqas, chumpi",
-  "Amarillo es 4, violeta es 7 y marrón agrega un cero: 470 Ω.": "Qilluqa 4-mi, kulliqa 7-mi, chumpiñataqmi huk cerota yapan: 470 Ω.",
+  "Amarillo es 4, violeta es 7 y marrón agrega un cero: 470 Ω.":
+    "Qilluqa 4-mi, kulliqa 7-mi, chumpiñataqmi huk cerota yapan: 470 Ω.",
 
   // Condensadores
   Condensadores: "Condensadorkuna",
@@ -60,10 +70,14 @@ const dict: Record<string, string> = {
     "Condensadorqa pisi electricidad kallpata waqaychan, hinaspa necesitakuptin kutichin. Kaypim hukta huntachinki, chusaqyachinki, hinaspa imarayku mana qunqayllamantachu chayta ruwasqanta qawanki.",
   "Pulsa Cargar y mira la curva. Luego cambia la resistencia o el condensador y repite.":
     "Huntachiy nisqata ñitispa curvata qaway. Chaymanta resistenciata utaq condensadorta tikraspa kutipay.",
-  "Se carga rápido al inicio y cada vez más lento": "Qallariypiqa utqayllam huntakun, chaymantañataq aswan allillamanta",
-  "τ = R × C: el tiempo que tarda en llegar al 63 %": "τ = R × C: 63 %-man chayananpaq tiempo",
-  "En la placa madre, suavizan el voltaje del procesador": "Placa madrepiqa procesadorpa voltajentam llampuyachinku",
-  "Carga el condensador hasta que llegue a 9 V.": "Condensadorta huntachiy, 9 V-man chayanankama.",
+  "Se carga rápido al inicio y cada vez más lento":
+    "Qallariypiqa utqayllam huntakun, chaymantañataq aswan allillamanta",
+  "τ = R × C: el tiempo que tarda en llegar al 63 %":
+    "τ = R × C: 63 %-man chayananpaq tiempo",
+  "En la placa madre, suavizan el voltaje del procesador":
+    "Placa madrepiqa procesadorpa voltajentam llampuyachinku",
+  "Carga el condensador hasta que llegue a 9 V.":
+    "Condensadorta huntachiy, 9 V-man chayanankama.",
   "Ahora descárgalo por completo.": "Kunanñataq llapanta chusaqyachiy.",
   "Combina resistencia y condensador para que τ sea exactamente 1 segundo.":
     "Resistenciata condensadortawan akllay, τ chiqap 1 segundo kananpaq.",
@@ -97,13 +111,15 @@ const dict: Record<string, string> = {
   "Convierte corriente en luz": "Corrienteta kanchayman tikran",
   "Almacena carga eléctrica entre sus placas y la entrega cuando el circuito la necesita.":
     "Placankunapa chawpinpim electricidad cargata waqaychan, hinaspa circuito necesitaptin qun.",
-  "Si aumentas la resistencia, el condensador se carga…": "Resistenciata yapaptiykiqa, condensadorqa huntakun…",
+  "Si aumentas la resistencia, el condensador se carga…":
+    "Resistenciata yapaptiykiqa, condensadorqa huntakun…",
   "Más rápido": "Aswan utqaylla",
   "Más lento": "Aswan allillamanta",
   Igual: "Kikillan",
   "τ = R × C. Más resistencia significa menos corriente y, por tanto, más tiempo.":
     "τ = R × C. Aswan resistencia kaptinqa aswan pisi corrientem kan, chaymi aswan tiempota suyana.",
-  "Después de un tiempo τ, ¿cuánta carga tiene?": "Huk τ tiempo pasaptin, ¿hayka cargayuqtaq?",
+  "Después de un tiempo τ, ¿cuánta carga tiene?":
+    "Huk τ tiempo pasaptin, ¿hayka cargayuqtaq?",
   "El 100 %": "100 %",
   "Alrededor del 63 %": "Yaqa 63 %",
   "El 10 %": "10 %",
@@ -117,12 +133,16 @@ const dict: Record<string, string> = {
     "Diodoqa corrienteta huk lawllamanmi pasachin. LED-qa huk diodom, chaymantapas kanchantaqmi. Kaypim hukta tikranki, hinaspa sapa llimpi ima voltajeta necesitasqanta qawanki.",
   "Dale la vuelta al diodo, cambia de tipo y sube el voltaje para ver cuándo empieza a conducir.":
     "Diodota tikray, huk clasemanpas tikray, hinaspa voltajeta wichachiy, haykapi corrienteta pasachiyta qallarisqanta qawanaykipaq.",
-  "La corriente solo pasa de ánodo a cátodo": "Corrienteqa anodomanta catodollamanmi pasan",
-  "Un diodo de silicio se queda con unos 0,7 V": "Silicio diodoqa yaqa 0,7 V-wanmi qipan",
-  "Cada color de LED necesita un voltaje distinto": "Sapa llimpi LED-mi huk niraq voltajeta necesitan",
+  "La corriente solo pasa de ánodo a cátodo":
+    "Corrienteqa anodomanta catodollamanmi pasan",
+  "Un diodo de silicio se queda con unos 0,7 V":
+    "Silicio diodoqa yaqa 0,7 V-wanmi qipan",
+  "Cada color de LED necesita un voltaje distinto":
+    "Sapa llimpi LED-mi huk niraq voltajeta necesitan",
   "Dale la vuelta al diodo con al menos 3 V y comprueba que la corriente se corta.":
     "Diodota tikray, 3 V-wan utaq aswanwan, hinaspa corriente kuchukusqanta qaway.",
-  "Ponlo al derecho y enciende un LED rojo.": "Allin lawman churaspa puka LED-ta kanchachiy.",
+  "Ponlo al derecho y enciende un LED rojo.":
+    "Allin lawman churaspa puka LED-ta kanchachiy.",
   "Enciende un LED azul. Vas a necesitar más voltaje que con el rojo.":
     "Anqas LED-ta kanchachiy. Pukawan kasqanmantapas aswan voltajetam necesitanki.",
   Diodo: "Diodo",
@@ -149,19 +169,22 @@ const dict: Record<string, string> = {
     "Diodokunaqa circuitokunatam tikrasqa tinkichiymanta waqaychanku, hinaspa cargadorkunapa ukunpim enchufepa corriente alternanta corriente continuaman tikranku.",
   "Los LEDs están en todas partes: indicadores, pantallas, focos. En la placa madre, los pequeños LEDs de diagnóstico son exactamente esto.":
     "LED-kunaqa maypipas kachkanmi: willaq kanchaykunapi, pantallakunapi, focokunapi. Placa madrepi uchuy diagnostico LED-kunapas kaykunallataqmi.",
-  "¿Qué pasa si conectas un diodo al revés?": "¿Diodota tikrasqata tinkichiptiyki imataq pasan?",
+  "¿Qué pasa si conectas un diodo al revés?":
+    "¿Diodota tikrasqata tinkichiptiyki imataq pasan?",
   "Conduce el doble": "Iskay kutita pasachin",
   "No deja pasar corriente": "Corrienteta mana pasachinchu",
   "Se convierte en resistencia": "Resistenciaman tikrakun",
   "El diodo solo conduce de ánodo a cátodo. En sentido contrario bloquea.":
     "Diodoqa anodomanta catodollamanmi pasachin. Huk lawmanqa harkanmi.",
-  "¿Qué pata de un LED es el positivo (ánodo)?": "¿LED-pa mayqin chakintaq positivo (anodo)?",
+  "¿Qué pata de un LED es el positivo (ánodo)?":
+    "¿LED-pa mayqin chakintaq positivo (anodo)?",
   "La más larga": "Aswan suni kaq",
   "La más corta": "Aswan taksa kaq",
   Cualquiera: "Mayqinpas",
   "La pata larga es el ánodo. El cátodo es la corta y coincide con el lado plano de la cápsula.":
     "Suni chakinmi anodo. Catodoqa taksa kaqmi, capsulapa pampa lawninpim kachkan.",
-  "Con 2,5 V, ¿qué LED puede encender?": "2,5 V-wan, ¿mayqin LED-taq kanchayta atin?",
+  "Con 2,5 V, ¿qué LED puede encender?":
+    "2,5 V-wan, ¿mayqin LED-taq kanchayta atin?",
   "El azul (3 V)": "Anqas (3 V)",
   "El rojo (1,8 V)": "Puka (1,8 V)",
   Ninguno: "Manam mayqinpas",
@@ -176,10 +199,14 @@ const dict: Record<string, string> = {
   "Sube la señal de control poco a poco y mira cuánta corriente llega al foco.":
     "Kamachiq señalta pisi-pisimanta wichachiy, hinaspa hayka corriente focoman chayasqanta qaway.",
   "Tres patas: base, colector y emisor": "Kimsa chaki: base, colector, emisor",
-  "Una corriente pequeña controla una grande": "Uchuy corrientem hatun corrienteta kamachin",
-  "Un procesador tiene miles de millones de transistores": "Huk procesadorqa waranqa-waranqa millon transistorniyuqmi",
-  "Sube la señal hasta encender el foco al máximo.": "Señalta wichachiy, foco llapan kallpanwan kanchanankama.",
-  "Déjalo a medias: entre 80 y 120 mA por el foco.": "Kuskanllapi saqiy: foconta 80 mA-manta 120 mA-kama.",
+  "Una corriente pequeña controla una grande":
+    "Uchuy corrientem hatun corrienteta kamachin",
+  "Un procesador tiene miles de millones de transistores":
+    "Huk procesadorqa waranqa-waranqa millon transistorniyuqmi",
+  "Sube la señal hasta encender el foco al máximo.":
+    "Señalta wichachiy, foco llapan kallpanwan kanchanankama.",
+  "Déjalo a medias: entre 80 y 120 mA por el foco.":
+    "Kuskanllapi saqiy: foconta 80 mA-manta 120 mA-kama.",
   "Encuentra una señal mayor que cero que todavía no encienda el foco.":
     "Ceromanta aswan hatun señalta tariy, focota manaraq kanchachiqta.",
   "Base (B)": "Base (B)",
@@ -207,7 +234,8 @@ const dict: Record<string, string> = {
     "Transistorta iskay puntallanpi llamkachiptiykiqa, wañusqa utaq hapisqa, huk 0-ta huk 1-ta tarinki. Chaymi llapa digital kaqpa tiqsin.",
   "Los chips usan un tipo llamado MOSFET, que se controla con voltaje en vez de corriente, pero la idea es la misma. El procesador de la primera lección tiene miles de millones.":
     "Chipkunaqa MOSFET sutiyuq clasetam llamkachinku, chaytaqa voltajewanmi kamachina, manam corrientewanchu, ichaqa yuyayqa kikillanmi. Ñawpaq kaq yachanapi procesadorqa waranqa-waranqa millontam hapin.",
-  "¿Qué pata controla al transistor?": "¿Mayqin chakitaq transistorta kamachin?",
+  "¿Qué pata controla al transistor?":
+    "¿Mayqin chakitaq transistorta kamachin?",
   "El colector": "Colector",
   "La base": "Base",
   "El emisor": "Emisor",
@@ -215,12 +243,15 @@ const dict: Record<string, string> = {
     "Basepi uchuy corrientem colectormanta emisorman hayka corriente pasananta kamachin.",
   "¿Por qué se usa un transistor para mover un motor con Arduino?":
     "¿Imaraykutaq Arduinowan motorta kuyuchinapaq transistorta llamkachinku?",
-  "Porque el pin no puede dar tanta corriente": "Pin chayna achka corrienteta mana quyta atisqanrayku",
-  "Porque el motor necesita más resistencia": "Motor aswan resistenciata necesitasqanrayku",
+  "Porque el pin no puede dar tanta corriente":
+    "Pin chayna achka corrienteta mana quyta atisqanrayku",
+  "Porque el motor necesita más resistencia":
+    "Motor aswan resistenciata necesitasqanrayku",
   "Para que el motor gire al revés": "Motor huk lawman muyunanpaq",
   "El pin controla la base con muy poca corriente y el transistor maneja la corriente grande del motor.":
     "Pinmi ancha pisi corrientewan baseta kamachin, transistorñataqmi motorpa hatun corriententa apan.",
-  "Un transistor en saturación se comporta como…": "Saturacionpi kaq transistorqa kayna hinam…",
+  "Un transistor en saturación se comporta como…":
+    "Saturacionpi kaq transistorqa kayna hinam…",
   "Un interruptor cerrado": "Wichqasqa interruptor",
   "Un interruptor abierto": "Kichasqa interruptor",
   "Una batería": "Huk bateria",

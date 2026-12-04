@@ -1,7 +1,8 @@
 "use client";
 
 import { CSSProperties, PointerEvent, useEffect, useMemo, useRef, useState } from "react";
-import { BOARD, Box, parts, traces } from "../lib/board";
+import { BOARD, Box, parts as rawParts, traces } from "../lib/board";
+import { useLang } from "../lib/i18n";
 import {
   CloseIcon,
   CubeIcon,
@@ -107,6 +108,7 @@ function Minimap({
   selected: string | null;
   onCenter: (x: number, y: number) => void;
 }) {
+  const { t } = useLang();
   const flat = (r: { x: number; y: number; w: number; d: number }) => {
     const q = rotateRect(r, rotation);
     return poly([project(q.x, q.y, 0), project(q.x + q.w, q.y, 0), project(q.x + q.w, q.y + q.d, 0), project(q.x, q.y + q.d, 0)]);
@@ -122,7 +124,7 @@ function Minimap({
     <div className="ap-minimap">
       <svg
         viewBox={`${full.x} ${full.y} ${full.w} ${full.h}`}
-        aria-label="Minimapa: toca para centrar la vista"
+        aria-label={t("Minimapa: toca para centrar la vista")}
         role="img"
         onClick={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();
@@ -130,7 +132,7 @@ function Minimap({
         }}
       >
         <polygon points={flat({ x: 0, y: 0, w: BOARD.width, d: BOARD.depth })} className="ap-minimap-board" />
-        {parts.map((part) =>
+        {rawParts.map((part) =>
           part.boxes
             .filter((box) => !box.z)
             .map((box, i) => (
@@ -163,6 +165,8 @@ export default function IsoBoard({
   onView3D,
   className,
 }: IsoBoardProps) {
+  const { t, loc } = useLang();
+  const parts = loc(rawParts);
   const [rotation, setRotation] = useState<Rotation>(0);
   const [zoomIndex, setZoomIndex] = useState(0);
   const [pan, setPan] = useState<Point>([0, 0]);
@@ -227,7 +231,7 @@ export default function IsoBoard({
       const r = rotateRect(box, rotation);
       list.push({ key, partId, box, depth: r.x + r.w / 2 + r.y + r.d / 2, z: box.z ?? 0 });
     };
-    parts.forEach((part) => part.boxes.forEach((box, i) => push(`${part.id}-${i}`, box, part.id)));
+    rawParts.forEach((part) => part.boxes.forEach((box, i) => push(`${part.id}-${i}`, box, part.id)));
     return list.sort((a, b) => a.depth - b.depth || a.z - b.z);
   }, [rotation]);
 
@@ -338,7 +342,7 @@ export default function IsoBoard({
           className="ap-board-svg"
           viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
           role="img"
-          aria-label="Placa madre en vista isométrica"
+          aria-label={t("Placa madre en vista isométrica")}
           onClick={(event) => {
             if (event.target === event.currentTarget) select(null);
           }}
@@ -414,18 +418,18 @@ export default function IsoBoard({
         }}
       />
 
-      <div className="ap-toolbar" role="toolbar" aria-label="Controles de la placa">
-        <button type="button" className="ap-tool" onClick={() => setRotation(((rotation + 3) % 4) as Rotation)} aria-label="Girar a la izquierda">
+      <div className="ap-toolbar" role="toolbar" aria-label={t("Controles de la placa")}>
+        <button type="button" className="ap-tool" onClick={() => setRotation(((rotation + 3) % 4) as Rotation)} aria-label={t("Girar a la izquierda")}>
           <RotateLeftIcon />
         </button>
-        <button type="button" className="ap-tool" onClick={() => setRotation(((rotation + 1) % 4) as Rotation)} aria-label="Girar a la derecha">
+        <button type="button" className="ap-tool" onClick={() => setRotation(((rotation + 1) % 4) as Rotation)} aria-label={t("Girar a la derecha")}>
           <RotateRightIcon />
         </button>
         <span className="ap-tool-sep" />
-        <button type="button" className="ap-tool" onClick={() => setZoom(zoomIndex - 1)} disabled={zoomIndex === 0} aria-label="Alejar">
+        <button type="button" className="ap-tool" onClick={() => setZoom(zoomIndex - 1)} disabled={zoomIndex === 0} aria-label={t("Alejar")}>
           <MinusIcon />
         </button>
-        <button type="button" className="ap-tool" onClick={() => setZoom(zoomIndex + 1)} disabled={zoomIndex === ZOOMS.length - 1} aria-label="Acercar">
+        <button type="button" className="ap-tool" onClick={() => setZoom(zoomIndex + 1)} disabled={zoomIndex === ZOOMS.length - 1} aria-label={t("Acercar")}>
           <PlusIcon />
         </button>
         <span className="ap-tool-sep" />
@@ -437,24 +441,24 @@ export default function IsoBoard({
             setZoom(0);
             select(null);
           }}
-          aria-label="Restablecer vista"
+          aria-label={t("Restablecer vista")}
         >
           <CompassIcon />
         </button>
         <span className="ap-tool-sep" />
-        <button type="button" className={`ap-tool${showLabels ? " is-on" : ""}`} onClick={() => setShowLabels(!showLabels)} aria-pressed={showLabels} aria-label="Mostrar etiquetas">
+        <button type="button" className={`ap-tool${showLabels ? " is-on" : ""}`} onClick={() => setShowLabels(!showLabels)} aria-pressed={showLabels} aria-label={t("Mostrar etiquetas")}>
           <TagIcon />
         </button>
-        <button type="button" className={`ap-tool${energy ? " is-on" : ""}`} onClick={() => setEnergy(!energy)} aria-pressed={energy} aria-label="Mostrar flujo de energía">
+        <button type="button" className={`ap-tool${energy ? " is-on" : ""}`} onClick={() => setEnergy(!energy)} aria-pressed={energy} aria-label={t("Mostrar flujo de energía")}>
           <PulseIcon />
         </button>
       </div>
       {activePart && (
         <section className="ap-part-panel" aria-live="polite">
           <header className="ap-part-panel-head">
-            <span className="ap-eyebrow-strong">Componente</span>
+            <span className="ap-eyebrow-strong">{t("Componente")}</span>
             <span className="ap-eyebrow">{activePart.label}</span>
-            <button type="button" className="ap-icon-button" onClick={() => select(null)} aria-label="Cerrar ficha">
+            <button type="button" className="ap-icon-button" onClick={() => select(null)} aria-label={t("Cerrar ficha")}>
               <CloseIcon />
             </button>
           </header>
@@ -470,7 +474,7 @@ export default function IsoBoard({
           </dl>
           {activePart.model && onView3D && (
             <button type="button" className="ap-button ap-button-small ap-view3d" onClick={() => onView3D(activePart.model!)}>
-              <CubeIcon width={18} height={18} /> Ver la pieza en 3D
+              <CubeIcon width={18} height={18} /> {t("Ver la pieza en 3D")}
             </button>
           )}
         </section>

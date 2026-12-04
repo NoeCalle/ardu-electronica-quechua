@@ -10,16 +10,21 @@ const dict: Record<string, string> = {
     "Arduino Unoqa uchuy placam. Microcontroladorniyuqmi, llamkananpaq tukuy imayuqtaqmi: kallpayuq, USB-niyuq, piezakunata tinkinapaq pinkunayuq. Placa madreta hina qawapay.",
   "Toca los puntos turquesa de la placa para ver qué es cada zona.":
     "Placapi turquesa puntokunata llamiy, sapa kiti ima kasqanta qawanaykipaq.",
-  "Un microcontrolador ATmega328P a 16 MHz": "ATmega328P microcontrolador, 16 MHz-wan",
-  "14 pines digitales y 6 entradas analógicas": "14 digital pinkuna, 6 analogica yaykunakuna",
-  "Funciona con 5 V, por USB o con fuente externa": "5 V-wanmi llamkan: USB-wan utaq hawa fuentewan",
+  "Un microcontrolador ATmega328P a 16 MHz":
+    "ATmega328P microcontrolador, 16 MHz-wan",
+  "14 pines digitales y 6 entradas analógicas":
+    "14 digital pinkuna, 6 analogica yaykunakuna",
+  "Funciona con 5 V, por USB o con fuente externa":
+    "5 V-wanmi llamkan: USB-wan utaq hawa fuentewan",
   "¿Por dónde se le envían los programas desde la computadora?":
     "¿Maynintataq computadoramanta programakunata kachanchik?",
   "Toca la zona en la placa.": "Placapi kitita llamiy.",
-  "Toca el chip que guarda y ejecuta tu programa.": "Programaykita waqaychaq hinaspa ruwaq chipta llamiy.",
+  "Toca el chip que guarda y ejecuta tu programa.":
+    "Programaykita waqaychaq hinaspa ruwaq chipta llamiy.",
   "¿Dónde conectarías un sensor que entrega voltajes intermedios?":
     "¿Maypitaq chawpi voltajekunata quq sensorta tinkiwaq?",
-  "Encuentra el LED que ya viene conectado al pin 13.": "Pin 13-man ñam tinkisqa kaq LED-ta tariy.",
+  "Encuentra el LED que ya viene conectado al pin 13.":
+    "Pin 13-man ñam tinkisqa kaq LED-ta tariy.",
   Microcontrolador: "Microcontrolador",
   "ATmega328P: el chip largo de 28 patas. Guarda tu programa aunque desconectes la placa.":
     "ATmega328P: 28 chakiyuq suni chipmi. Placata kallpamanta hurquptiykipas programaykita waqaychanmi.",
@@ -27,7 +32,8 @@ const dict: Record<string, string> = {
   "Del 0 al 13. Leen o escriben 0 V o 5 V. Los marcados con ~ pueden hacer PWM.":
     "0-manta 13-kama. 0 V-ta utaq 5 V-ta qawanku utaq kachanku. ~ señalniyuqkunaqa PWM-ta ruwayta atinku.",
   "Entradas analógicas": "Analogica yaykunakuna",
-  "De A0 a A5. Miden voltajes entre 0 y 5 V.": "A0-manta A5-kama. 0 V-manta 5 V-kama voltajekunata tupunku.",
+  "De A0 a A5. Miden voltajes entre 0 y 5 V.":
+    "A0-manta A5-kama. 0 V-manta 5 V-kama voltajekunata tupunku.",
   Energía: "Kallpa",
   "USB o conector de 7 a 12 V. Los pines 5 V y GND alimentan tu circuito.":
     "USB utaq 7 V-manta 12 V-kama conector. 5 V hinaspa GND pinkunam circuitoykiman kallpata qunku.",
@@ -53,14 +59,16 @@ const dict: Record<string, string> = {
   "El microcontrolador guarda y ejecuta el programa. El cristal solo le marca el ritmo.":
     "Microcontroladormi programata waqaychan hinaspa ruwan. Cristalqa llamkay utqayllantam kamachin.",
   "¿Para qué sirven los pines A0 a A5?": "¿Imapaqtaq A0-manta A5-kama pinkuna?",
-  "Para medir voltajes entre 0 y 5 V": "0 V-manta 5 V-kama voltajekunata tupunapaq",
+  "Para medir voltajes entre 0 y 5 V":
+    "0 V-manta 5 V-kama voltajekunata tupunapaq",
   "Para alimentar motores": "Motorkunaman kallpata qunapaq",
   "Para conectar el USB": "USB-ta tinkinapaq",
   "Son entradas analógicas: convierten un voltaje en un número de 0 a 1023.":
     "Analogica yaykunakunam: voltajeta 0-manta 1023-kama yupayman tikranku.",
   "¿Qué es GND?": "¿Imataq GND?",
   "Un pin de 5 V": "5 V-niyuq pin",
-  "El punto de 0 V al que vuelve la corriente": "0 V punto, chaymanmi corriente kutin",
+  "El punto de 0 V al que vuelve la corriente":
+    "0 V punto, chaymanmi corriente kutin",
   "El botón de reinicio": "Musuqmanta qallarichiq boton",
   "GND (tierra) es la referencia de 0 V. Todo circuito necesita volver a él para cerrarse.":
     "GND-qa (allpa) 0 V kasqanta qawachiq puntom. Llapa circuitom wichqakunanpaq chayman kutinan.",
@@ -72,8 +80,10 @@ const dict: Record<string, string> = {
     "Yaqa llapa runapa Arduinopi ñawpaq kaq programanqa LED-tam chipipichin. Chunka siqillam, ichaqa tukuy imayuqmi: pinta allichay, chayman kachay, suyay.",
   "Cambia los tiempos y mira cómo cambian el código, el LED y la señal.":
     "Tiempokunata tikray, hinaspa codigo, LED, señal imayna tikrakusqanta qaway.",
-  "setup() se ejecuta una vez; loop() se repite siempre": "setup()-qa huk kutillatam ruwakun; loop()-qa sapa kutim kutipakun",
-  "digitalWrite pone un pin en HIGH (5 V) o LOW (0 V)": "digitalWrite-qa pinta HIGH-pi (5 V) utaq LOW-pi (0 V) churan",
+  "setup() se ejecuta una vez; loop() se repite siempre":
+    "setup()-qa huk kutillatam ruwakun; loop()-qa sapa kutim kutipakun",
+  "digitalWrite pone un pin en HIGH (5 V) o LOW (0 V)":
+    "digitalWrite-qa pinta HIGH-pi (5 V) utaq LOW-pi (0 V) churan",
   "delay(1000) espera un segundo": "delay(1000)-qa huk segundota suyan",
   "Haz que parpadee rápido: 200 ms o menos, tanto encendido como apagado.":
     "Utqaylla chipipichiy: 200 ms utaq aswan pisi, kanchachkaptinpas wañusqa kaptinpas.",
@@ -85,7 +95,8 @@ const dict: Record<string, string> = {
   "Le dice al chip que el pin 13 se usará como salida. Se hace una sola vez, en setup().":
     "Chipmanmi nin: pin 13-qa lluqsina hinam llamkanqa. Huk kutillatam ruwakun, setup()-pi.",
   "digitalWrite(13, HIGH)": "digitalWrite(13, HIGH)",
-  "Pone el pin 13 en 5 V. Con LOW lo pone en 0 V.": "Pin 13-ta 5 V-pi churan. LOW-wanqa 0 V-pim churan.",
+  "Pone el pin 13 en 5 V. Con LOW lo pone en 0 V.":
+    "Pin 13-ta 5 V-pi churan. LOW-wanqa 0 V-pim churan.",
   "delay(ms)": "delay(ms)",
   "Detiene el programa la cantidad de milisegundos indicada. 1000 ms son un segundo.":
     "Programata sayachin, nisqa milisegundokunakama. 1000 ms-qa huk segundom.",
@@ -120,7 +131,8 @@ const dict: Record<string, string> = {
   "Pone el pin 13 en 0 V": "Pin 13-ta 0 V-pi churan",
   "Pone el pin 13 en 5 V": "Pin 13-ta 5 V-pi churan",
   "Lee el pin 13": "Pin 13-ta qawan",
-  "LOW es 0 V: el LED conectado al pin se apaga.": "LOW-qa 0 V-mi: pinman tinkisqa LED wañun.",
+  "LOW es 0 V: el LED conectado al pin se apaga.":
+    "LOW-qa 0 V-mi: pinman tinkisqa LED wañun.",
 
   // Pulsa un botón
   "Pulsa un botón": "Botonta ñitiy",
@@ -129,9 +141,12 @@ const dict: Record<string, string> = {
     "Kunankamaqa Arduino rimallarqam. Botonwanmi uyariyta yachan: pin 0-pichus 1-pichus kasqanta qawan, hinaspa ima ruwananta akllan.",
   "Mantén pulsado el botón y mira el LED. Luego cambia de programa sin tocar el circuito.":
     "Botonta ñitisqata hapiy, hinaspa LED-ta qaway. Chaymanta programata tikray, circuitota mana llamispa.",
-  "digitalRead lee si un pin está en HIGH o LOW": "digitalRead-qa pin HIGH-pichus LOW-pichus kasqanta qawan",
-  "Una resistencia a GND evita lecturas al azar": "GND-man tinkisqa resistenciam yanqa qawaykunata harkan",
-  "if … else: el programa elige entre dos caminos": "if … else: programam iskay ñanmanta hukta akllan",
+  "digitalRead lee si un pin está en HIGH o LOW":
+    "digitalRead-qa pin HIGH-pichus LOW-pichus kasqanta qawan",
+  "Una resistencia a GND evita lecturas al azar":
+    "GND-man tinkisqa resistenciam yanqa qawaykunata harkan",
+  "if … else: el programa elige entre dos caminos":
+    "if … else: programam iskay ñanmanta hukta akllan",
   "En modo Directo, enciende el LED manteniendo el botón pulsado.":
     "Directo nisqapi, botonta ñitisqata hapispa LED-ta kanchachiy.",
   "Usa el botón del simulador.": "Simuladorpa botonninta llamkachiy.",
@@ -163,14 +178,17 @@ const dict: Record<string, string> = {
     "Simuladorpa kimsan programankunam kikin cablekunallawan llamkan. Codigollam tikrakun.",
   "El modo Interruptor necesita memoria: guarda en una variable si el LED está encendido y la cambia solo en el instante en que el botón pasa de suelto a pulsado.":
     "Interruptor nisqaqa memoriatam munan: LED kanchachkasqanta utaq wañusqa kasqanta huk variablepi waqaychan. Chaytaqa boton kacharisqamanta ñitisqaman pasasqan ratollapim tikran.",
-  "¿Qué instrucción lee el estado de un botón?": "¿Mayqin kamachiytaq boton imayna kasqanta qawan?",
+  "¿Qué instrucción lee el estado de un botón?":
+    "¿Mayqin kamachiytaq boton imayna kasqanta qawan?",
   digitalWrite: "digitalWrite",
   digitalRead: "digitalRead",
   delay: "delay",
   "digitalRead(pin) devuelve HIGH o LOW según el voltaje del pin.":
     "digitalRead(pin)-qa pinpa voltajenman hinam HIGH-ta utaq LOW-ta kutichin.",
-  "¿Para qué sirve la resistencia de 10 kΩ a GND?": "¿Imapaqtaq GND-man tinkisqa 10 kΩ resistencia?",
-  "Para que el pin lea 0 mientras el botón está suelto": "Boton kacharisqa kanankama pin 0-ta qawananpaq",
+  "¿Para qué sirve la resistencia de 10 kΩ a GND?":
+    "¿Imapaqtaq GND-man tinkisqa 10 kΩ resistencia?",
+  "Para que el pin lea 0 mientras el botón está suelto":
+    "Boton kacharisqa kanankama pin 0-ta qawananpaq",
   "Para que el LED brille más": "LED aswanta kanchananpaq",
   "Para proteger el USB": "USB-ta waqaychanapaq",
   "Sin ella, el pin quedaría al aire y leería valores al azar.":
@@ -191,12 +209,15 @@ const dict: Record<string, string> = {
     "Muyuchinata muyuchiy, hinaspa voltaje imayna yupayman tikrakusqanta qaway. Chaymanta programata tikray.",
   "analogRead convierte de 0 a 5 V en un número de 0 a 1023":
     "analogRead-qa 0 V-manta 5 V-kamata 0-manta 1023-kama yupayman tikran",
-  "Una perilla es una resistencia que cambia al girar": "Muyuchinaqa muyuchiptinchik tikrakuq resistenciam",
+  "Una perilla es una resistencia que cambia al girar":
+    "Muyuchinaqa muyuchiptinchik tikrakuq resistenciam",
   "Comparar con un umbral convierte una medida en una decisión":
     "Tupusqata umbralwan tupachispam programa imatapas akllan",
-  "Deja la lectura cerca de la mitad: entre 480 y 540.": "Qawasqata kuskan hichpapi saqiy: 480-manta 540-kama.",
+  "Deja la lectura cerca de la mitad: entre 480 y 540.":
+    "Qawasqata kuskan hichpapi saqiy: 480-manta 540-kama.",
   "Llega a la lectura máxima: 1023.": "Aswan hatun qawasqaman chayay: 1023.",
-  "Cambia al programa Alarma y haz que se dispare.": "Alarma programaman tikray, hinaspa alarmata waqachiy.",
+  "Cambia al programa Alarma y haz que se dispare.":
+    "Alarma programaman tikray, hinaspa alarmata waqachiy.",
   Potenciómetro: "Potenciometro",
   "Una perilla con tres patas: 5 V, GND y una del medio que entrega un voltaje entre ambos según el giro.":
     "Kimsa chakiyuq muyuchinam: 5 V, GND, chawpi chaki. Chawpi chakim muyuchisqaman hina iskayninpa chawpinpi voltajeta qun.",
@@ -209,7 +230,8 @@ const dict: Record<string, string> = {
   "De voltaje a número": "Voltajemanta yupayman",
   "El Arduino tiene un conversor que divide el rango de 0 a 5 V en 1024 escalones. Cada escalón mide unos 0,005 V. analogRead(A0) te dice en qué escalón está el voltaje.":
     "Arduinoqa conversorniyuqmi. Chaymi 0 V-manta 5 V-kamata 1024 patakunapi rakin. Sapa patam yaqa 0,005 V. analogRead(A0)-mi voltaje mayqin patapi kasqanta willasunki.",
-  "Así, 2,5 V se leen como 512 y 5 V como 1023.": "Chaynapim 2,5 V-qa 512 hina qawakun, 5 V-ñataq 1023 hina.",
+  "Así, 2,5 V se leen como 512 y 5 V como 1023.":
+    "Chaynapim 2,5 V-qa 512 hina qawakun, 5 V-ñataq 1023 hina.",
   "Sensores de verdad": "Chiqap sensorkuna",
   "Un potenciómetro es un divisor de voltaje: dos resistencias en serie cuyo reparto cambia al girar. Es la lección de serie y paralelo puesta a trabajar.":
     "Potenciometroqa voltaje rakiqmi: seriepi iskay resistenciakuna, muyuchiptinchikmi voltaje rakisqanku tikrakun. Serie hinaspa paralelo yachanam, kunanqa llamkachkan.",
@@ -220,15 +242,19 @@ const dict: Record<string, string> = {
     "Chaynallata llamkachiyta atinki, kanchayta yapanapaq utaq pisiyachinapaq hina. Utaq umbralwan tupachiyta atinki imatapas akllanapaq: tutayaptinqa kanchayta hapichiy.",
   "Ese segundo caso es el termostato de la lección del microcontrolador, ahora con el código real.":
     "Chay iskay kaqmi microcontrolador yachanapi qawasqanchik termostato, kunanqa chiqap codigowan.",
-  "¿Qué rango de números devuelve analogRead?": "¿Maymanta maykama yupaykunatataq analogRead kutichin?",
+  "¿Qué rango de números devuelve analogRead?":
+    "¿Maymanta maykama yupaykunatataq analogRead kutichin?",
   "De 0 a 1": "0-manta 1-kama",
   "De 0 a 255": "0-manta 255-kama",
   "De 0 a 1023": "0-manta 1023-kama",
-  "El conversor tiene 1024 escalones: del 0 al 1023.": "Conversorqa 1024 patayuqmi: 0-manta 1023-kama.",
-  "Si el pin A0 recibe 2,5 V, la lectura será de unos…": "A0 pinman 2,5 V chayaptinqa, qawasqan yaqa kayna kanqa…",
+  "El conversor tiene 1024 escalones: del 0 al 1023.":
+    "Conversorqa 1024 patayuqmi: 0-manta 1023-kama.",
+  "Si el pin A0 recibe 2,5 V, la lectura será de unos…":
+    "A0 pinman 2,5 V chayaptinqa, qawasqan yaqa kayna kanqa…",
   "2,5 V es la mitad de 5 V, así que la lectura es la mitad de 1023.":
     "2,5 V-qa 5 V-pa kuskanmi, chaymi qawasqapas 1023-pa kuskan.",
-  "¿Qué pin usarías para leer un sensor de luz?": "¿Mayqin pintataq kanchay sensorta qawanapaq llamkachiwaq?",
+  "¿Qué pin usarías para leer un sensor de luz?":
+    "¿Mayqin pintataq kanchay sensorta qawanapaq llamkachiwaq?",
   "Uno analógico, como A0": "Huk analogico pinta, A0 hinata",
   "El pin 13": "Pin 13-ta",
   "El pin GND": "GND pinta",
@@ -247,11 +273,16 @@ const dict: Record<string, string> = {
     "Porcentajeta kuyuchiy, hinaspa señalta qaway. Chaymanta LED-pa rantinpi motorta churay.",
   "PWM: encender y apagar cientos de veces por segundo":
     "PWM: sapa segundopi pachak-pachak kutita kanchachiy, wañuchiy",
-  "El porcentaje de tiempo encendido decide el brillo": "Hayka porcentaje tiempo kanchasqanmi kanchayta kamachin",
-  "analogWrite acepta valores de 0 a 255": "analogWrite-qa 0-manta 255-kama valorkunatam chaskin",
-  "Deja la señal encendida exactamente la mitad del tiempo.": "Señalta tiempopa chiqap kuskanninpi kanchachkaqta saqiy.",
-  "Consigue un brillo tenue: entre 5 % y 20 %.": "Pisi kanchayta tariy: 5 %-manta 20 %-kama.",
-  "Cambia al motor y ponlo a toda velocidad.": "Motorman tikray, hinaspa tukuy utqayninwan purichiy.",
+  "El porcentaje de tiempo encendido decide el brillo":
+    "Hayka porcentaje tiempo kanchasqanmi kanchayta kamachin",
+  "analogWrite acepta valores de 0 a 255":
+    "analogWrite-qa 0-manta 255-kama valorkunatam chaskin",
+  "Deja la señal encendida exactamente la mitad del tiempo.":
+    "Señalta tiempopa chiqap kuskanninpi kanchachkaqta saqiy.",
+  "Consigue un brillo tenue: entre 5 % y 20 %.":
+    "Pisi kanchayta tariy: 5 %-manta 20 %-kama.",
+  "Cambia al motor y ponlo a toda velocidad.":
+    "Motorman tikray, hinaspa tukuy utqayninwan purichiy.",
   "Ciclo de trabajo": "Llamkay ciclo",
   "El porcentaje del tiempo que la señal está en 5 V. 25 % significa encendida un cuarto del tiempo.":
     "Señal 5 V-pi hayka porcentaje tiempo kasqanmi. 25 %-qa niyta munan: tiempopa tawa kaq rakillanpim kanchachkan.",
@@ -286,7 +317,8 @@ const dict: Record<string, string> = {
     "¿analogWrite-pa mayqin valornintaq yaqa kuskan kanchayta qun?",
   "El rango va de 0 a 255, así que la mitad es alrededor de 127.":
     "Yupaykunaqa 0-manta 255-kamam, chaymi kuskanqa yaqa 127.",
-  "¿Qué pines del Arduino Uno pueden hacer PWM?": "¿Arduino Unopa mayqin pinninkunataq PWM-ta ruwayta atin?",
+  "¿Qué pines del Arduino Uno pueden hacer PWM?":
+    "¿Arduino Unopa mayqin pinninkunataq PWM-ta ruwayta atin?",
   Todos: "Llapan",
   "Los marcados con ~": "~ señalniyuqkuna",
   "Solo los analógicos": "Analogicokunalla",
@@ -300,9 +332,12 @@ const dict: Record<string, string> = {
     "Yachayta tukunapaq, huk hunta proyecto: chakipi puriqkunapaq botonniyuq semaforo. Lluqsinakunayuqmi, huk yaykunayuq, tiempokunayuq. Programanñataqmi suyachkaspapas rikchasqa kanan.",
   "Mira un ciclo completo, cambia los tiempos y pulsa el botón del peatón mientras está en verde.":
     "Hunta ciclota qaway, tiempokunata tikray, hinaspa qumirpi kachkaptin chakipi puriqpa botonninta ñitiy.",
-  "Tres LEDs como salidas y un botón como entrada": "Kimsa LED lluqsinapaq, huk boton yaykunapaq",
-  "Una secuencia de estados: verde, amarillo, rojo": "Qatinakuq estadokuna: qumir, qillu, puka",
-  "millis() permite esperar sin dejar de escuchar": "millis()-wanmi suyachkaspapas uyariyta atinchik",
+  "Tres LEDs como salidas y un botón como entrada":
+    "Kimsa LED lluqsinapaq, huk boton yaykunapaq",
+  "Una secuencia de estados: verde, amarillo, rojo":
+    "Qatinakuq estadokuna: qumir, qillu, puka",
+  "millis() permite esperar sin dejar de escuchar":
+    "millis()-wanmi suyachkaspapas uyariyta atinchik",
   "Observa un ciclo completo hasta que vuelva a ponerse en verde.":
     "Hunta ciclota qaway, musuqmanta qumirman kutinankama.",
   "Espera y observa el semáforo.": "Suyay, hinaspa semaforota qaway.",
@@ -335,7 +370,8 @@ const dict: Record<string, string> = {
     "Kay proyectopi ima kasqanta yuyariy: LED-kunata waqaychaq resistenciakuna, digital señalkuna, GND-man tinkisqa resistenciayuq yaykunakuna, qawaq, akllaq, ruwaq microcontrolador.",
   "Con estas piezas puedes armar una alarma, un riego automático o una lámpara que se enciende sola. El siguiente paso es hacerlo con un Arduino de verdad.":
     "Kay piezakunawanmi alarmata huñuyta atinki, kikillanmanta parquqta, utaq kikillanmanta kanchaq lamparata. Qatiq ruwanaqa chiqap Arduinowan ruwaymi.",
-  "¿Por qué no conviene usar delay() en este proyecto?": "¿Imanasqataq kay proyectopi delay()-ta mana llamkachinachu?",
+  "¿Por qué no conviene usar delay() en este proyecto?":
+    "¿Imanasqataq kay proyectopi delay()-ta mana llamkachinachu?",
   "Porque gasta más energía": "Aswan kallpata usuchisqanrayku",
   "Porque mientras espera, el programa no puede leer el botón":
     "Suyachkaspa programa botonta mana qawayta atisqanrayku",
@@ -343,10 +379,12 @@ const dict: Record<string, string> = {
   "delay() detiene todo. Con millis() el programa puede esperar y seguir atento a las entradas.":
     "delay()-qa tukuy imatam sayachin. millis()-wanqa programa suyayta atin, yaykunakunatapas qawachkallanmi.",
   "¿Qué devuelve millis()?": "¿Imatataq millis() kutichin?",
-  "Los milisegundos desde que se encendió el Arduino": "Arduino hapichisqamantapacha pasasqan milisegundokunata",
+  "Los milisegundos desde que se encendió el Arduino":
+    "Arduino hapichisqamantapacha pasasqan milisegundokunata",
   "El voltaje de un pin": "Huk pinpa voltajenta",
   "La hora del reloj de la computadora": "Computadorapa relojninpa horanta",
-  "Es un cronómetro que arranca al encender la placa.": "Placata hapichiptinchik qallariq cronometrom.",
+  "Es un cronómetro que arranca al encender la placa.":
+    "Placata hapichiptinchik qallariq cronometrom.",
   "¿Qué es una máquina de estados?": "¿Imataq estadokunapa maquinan?",
   "Un tipo de motor": "Huk laya motor",
   "Un programa que pasa por situaciones definidas, una a la vez":

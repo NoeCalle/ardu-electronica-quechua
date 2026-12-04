@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "../lib/i18n";
 import { Model3D, modelSrc } from "../lib/models";
 import { CloseIcon } from "./icons";
 
@@ -9,6 +10,7 @@ type Status = "loading" | "ready" | "error";
 export default function PartViewer({ model, onClose }: { model: Model3D; onClose: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("loading");
+  const { t } = useLang();
   const src = modelSrc(model.id);
   const fromTop = model.view === "top";
 
@@ -111,20 +113,20 @@ export default function PartViewer({ model, onClose }: { model: Model3D; onClose
 
   return (
     <div className="ap-viewer-layer">
-      <button type="button" className="ap-sheet-scrim" aria-label="Cerrar" onClick={onClose} />
-      <section className="ap-viewer" role="dialog" aria-modal="true" aria-label={`${model.name} en 3D`}>
+      <button type="button" className="ap-sheet-scrim" aria-label={t("Cerrar")} onClick={onClose} />
+      <section className="ap-viewer" role="dialog" aria-modal="true" aria-label={t("{nombre} en 3D", { nombre: model.name })}>
         <header className="ap-viewer-head">
-          <span className="ap-eyebrow-strong">Vista 3D</span>
+          <span className="ap-eyebrow-strong">{t("Vista 3D")}</span>
           <h2>{model.name}</h2>
-          <button type="button" className="ap-icon-button" onClick={onClose} aria-label="Cerrar">
+          <button type="button" className="ap-icon-button" onClick={onClose} aria-label={t("Cerrar")}>
             <CloseIcon />
           </button>
         </header>
         <div className="ap-viewer-body">
           <div className="ap-viewer-canvas" ref={mountRef}>
-            {status === "loading" && <p className="ap-viewer-status">Cargando modelo…</p>}
-            {status === "error" && <p className="ap-viewer-status">No se pudo cargar el modelo 3D.</p>}
-            {status === "ready" && <p className="ap-viewer-hint">Gira arrastrando · acerca con pellizco o rueda</p>}
+            {status === "loading" && <p className="ap-viewer-status">{t("Cargando modelo…")}</p>}
+            {status === "error" && <p className="ap-viewer-status">{t("No se pudo cargar el modelo 3D.")}</p>}
+            {status === "ready" && <p className="ap-viewer-hint">{t("Gira arrastrando · acerca con pellizco o rueda")}</p>}
           </div>
           <ul className="ap-viewer-notes">
             {model.notes.map((note) => (

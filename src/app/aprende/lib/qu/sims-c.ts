@@ -11,7 +11,7 @@ const dict: Record<string, string> = {
   "En pausa. En un Arduino real el programa nunca se detiene mientras tenga energía.":
     "Sayachisqa. Chiqap Arduinopiqa programa manam haykapipas sayanchu kallpayuq kaspaqa.",
   "Programa de Arduino": "Arduinopa programan",
-  Encendido: "Kanchachkan",
+  Encendido: "Hapisqa",
   Apagado: "Wañusqa",
   Pausar: "Sayachiy",
   Continuar: "Qatipay",

@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, useCallback, useRef } from "react";
+import { useLang } from "../lib/i18n";
 
 export type Tone = "ok" | "warn" | "danger" | "idle";
 export type SimProps = { onFlags?: (flags: string[]) => void };
@@ -31,7 +32,7 @@ export function useFlags(onFlags?: (flags: string[]) => void) {
 }
 
 export function SimFrame({
-  title = "Esquema",
+  title,
   caption,
   view,
   children,
@@ -41,11 +42,12 @@ export function SimFrame({
   view: ReactNode;
   children: ReactNode;
 }) {
+  const { t } = useLang();
   return (
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
-          <span className="ap-eyebrow-strong">{title}</span>
+          <span className="ap-eyebrow-strong">{title ?? t("Esquema")}</span>
           <span className="ap-eyebrow">{caption}</span>
         </div>
         <div className="ap-sim-body">

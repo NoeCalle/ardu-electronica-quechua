@@ -129,6 +129,7 @@
 
 .ap-progress-card {
   flex: 1 1 auto;
+  min-width: 0;
   max-width: 440px;
   display: flex;
   align-items: center;
@@ -191,6 +192,7 @@
 }
 
 .ap-clock {
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1280,6 +1282,7 @@ button.ap-lesson-row:hover {
 }
 
 .ap-status {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -2887,5 +2890,120 @@ button.ap-lesson-row:hover {
   .ap-build-layer,
   .ap-root .ap-build-slot.is-armed {
     animation: none;
+  }
+}
+
+/* Interruptor de idioma (apagado = español, encendido = quechua) */
+
+.ap-root .ap-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 999px;
+  background: var(--ap-card);
+  color: var(--ap-ink);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ap-lang-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ap-line-strong);
+  transition: background 160ms ease;
+}
+
+.ap-lang-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ap-card-strong);
+  box-shadow: 0 1px 2px rgba(31, 43, 61, 0.35);
+  transition: transform 160ms ease;
+}
+
+.ap-lang.is-on {
+  border-color: var(--ap-teal);
+}
+
+.ap-lang.is-on .ap-lang-track {
+  background: var(--ap-teal);
+}
+
+.ap-lang.is-on .ap-lang-thumb {
+  transform: translateX(16px);
+}
+
+/* En celular: marca a la izquierda, interruptor a la derecha y el progreso debajo. */
+.ap-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.ap-top .ap-status {
+  grid-column: 1 / -1;
+}
+
+.ap-top .ap-brand {
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  .ap-root .ap-lang-top {
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ap-lang-top .ap-lang-track {
+    width: 32px;
+    height: 20px;
+  }
+
+  .ap-lang-top .ap-lang-thumb {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ap-lang-top.is-on .ap-lang-thumb {
+    transform: translateX(12px);
+  }
+
+  .ap-top .ap-brand-title {
+    font-size: 1.12rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ap-top .ap-brand-tagline {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ap-top {
+    display: flex;
+  }
+
+  .ap-top .ap-brand {
+    margin-right: auto;
+  }
+
+  .ap-top .ap-status {
+    margin-left: 18px;
   }
 }

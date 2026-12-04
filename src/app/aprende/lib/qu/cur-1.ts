@@ -4,14 +4,20 @@ const dict: Record<string, string> = {
   "La placa por dentro": "Placapa ukun",
 
   // Lección 1
-  "12 piezas para explorar, del procesador a la pila CMOS": "12 piezakuna qawapanapaq, procesadormanta CMOS pilakama",
-  "Pistas de cobre: las calles que unen todo": "Anta pistakuna: llapanta tinkiq ñankuna",
-  "3 preguntas para comprobar lo aprendido": "3 tapukuykuna, yachakusqaykita qawanapaq",
+  "12 piezas para explorar, del procesador a la pila CMOS":
+    "12 piezakuna qawapanapaq, procesadormanta CMOS pilakama",
+  "Pistas de cobre: las calles que unen todo":
+    "Anta pistakuna: llapanta tinkiq ñankuna",
+  "3 preguntas para comprobar lo aprendido":
+    "3 tapukuykuna, yachakusqaykita qawanapaq",
   "Toca la pieza que guarda la hora cuando la computadora está apagada.":
     "Computadora wañusqa kaptin horata waqaychaq piezata llamiy.",
-  "Encuentra la memoria que se borra al apagar.": "Wañuchiptinchik chinkaq memoriata tariy.",
-  "¿Por dónde entra la energía de la fuente de poder?": "¿Maynintataq fuente de poderpa kallpan yaykun?",
-  "¿Dónde conectarías una tarjeta de video?": "¿Maypitaq tarjeta de videota tinkiwaq?",
+  "Encuentra la memoria que se borra al apagar.":
+    "Wañuchiptinchik chinkaq memoriata tariy.",
+  "¿Por dónde entra la energía de la fuente de poder?":
+    "¿Maynintataq fuente de poderpa kallpan yaykun?",
+  "¿Dónde conectarías una tarjeta de video?":
+    "¿Maypitaq tarjeta de videota tinkiwaq?",
   "Conoce la placa madre": "Placa madreta riqsiy",
   "El mapa de una computadora": "Computadorapa mapan",
   "Toda computadora tiene una placa principal donde se conectan las demás piezas. Antes de hablar de voltios o resistencias, vamos a recorrerla y entender qué hace cada zona.":
@@ -28,14 +34,16 @@ const dict: Record<string, string> = {
     "Marcan utaq modelon huk kaptinpas, yaqa llapa placakunam kikin lawkunayuq: procesadorpa zocalon, memoriapa ranurankuna, kallpapa conectornin, PCIe ranurakuna, waqaychana puertokuna.",
   "Aprender a ubicarlas es el primer paso para entender cualquier circuito, incluso uno tan pequeño como un Arduino.":
     "Maypi kasqankuta yachaymi ñawpaq kaq ruway, ima circuitotapas hamutanapaq, Arduino hina uchuychatapas.",
-  "¿Qué pieza hace los cálculos de la computadora?": "¿Mayqin piezataq computadorapa yupayninkunata ruwan?",
+  "¿Qué pieza hace los cálculos de la computadora?":
+    "¿Mayqin piezataq computadorapa yupayninkunata ruwan?",
   "La memoria RAM": "RAM memoria",
   "El procesador (CPU)": "Procesador (CPU)",
   "La pila CMOS": "CMOS pila",
   "El procesador ejecuta las instrucciones de los programas. La RAM solo guarda datos mientras trabajas.":
     "Procesadormi programakunapa kamachiyninkunata ruwan. RAM-qa llamkanaykikamallam willakuykunata waqaychan.",
   "¿Qué son las pistas de una placa?": "¿Imataq placapa pistankuna?",
-  "Caminos de cobre que conectan componentes": "Piezakunata tinkiq anta ñankuna",
+  "Caminos de cobre que conectan componentes":
+    "Piezakunata tinkiq anta ñankuna",
   "Etiquetas para identificar piezas": "Piezakunata riqsinapaq etiquetakuna",
   "Ranuras para tarjetas de video": "Tarjeta de videopaq ranurakuna",
   "Las pistas son líneas de cobre impresas en la placa que llevan energía y señales.":
@@ -49,12 +57,18 @@ const dict: Record<string, string> = {
     "RAM-qa chinkaq memoriam: willakuykunata hatallinanpaqmi kallpata munan. Chayraykum archivokunata discopi waqaychanchik.",
 
   // Lección 2
-  "12 V entran por el conector ATX y el de 8 pines": "12 V-mi ATX conectornintapas, 8 pinniyuq conectornintapas yaykun",
-  "Los VRM los bajan a ≈ 1,2 V para el procesador": "VRM-kunam procesadorpaq ≈ 1,2 V-man uraykachin",
-  "Convertir energía siempre genera calor": "Kallpata tikraspaqa sapa kutim rupay lluqsin",
-  "Encuentra el conector que alimenta solo al procesador.": "Procesadorllaman kallpata quq conectorta tariy.",
-  "Toca las piezas que bajan el voltaje para la CPU.": "CPU-paq voltajeta uraykachiq piezakunata llamiy.",
-  "¿Qué pieza trabaja con apenas ≈ 1,2 V?": "¿Mayqin piezataq ≈ 1,2 V-llawan llamkan?",
+  "12 V entran por el conector ATX y el de 8 pines":
+    "12 V-mi ATX conectornintapas, 8 pinniyuq conectornintapas yaykun",
+  "Los VRM los bajan a ≈ 1,2 V para el procesador":
+    "VRM-kunam procesadorpaq ≈ 1,2 V-man uraykachin",
+  "Convertir energía siempre genera calor":
+    "Kallpata tikraspaqa sapa kutim rupay lluqsin",
+  "Encuentra el conector que alimenta solo al procesador.":
+    "Procesadorllaman kallpata quq conectorta tariy.",
+  "Toca las piezas que bajan el voltaje para la CPU.":
+    "CPU-paq voltajeta uraykachiq piezakunata llamiy.",
+  "¿Qué pieza trabaja con apenas ≈ 1,2 V?":
+    "¿Mayqin piezataq ≈ 1,2 V-llawan llamkan?",
   "El camino de la energía": "Kallpapa ñannin",
   "De la fuente al procesador": "Fuentemanta procesadorkama",
   "La fuente de poder entrega 12 V, pero el procesador trabaja con poco más de 1 V. En esta lección seguimos la energía desde que entra a la placa hasta que llega a cada pieza.":
@@ -69,18 +83,23 @@ const dict: Record<string, string> = {
     "Procesadorqa ancha delicadom: 12 V chayaptinqa chaypachallam dañakunman. VRM-kunam (voltajeta allichaq modulokuna) chay 12 V-ta yaqa 1,2 V-man tikran, munasqallanman.",
   "Mientras más trabaja el procesador, más corriente piden los VRM. Por eso suelen tener disipadores de metal encima: convertir energía genera calor.":
     "Procesador aswan llamkaptinmi, VRM-kunapas aswan corrienteta mañan. Chayraykum hawanpi metal disipadorniyuq kanku: kallpata tikraspaqa rupaymi lluqsin.",
-  "Voltaje y corriente, en una frase": "Voltajewan corrientewan, pisi rimayllapi",
+  "Voltaje y corriente, en una frase":
+    "Voltajewan corrientewan, pisi rimayllapi",
   "El voltaje es el empuje que mueve la electricidad; la corriente es cuánta electricidad pasa realmente. En la siguiente unidad vamos a medirlos y jugar con ellos.":
     "Voltajeqa electricidadta kuyuchiq tanqaymi; corrienteñataqmi hayka electricidad chiqaptapuni pasasqan. Qatiq unidadpim tupusunchik, paykunawan pukllasunchik.",
-  "¿Por qué el procesador no recibe directamente 12 V?": "¿Imanasqataq procesador mana chiqallanta 12 V-ta chaskinchu?",
-  "Porque trabaja con un voltaje mucho menor y se dañaría": "Ancha pisi voltajewan llamkasqanrayku, dañakunmanmi",
+  "¿Por qué el procesador no recibe directamente 12 V?":
+    "¿Imanasqataq procesador mana chiqallanta 12 V-ta chaskinchu?",
+  "Porque trabaja con un voltaje mucho menor y se dañaría":
+    "Ancha pisi voltajewan llamkasqanrayku, dañakunmanmi",
   "Porque 12 V es muy poco para él": "12 V paypaq ancha pisi kasqanrayku",
   "Porque solo funciona con pilas": "Pilakunallawan llamkasqanrayku",
   "Los procesadores modernos usan alrededor de 1 a 1,4 V. Los VRM se encargan de bajar el voltaje.":
     "Kunan procesadorkunaqa yaqa 1 V-manta 1,4 V-kamam llamkanku. VRM-kunam voltajeta uraykachinku.",
-  "¿Para qué tienen disipadores los VRM?": "¿Imapaqtaq VRM-kuna disipadorniyuq?",
+  "¿Para qué tienen disipadores los VRM?":
+    "¿Imapaqtaq VRM-kuna disipadorniyuq?",
   "Para verse mejor": "Aswan sumaq rikurinanpaq",
-  "Para eliminar el calor que generan al convertir energía": "Kallpata tikraspa lluqsiq rupayta hurqunanpaq",
+  "Para eliminar el calor que generan al convertir energía":
+    "Kallpata tikraspa lluqsiq rupayta hurqunanpaq",
   "Para guardar energía": "Kallpata waqaychananpaq",
   "Ninguna conversión es perfecta: parte de la energía se pierde como calor y hay que sacarlo.":
     "Manam ima tikraypas perfectochu: kallpapa huk rakinmi rupayman tukuspa chinkan, chaytam hurquna.",
@@ -89,23 +108,29 @@ const dict: Record<string, string> = {
   "Electricidad básica": "Electricidadpa qallariynin",
 
   // Lección 3
-  "V = I × R: la ley de Ohm en una línea": "V = I × R: Ohmpa leynin huk siqillapi",
-  "La resistencia limita cuánta corriente pasa": "Resistenciam hayka corriente pasananta harkan",
+  "V = I × R: la ley de Ohm en una línea":
+    "V = I × R: Ohmpa leynin huk siqillapi",
+  "La resistencia limita cuánta corriente pasa":
+    "Resistenciam hayka corriente pasananta harkan",
   "Un LED común aguanta unos 20 mA": "Riqsisqa LED-qa yaqa 20 mA-tam aguantan",
   "Haz que pasen entre 15 y 20 mA: brillo máximo sin forzar el LED.":
     "15 mA-manta 20 mA-kama pasachiy: LED-ta mana ñakarichispa aswan kanchananpaq.",
-  "Ahora quema el LED. En la simulación no cuesta nada.": "Kunanqa LED-ta rupachiy. Simuladorpiqa manam imapas chaninchu.",
-  "Deja el LED apagado bajando el voltaje por debajo de 2 V.": "Voltajeta 2 V-manta urayman uraykachispa LED-ta wañusqata saqiy.",
-  "Batería": "Bateria",
-  "Da el empuje: el voltaje. En el simulador va de 0 a 12 V.": "Tanqayta qun: voltajeta. Simuladorpim 0 V-manta 12 V-kama rin.",
-  "Resistencia": "Resistencia",
+  "Ahora quema el LED. En la simulación no cuesta nada.":
+    "Kunanqa LED-ta rupachiy. Simuladorpiqa manam imapas chaninchu.",
+  "Deja el LED apagado bajando el voltaje por debajo de 2 V.":
+    "Voltajeta 2 V-manta urayman uraykachispa LED-ta wañusqata saqiy.",
+  Batería: "Bateria",
+  "Da el empuje: el voltaje. En el simulador va de 0 a 12 V.":
+    "Tanqayta qun: voltajeta. Simuladorpim 0 V-manta 12 V-kama rin.",
+  Resistencia: "Resistencia",
   "Frena la corriente. Usamos valores comerciales de 47 Ω a 2,2 kΩ.":
     "Corrienteta harkan. 47 Ω-manta 2,2 kΩ-kama rantina valorkunatam llamkachinchik.",
-  "LED": "LED",
+  LED: "LED",
   "Un diodo que emite luz. Necesita ≈ 2 V para encender y aguanta ≈ 20 mA.":
     "Kanchayta quq diodom. Kanchananpaqmi ≈ 2 V-ta munan, ≈ 20 mA-tataqmi aguantan.",
-  "Cables": "Cablekuna",
-  "Cierran el circuito: si el camino se corta, no pasa corriente.": "Circuitota wichqanku: ñan kuchukuptinqa manam corriente pasanchu.",
+  Cables: "Cablekuna",
+  "Cierran el circuito: si el camino se corta, no pasa corriente.":
+    "Circuitota wichqanku: ñan kuchukuptinqa manam corriente pasanchu.",
   "Voltaje, corriente y resistencia": "Voltaje, corriente, resistencia",
   "La ley de Ohm": "Ohmpa leynin",
   "Tres palabras explican casi toda la electrónica. Aquí las vas a ver en acción con tu primer circuito simulado: una batería, una resistencia y un LED.":
@@ -124,10 +149,11 @@ const dict: Record<string, string> = {
     "Huk LED-mi kanchananpaq yaqa 2 V-ta mikun, chaymi circuitopa corrienten I = (V − 2 V) ÷ R. Riqsisqa LED-qa yaqa 20 mA-tam (0,020 A) aguantan; chaymanta aswan kaptinqa rupanmi.",
   "Si subes la resistencia y el voltaje queda igual, la corriente…":
     "Resistenciata wichachiptiyki, voltaje kikillan kaptin, corrienteqa…",
-  "Sube": "Wichan",
-  "Baja": "Uraykun",
+  Sube: "Wichan",
+  Baja: "Uraykun",
   "No cambia": "Manam tikrakunchu",
-  "I = V ÷ R: si R crece, I se hace más pequeña.": "I = V ÷ R: R wiñaptinqa, I aswan uchuymanmi tukun.",
+  "I = V ÷ R: si R crece, I se hace más pequeña.":
+    "I = V ÷ R: R wiñaptinqa, I aswan uchuymanmi tukun.",
   "Con 5 V, un LED (2 V) y una resistencia de 150 Ω, ¿cuánta corriente pasa?":
     "5 V-wan, huk LED-wan (2 V), 150 Ω resistenciawan, ¿hayka corrientetaq pasan?",
   "Unos 20 mA": "Yaqa 20 mA",
@@ -135,9 +161,11 @@ const dict: Record<string, string> = {
   "Unos 2 mA": "Yaqa 2 mA",
   "(5 − 2) ÷ 150 = 0,020 A, es decir 20 mA: justo el límite del LED.":
     "(5 − 2) ÷ 150 = 0,020 A, chayqa 20 mA: LED-pa aguantasqan patallanpi.",
-  "¿Para qué sirve la resistencia junto al LED?": "¿Imapaqtaq LED-pa waqtanpi resistencia allin?",
+  "¿Para qué sirve la resistencia junto al LED?":
+    "¿Imapaqtaq LED-pa waqtanpi resistencia allin?",
   "Para que brille de otro color": "Huk colorwan kanchananpaq",
-  "Para limitar la corriente y que no se queme": "Corrienteta harkananpaq, LED mana rupananpaq",
+  "Para limitar la corriente y que no se queme":
+    "Corrienteta harkananpaq, LED mana rupananpaq",
   "Sin resistencia, la corriente solo estaría limitada por la batería y el LED se dañaría.":
     "Mana resistenciayuq kaptinqa, baterialla corrienteta harkanman, LED-ñataqmi dañakunman.",
 
@@ -148,22 +176,26 @@ const dict: Record<string, string> = {
     "Piezakunata tinkinapaqmi iskay ruway kan: huk hukpa qipanpi (seriepi) utaq sapakama kikinpa ñanninpi (paralelopi). Iskay focowan, 9 V bateriawan qawanki, imanasqam wasiykipi huk foco rupaptin mana llapanchu wañun.",
   "Cambia entre serie y paralelo, mueve la resistencia de cada foco y prueba a quitar uno.":
     "Seriemanta paraleloman tikray, sapa focopa resistencianta kuyuchiy, hukninta hurquytapas pruebay.",
-  "En serie hay un solo camino: la corriente es la misma": "Seriepiqa huk ñanllam kan: corrienteqa kikillanmi",
-  "En paralelo cada rama recibe el voltaje completo": "Paralelopiqa sapa ramam llapan voltajeta chaskin",
+  "En serie hay un solo camino: la corriente es la misma":
+    "Seriepiqa huk ñanllam kan: corrienteqa kikillanmi",
+  "En paralelo cada rama recibe el voltaje completo":
+    "Paralelopiqa sapa ramam llapan voltajeta chaskin",
   "En serie las resistencias se suman; en paralelo, el total baja":
     "Seriepiqa resistenciakuna yapakun; paralelopiqa llapanmi uraykun",
   "Conecta los dos focos en paralelo.": "Iskaynin focota paralelopi tinkiy.",
-  "En paralelo, quita el foco 2. ¿El foco 1 sigue encendido?": "Paralelopi, 2 focota hurquy. ¿1 foco kanchachkanraqchu?",
+  "En paralelo, quita el foco 2. ¿El foco 1 sigue encendido?":
+    "Paralelopi, 2 focota hurquy. ¿1 foco kanchachkanraqchu?",
   "Ahora pasa a serie con el foco 2 quitado y mira qué le pasa al foco 1.":
     "Kunanqa 2 foco hurqusqa kachkaptin serieman pasay, 1 focota ima pasasqanta qaway.",
   "En serie y con los dos focos puestos, haz que el foco 1 brille más que el foco 2.":
     "Seriepi, iskaynin foco churasqa kaptin, 1 focota 2 focomanta aswanta kanchachiy.",
   "Batería de 9 V": "9 V bateria",
-  "Mantiene el mismo voltaje en los dos tipos de conexión.": "Iskaynin tinkiypim kikin voltajeta hatallin.",
+  "Mantiene el mismo voltaje en los dos tipos de conexión.":
+    "Iskaynin tinkiypim kikin voltajeta hatallin.",
   "Foco 1 y foco 2": "1 foco, 2 foco",
   "Cada foco se comporta como una resistencia: mientras más potencia recibe, más brilla.":
     "Sapa focom resistencia hina: aswan potenciata chaskispaqa aswantam kanchan.",
-  "Rama": "Rama",
+  Rama: "Rama",
   "Cada camino separado por donde puede ir la corriente. En serie hay una sola; en paralelo, una por foco.":
     "Corrientepa rinan sapa rakisqa ñanmi. Seriepiqa hukllam kan; paralelopiqa sapa focopaq huk.",
   "En serie: un solo camino": "Seriepi: huk ñanlla",
@@ -181,13 +213,15 @@ const dict: Record<string, string> = {
     "Wasipa enchufenkuna, foconkunapas paralelopim kachkan: chayraykum huk lamparata wañuchiyta atinki, refrigeradorata mana wañuchispa. Placa madrepipas kikillanmi: sapa piezam paralelopi tinkikun, 2 yachanapi qatisqanchik kallpa siqikunaman.",
   "La serie también se usa a propósito. La resistencia que protege a un LED va en serie con él, para que toda la corriente tenga que pasar por ella.":
     "Serietapas yachaspam llamkachinchik. LED-ta waqaychaq resistenciaqa paywan seriepim rin, llapan corriente paynintapuni pasananpaq.",
-  "En un circuito en serie, si quitas un foco, el otro…": "Seriepi circuitopi, huk focota hurquptiyki, huknin focoqa…",
+  "En un circuito en serie, si quitas un foco, el otro…":
+    "Seriepi circuitopi, huk focota hurquptiyki, huknin focoqa…",
   "Brilla más": "Aswanta kanchan",
   "Se apaga": "Wañun",
   "Sigue igual": "Kikillan qipan",
   "En serie hay un solo camino. Si se corta en cualquier punto, deja de pasar corriente por todo el circuito.":
     "Seriepiqa huk ñanllam kan. Maypipas kuchukuptinqa, llapan circuitopim corriente manaña pasanchu.",
-  "Dos resistencias de 100 Ω en serie equivalen a…": "100 Ω iskay resistencia seriepiqa kaymanmi tupan…",
+  "Dos resistencias de 100 Ω en serie equivalen a…":
+    "100 Ω iskay resistencia seriepiqa kaymanmi tupan…",
   "50 Ω": "50 Ω",
   "100 Ω": "100 Ω",
   "200 Ω": "200 Ω",
@@ -196,7 +230,8 @@ const dict: Record<string, string> = {
   "En paralelo, cada foco recibe…": "Paralelopiqa sapa focom chaskin…",
   "El voltaje completo de la batería": "Bateriapa llapan voltajenta",
   "La mitad del voltaje": "Voltajepa kuskanninta",
-  "Un voltaje distinto según su resistencia": "Resistencianman hina huk rikchaq voltajeta",
+  "Un voltaje distinto según su resistencia":
+    "Resistencianman hina huk rikchaq voltajeta",
   "Cada rama va conectada directamente a la batería, así que todas reciben el mismo voltaje.":
     "Sapa ramam chiqallanta bateriaman tinkisqa, chaymi llapanku kikin voltajeta chaskinku.",
 
@@ -207,11 +242,16 @@ const dict: Record<string, string> = {
     "Corriente pasasqan llapa piezam kallpapa huk rakinta rupayman tikran. Potenciam haykata chayta willawanchik. Kaypim huk resistenciata quñichinki, rupachinkipas, mana imapas manchakuypaq kaptin.",
   "Sube el voltaje o baja los ohmios y mira cómo cambia el color. Luego prueba con una resistencia más grande.":
     "Voltajeta wichachiy utaq ohmiokunata uraykachiy, colorpa imayna tikrakusqanta qaway. Chaymanta aswan hatun resistenciawan pruebay.",
-  "P = V × I: la potencia se mide en vatios (W)": "P = V × I: potenciaqa vatiokunapim (W) tupukun",
-  "En una resistencia, toda la potencia se vuelve calor": "Resistenciapiqa llapan potenciam rupayman tukun",
-  "Cada pieza tiene una potencia máxima que aguanta": "Sapa piezam aguantasqan aswan hatun potenciayuq",
-  "Haz que la resistencia disipe entre 0,1 y 0,25 W.": "Resistenciata 0,1 W-manta 0,25 W-kama rupayman tikrachiy.",
-  "Ahora sobrecárgala: pásate de su potencia máxima.": "Kunanqa nisyuta qupay: aguantasqan potenciamanta pasachiy.",
+  "P = V × I: la potencia se mide en vatios (W)":
+    "P = V × I: potenciaqa vatiokunapim (W) tupukun",
+  "En una resistencia, toda la potencia se vuelve calor":
+    "Resistenciapiqa llapan potenciam rupayman tukun",
+  "Cada pieza tiene una potencia máxima que aguanta":
+    "Sapa piezam aguantasqan aswan hatun potenciayuq",
+  "Haz que la resistencia disipe entre 0,1 y 0,25 W.":
+    "Resistenciata 0,1 W-manta 0,25 W-kama rupayman tikrachiy.",
+  "Ahora sobrecárgala: pásate de su potencia máxima.":
+    "Kunanqa nisyuta qupay: aguantasqan potenciamanta pasachiy.",
   "Disipa más de 0,5 W sin sobrecargarla. Vas a necesitar una resistencia más grande.":
     "0,5 W-manta aswanta rupayman tikrachiy, mana nisyuta quspa. Aswan hatun resistenciatam munanki.",
   "En el simulador va de 0 a 12 V. Más voltaje empuja más corriente.":

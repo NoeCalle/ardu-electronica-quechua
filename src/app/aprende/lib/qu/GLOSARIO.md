@@ -66,5 +66,13 @@ hablante de quechua ayacuchano antes de publicarse.
 | ejemplo / resumen / teoría | qawarichiy / pisillapi / yachay |
 | reto / pruébalo tú | ruwana / qam ruway |
 | siguiente / anterior / empezar / terminar | qatiq / ñawpaq / qallariy / tukuy |
-| inicio / piezas / simular / ajustes | qallariy / piezakuna / simulador / allichanakuna |
+| inicio / piezas / simular / ajustes | qallariy / piezakuna / simulador / allichay |
 | explorar, mirar | qawapay |
+| probar, intentar | pruebay |
+| cargar / descargar (condensador) | huntachiy / chusaqyachiy |
+| pata (de una pieza) / tapa | chaki / kirpana |
+| cerebro | ñutqu |
+| línea (de código), banda | siqi |
+| valor | chanin, valor |
+| peatón | chakipi puriq |
+| parpadear | chipipichiy |

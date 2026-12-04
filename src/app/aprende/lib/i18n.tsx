@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import qu from "./qu";
 
 export type Lang = "es" | "qu";
@@ -34,13 +42,34 @@ export function translate(lang: Lang, text: string, vars?: Vars): string {
   if (lang === "qu") {
     const found = qu[text];
     if (found) out = found;
-    else if (/[a-záéíóúñ]{3}/i.test(text)) missing.add(text);
+    else if (/[a-záéíóúñ]{3}/i.test(text) && !text.startsWith("#"))
+      missing.add(text);
   }
-  return vars ? out.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : out;
+  return vars
+    ? out.replace(/\{(\w+)\}/g, (match, name) =>
+        name in vars ? String(vars[name]) : match,
+      )
+    : out;
 }
 
 // Campos que son identificadores o rutas, no texto para mostrar.
-const SKIP = new Set(["id", "slug", "widget", "thumb", "image", "assembly", "model", "flag", "kind", "target", "icon", "view", "group", "base", "finished"]);
+const SKIP = new Set([
+  "id",
+  "slug",
+  "widget",
+  "thumb",
+  "image",
+  "assembly",
+  "model",
+  "flag",
+  "kind",
+  "target",
+  "icon",
+  "view",
+  "group",
+  "base",
+  "finished",
+]);
 const cache = new WeakMap<object, unknown>();
 
 /** Copia un dato del curso (lección, pieza, modelo...) con todos sus textos traducidos. */
@@ -52,7 +81,12 @@ export function localize<T>(lang: Lang, value: T): T {
   if (hit) return hit as T;
   const copy = Array.isArray(value)
     ? value.map((item) => localize(lang, item))
-    : Object.fromEntries(Object.entries(value).map(([key, item]) => [key, SKIP.has(key) ? item : localize(lang, item)]));
+    : Object.fromEntries(
+        Object.entries(value).map(([key, item]) => [
+          key,
+          SKIP.has(key) ? item : localize(lang, item),
+        ]),
+      );
   cache.set(value, copy);
   return copy as T;
 }
@@ -66,7 +100,12 @@ type LangContext = {
   loc: <T>(value: T) => T;
 };
 
-const Context = createContext<LangContext>({ lang: "es", setLang: () => {}, t: (text, vars) => translate("es", text, vars), loc: (value) => value });
+const Context = createContext<LangContext>({
+  lang: "es",
+  setLang: () => {},
+  t: (text, vars) => translate("es", text, vars),
+  loc: (value) => value,
+});
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore<Lang>(subscribe, readLang, () => "es");
@@ -86,7 +125,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<LangContext>(
-    () => ({ lang, setLang, t: (text, vars) => translate(lang, text, vars), loc: (data) => localize(lang, data) }),
+    () => ({
+      lang,
+      setLang,
+      t: (text, vars) => translate(lang, text, vars),
+      loc: (data) => localize(lang, data),
+    }),
     [lang, setLang],
   );
 

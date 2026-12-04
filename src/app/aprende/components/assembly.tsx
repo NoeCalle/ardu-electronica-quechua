@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import type { AssemblyScene } from "../lib/assembly";
+import { useLang } from "../lib/i18n";
 import { CheckIcon, ResetIcon } from "./icons";
 
 type Drag = { id: string; x: number; y: number; moved: boolean };
@@ -23,6 +24,7 @@ export default function Assembly({
   doneLabel: string;
   onDone: () => void;
 }) {
+  const { t } = useLang();
   const [placed, setPlaced] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -125,7 +127,7 @@ export default function Assembly({
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim ap-build">
         <div className="ap-sim-head">
-          <span className="ap-eyebrow-strong">Armar</span>
+          <span className="ap-eyebrow-strong">{t("Armar")}</span>
           <span className="ap-eyebrow">{scene.title}</span>
           <span className="ap-build-count">
             {placed.length}/{scene.pieces.length}
@@ -166,7 +168,7 @@ export default function Assembly({
                   type="button"
                   className={`ap-build-slot${wrong === piece.id ? " is-wrong" : ""}${active ? " is-armed" : ""}`}
                   style={{ left: `${cx * 100}%`, top: `${cy * 100}%` }}
-                  aria-label={`Hueco ${i + 1}`}
+                  aria-label={t("Hueco {n}", { n: i + 1 })}
                   onClick={(event) => {
                     if (!selected) return;
                     // Con teclado no hay coordenadas: vale el hueco enfocado.
@@ -187,7 +189,7 @@ export default function Assembly({
               {done ? (
                 <div className="ap-build-done" role="status">
                   <p>
-                    <CheckIcon width={20} height={20} /> <b>¡Armado!</b>{" "}
+                    <CheckIcon width={20} height={20} /> <b>{t("¡Armado!")}</b>{" "}
                     {scene.doneText}
                   </p>
                   <div className="ap-sim-toggles">
@@ -203,7 +205,7 @@ export default function Assembly({
                       className="ap-button ap-button-ghost ap-button-small"
                       onClick={() => setPlaced([])}
                     >
-                      <ResetIcon width={16} height={16} /> Desarmar
+                      <ResetIcon width={16} height={16} /> {t("Desarmar")}
                     </button>
                   </div>
                 </div>
@@ -214,15 +216,15 @@ export default function Assembly({
                     role="status"
                   >
                     {wrong
-                      ? "Ahí no encaja. Prueba en otro hueco."
+                      ? t("Ahí no encaja. Prueba en otro hueco.")
                       : active
                         ? `${active.name}: ${active.hint}`
-                        : "Arrastra cada pieza hasta su lugar. También puedes tocar una pieza y luego su hueco."}
+                        : t("Arrastra cada pieza hasta su lugar. También puedes tocar una pieza y luego su hueco.")}
                   </p>
                   <div
                     className="ap-build-tray"
                     role="group"
-                    aria-label="Piezas por colocar"
+                    aria-label={t("Piezas por colocar")}
                   >
                     {pending.map((piece) => (
                       <button
@@ -256,7 +258,7 @@ export default function Assembly({
                       className="ap-button ap-button-ghost ap-button-small ap-build-reset"
                       onClick={() => setPlaced([])}
                     >
-                      <ResetIcon width={16} height={16} /> Empezar de nuevo
+                      <ResetIcon width={16} height={16} /> {t("Empezar de nuevo")}
                     </button>
                   )}
                 </>

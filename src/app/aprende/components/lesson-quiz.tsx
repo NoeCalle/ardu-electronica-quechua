@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { QuizQuestion } from "../lib/curriculum";
+import { useLang } from "../lib/i18n";
 import { useProgress } from "../lib/progress";
 import { ArrowRightIcon, CheckIcon } from "./icons";
 
@@ -17,6 +18,7 @@ export default function LessonQuiz({
 }) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const { isDone, markDone } = useProgress();
+  const { t } = useLang();
   const correct = answers.filter((answer, i) => answer === questions[i].answer).length;
   const allCorrect = correct === questions.length;
   const done = isDone(slug);
@@ -25,10 +27,10 @@ export default function LessonQuiz({
     <section className="ap-quiz" aria-labelledby="ap-quiz-title">
       <header className="ap-quiz-head">
         <h2 id="ap-quiz-title" className="ap-section-title">
-          Comprueba
+          {t("Comprueba")}
         </h2>
         <span className="ap-sheet-meta">
-          {correct}/{questions.length} correctas
+          {t("{n}/{total} correctas", { n: correct, total: questions.length })}
         </span>
       </header>
 
@@ -59,7 +61,7 @@ export default function LessonQuiz({
             </div>
             {answered && (
               <p className={`ap-explanation ${answer === question.answer ? "is-right" : "is-wrong"}`}>
-                <b>{answer === question.answer ? "¡Bien!" : "Casi."}</b> {question.explanation}
+                <b>{answer === question.answer ? t("¡Bien!") : t("Casi.")}</b> {question.explanation}
               </p>
             )}
           </fieldset>
@@ -69,22 +71,22 @@ export default function LessonQuiz({
       <div className="ap-quiz-actions">
         {done ? (
           <p className="ap-done-note">
-            <CheckIcon width={18} height={18} /> Lección completada
+            <CheckIcon width={18} height={18} /> {t("Lección completada")}
           </p>
         ) : (
           <button type="button" className="ap-button" disabled={!allCorrect} onClick={() => markDone(slug)}>
-            {allCorrect ? "Marcar como completada" : "Responde todo bien para completar"}
+            {allCorrect ? t("Marcar como completada") : t("Responde todo bien para completar")}
           </button>
         )}
-        {!next && done && <p className="ap-next-soon">¡Terminaste el curso! Ya tienes las bases para armar tu primer proyecto con un Arduino de verdad.</p>}
+        {!next && done && <p className="ap-next-soon">{t("¡Terminaste el curso! Ya tienes las bases para armar tu primer proyecto con un Arduino de verdad.")}</p>}
         {next &&
           (next.ready ? (
             <Link href={`/aprende/leccion/${next.slug}`} className="ap-button ap-button-ghost">
-              Siguiente: {next.title}
+              {t("Siguiente: {titulo}", { titulo: next.title })}
               <ArrowRightIcon width={18} height={18} />
             </Link>
           ) : (
-            <span className="ap-next-soon">Siguiente: {next.title} · próximamente</span>
+            <span className="ap-next-soon">{t("Siguiente: {titulo}", { titulo: next.title })} · {t("próximamente")}</span>
           ))}
       </div>
     </section>

@@ -10,6 +10,16 @@ import simsB from "./sims-b";
 import simsC from "./sims-c";
 import ui from "./ui";
 
-const qu: Record<string, string> = { ...cur1, ...cur2, ...cur3, ...cur4, ...data, ...simsA, ...simsB, ...simsC, ...ui };
+const qu: Record<string, string> = {
+  ...cur1,
+  ...cur2,
+  ...cur3,
+  ...cur4,
+  ...data,
+  ...simsA,
+  ...simsB,
+  ...simsC,
+  ...ui,
+};
 
 export default qu;
