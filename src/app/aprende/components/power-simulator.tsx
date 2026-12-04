@@ -1,6 +1,7 @@
 "use client";
 
 import { CSSProperties, useState } from "react";
+import { useLang } from "../lib/i18n";
 
 const RESISTORS = [10, 22, 47, 100, 220, 470, 1000];
 const RATINGS = [0.25, 0.5, 1, 2];
@@ -37,6 +38,7 @@ function bodyColor(ratio: number) {
 }
 
 export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]) => void }) {
+  const { t } = useLang();
   const [state, setState] = useState<State>(INITIAL);
   const { voltage, resistance, rating } = state;
   const amps = voltage / resistance;
@@ -55,15 +57,15 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
   const status = burnt
     ? {
         tone: "danger",
-        text: "¡Quemada! Estaba disipando más del doble de lo que aguanta. Baja el voltaje o usa una resistencia más grande.",
+        text: t("¡Quemada! Estaba disipando más del doble de lo que aguanta. Baja el voltaje o usa una resistencia más grande."),
       }
     : ratio > 1 + EPSILON
-      ? { tone: "warn", text: "Sobrecargada: disipa más de lo que aguanta. Con el tiempo se quemará." }
+      ? { tone: "warn", text: t("Sobrecargada: disipa más de lo que aguanta. Con el tiempo se quemará.") }
       : watts === 0
-        ? { tone: "idle", text: "Sin voltaje no hay corriente, y sin corriente no hay calor." }
+        ? { tone: "idle", text: t("Sin voltaje no hay corriente, y sin corriente no hay calor.") }
         : ratio > 0.5
-          ? { tone: "ok", text: "Caliente, pero dentro de su límite." }
-          : { tone: "ok", text: "Trabaja fresca: usa menos de la mitad de su potencia máxima." };
+          ? { tone: "ok", text: t("Caliente, pero dentro de su límite.") }
+          : { tone: "ok", text: t("Trabaja fresca: usa menos de la mitad de su potencia máxima.") };
 
   const ratingIndex = RATINGS.indexOf(rating);
   const bodyWidth = 56 + ratingIndex * 16;
@@ -76,8 +78,8 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
-          <span className="ap-eyebrow-strong">Esquema</span>
-          <span className="ap-eyebrow">Batería · resistencia de {RATING_LABELS[ratingIndex]}</span>
+          <span className="ap-eyebrow-strong">{t("Esquema")}</span>
+          <span className="ap-eyebrow">{t("Batería · resistencia de {w}", { w: RATING_LABELS[ratingIndex] })}</span>
         </div>
 
         <div className="ap-sim-body">
@@ -86,7 +88,7 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
               className="ap-sim-svg"
               viewBox="0 0 340 190"
               role="img"
-              aria-label="Circuito con una batería y una resistencia que se calienta"
+              aria-label={t("Circuito con una batería y una resistencia que se calienta")}
             >
               <defs>
                 <radialGradient id="ap-heat-glow">
@@ -149,7 +151,7 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
                 </text>
                 {burnt && (
                   <text x="0" y={bodyHeight / 2 + 36} className="ap-sim-alert" textAnchor="middle">
-                    QUEMADA
+                    {t("QUEMADA")}
                   </text>
                 )}
               </g>
@@ -172,7 +174,7 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
 
           <div className="ap-sim-panel">
             <div className="ap-sim-toggles">
-              <div className="ap-segment" role="group" aria-label="Potencia máxima de la resistencia">
+              <div className="ap-segment" role="group" aria-label={t("Potencia máxima de la resistencia")}>
                 {RATINGS.map((option, i) => (
                   <button
                     key={option}
@@ -185,13 +187,13 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
                   </button>
                 ))}
               </div>
-              <span className="ap-sim-note">Tamaño de la resistencia</span>
+              <span className="ap-sim-note">{t("Tamaño de la resistencia")}</span>
             </div>
 
             <div className="ap-sim-controls">
               <label className="ap-slider">
                 <span className="ap-slider-head">
-                  <span>Voltaje</span>
+                  <span>{t("Voltaje")}</span>
                   <output>{format(voltage, 1)} V</output>
                 </span>
                 <input
@@ -205,7 +207,7 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
               </label>
               <label className="ap-slider">
                 <span className="ap-slider-head">
-                  <span>Resistencia</span>
+                  <span>{t("Resistencia")}</span>
                   <output>{formatOhms(resistance)}</output>
                 </span>
                 <input
@@ -226,7 +228,7 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
               </div>
               <div className="ap-meter-scale">
                 <span>0 W</span>
-                <span>{format(rating)} W · límite</span>
+                <span>{t("{w} W · límite", { w: format(rating) })}</span>
                 <span>{format(rating * 2)} W</span>
               </div>
             </div>

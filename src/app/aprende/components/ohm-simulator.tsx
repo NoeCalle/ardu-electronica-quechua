@@ -1,6 +1,7 @@
 "use client";
 
 import { CSSProperties, useState } from "react";
+import { useLang } from "../lib/i18n";
 
 const LED_VOLTAGE = 2;
 const LED_MAX_MA = 20;
@@ -19,6 +20,7 @@ export function readCircuit(voltage: number, resistance: number): OhmReading {
 export const INITIAL_READING = readCircuit(5, RESISTORS[3]);
 
 export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmReading) => void }) {
+  const { t } = useLang();
   const [voltage, setVoltage] = useState(5);
   const [resistorIndex, setResistorIndex] = useState(3);
   const resistance = RESISTORS[resistorIndex];
@@ -31,12 +33,12 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
   };
   const brightness = burnt ? 0 : Math.min(1, milliamps / LED_MAX_MA);
   const status = burnt
-    ? { tone: "danger", text: "¡Demasiada corriente! El LED se quemaría. Sube la resistencia o baja el voltaje." }
+    ? { tone: "danger", text: t("¡Demasiada corriente! El LED se quemaría. Sube la resistencia o baja el voltaje.") }
     : milliamps > LED_MAX_MA
-      ? { tone: "warn", text: "Por encima de 20 mA: brilla mucho, pero se está forzando." }
+      ? { tone: "warn", text: t("Por encima de 20 mA: brilla mucho, pero se está forzando.") }
       : milliamps === 0
-        ? { tone: "idle", text: "El voltaje no alcanza los 2 V que necesita el LED para encender." }
-        : { tone: "ok", text: "Dentro del rango seguro del LED." };
+        ? { tone: "idle", text: t("El voltaje no alcanza los 2 V que necesita el LED para encender.") }
+        : { tone: "ok", text: t("Dentro del rango seguro del LED.") };
 
   // Más corriente, partículas más rápidas.
   const flowDuration = milliamps > 0 ? Math.max(0.25, 2.4 - milliamps / 12) : 0;
@@ -46,13 +48,13 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
-          <span className="ap-eyebrow-strong">Esquema</span>
-          <span className="ap-eyebrow">Batería · resistencia · LED</span>
+          <span className="ap-eyebrow-strong">{t("Esquema")}</span>
+          <span className="ap-eyebrow">{t("Batería · resistencia · LED")}</span>
         </div>
 
         <div className="ap-sim-body">
           <div className="ap-sim-view">
-            <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label="Circuito con batería, resistencia y LED">
+            <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={t("Circuito con batería, resistencia y LED")}>
               <defs>
                 <radialGradient id="ap-led-glow">
                   <stop offset="0%" stopColor="#f2a541" stopOpacity="0.9" />
@@ -108,7 +110,7 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
                 </text>
                 {burnt && (
                   <text x="-22" y="22" className="ap-sim-alert" textAnchor="end">
-                    QUEMADO
+                    {t("QUEMADO")}
                   </text>
                 )}
               </g>
@@ -128,7 +130,7 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
             <div className="ap-sim-controls">
               <label className="ap-slider">
                 <span className="ap-slider-head">
-                  <span>Voltaje</span>
+                  <span>{t("Voltaje")}</span>
                   <output>{voltage.toLocaleString("es")} V</output>
                 </span>
                 <input
@@ -142,7 +144,7 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
               </label>
               <label className="ap-slider">
                 <span className="ap-slider-head">
-                  <span>Resistencia</span>
+                  <span>{t("Resistencia")}</span>
                   <output>{formatOhms(resistance)}</output>
                 </span>
                 <input
@@ -163,7 +165,7 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
               </div>
               <div className="ap-meter-scale">
                 <span>0 mA</span>
-                <span>20 mA · límite</span>
+                <span>{t("20 mA · límite")}</span>
                 <span>40 mA</span>
               </div>
             </div>

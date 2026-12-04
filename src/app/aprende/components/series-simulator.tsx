@@ -1,6 +1,7 @@
 "use client";
 
 import { CSSProperties, useState } from "react";
+import { useLang } from "../lib/i18n";
 
 const VOLTAGE = 9;
 const RESISTORS = [50, 100, 150, 220, 330];
@@ -62,6 +63,7 @@ function BulbSymbol({ x, y, bulb, removed = false }: { x: number; y: number; bul
 }
 
 export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[]) => void }) {
+  const { t } = useLang();
   const [state, setState] = useState<State>(INITIAL);
   const { mode, r1, r2, removed } = state;
   const { bulbs, total, milliamps } = solve(state);
@@ -75,19 +77,19 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
   const series = mode === "serie";
   const status = series
     ? removed
-      ? { tone: "warn", text: "Circuito abierto: al quitar un foco en serie, el camino se corta y el otro también se apaga." }
-      : { tone: "ok", text: "En serie la corriente es la misma en los dos focos y el voltaje de la batería se reparte entre ellos." }
+      ? { tone: "warn", text: t("Circuito abierto: al quitar un foco en serie, el camino se corta y el otro también se apaga.") }
+      : { tone: "ok", text: t("En serie la corriente es la misma en los dos focos y el voltaje de la batería se reparte entre ellos.") }
     : removed
-      ? { tone: "ok", text: "El foco 1 sigue encendido: en paralelo cada rama es independiente." }
-      : { tone: "ok", text: "En paralelo cada foco recibe los 9 V completos y toma su propia corriente." };
+      ? { tone: "ok", text: t("El foco 1 sigue encendido: en paralelo cada rama es independiente.") }
+      : { tone: "ok", text: t("En paralelo cada foco recibe los 9 V completos y toma su propia corriente.") };
 
   const formula = series
     ? removed
-      ? "Circuito abierto · I = 0 mA"
-      : `R total = ${r1} Ω + ${r2} Ω = ${r1 + r2} Ω`
+      ? t("Circuito abierto · I = 0 mA")
+      : t("R total = {a} Ω + {b} Ω = {c} Ω", { a: r1, b: r2, c: r1 + r2 })
     : removed
-      ? `R total = ${r1} Ω (solo queda el foco 1)`
-      : `R total = 1 ÷ (1/${r1} + 1/${r2}) = ${format(total ?? 0)} Ω`;
+      ? t("R total = {a} Ω (solo queda el foco 1)", { a: r1 })
+      : t("R total = 1 ÷ (1/{a} + 1/{b}) = {c} Ω", { a: r1, b: r2, c: format(total ?? 0) });
 
   const battery = (
     <g transform="translate(60 90)">
@@ -110,13 +112,13 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
-          <span className="ap-eyebrow-strong">Esquema</span>
-          <span className="ap-eyebrow">Batería · dos focos · en {mode}</span>
+          <span className="ap-eyebrow-strong">{t("Esquema")}</span>
+          <span className="ap-eyebrow">{series ? t("Batería · dos focos · en serie") : t("Batería · dos focos · en paralelo")}</span>
         </div>
 
         <div className="ap-sim-body">
           <div className="ap-sim-view">
-            <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={`Circuito con una batería y dos focos en ${mode}`}>
+            <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={series ? t("Circuito con una batería y dos focos en serie") : t("Circuito con una batería y dos focos en paralelo")}>
               <defs>
                 <radialGradient id="ap-bulb-glow">
                   <stop offset="0%" stopColor="#f2c14e" stopOpacity="0.95" />
@@ -132,10 +134,10 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
                   <BulbSymbol x={140} y={30} bulb={bulbs[0]} />
                   <BulbSymbol x={240} y={30} bulb={bulbs[1]} removed={removed} />
                   <text x="140" y="64" className="ap-sim-value" textAnchor="middle">
-                    Foco 1 · {r1} Ω
+                    {t("Foco 1")} · {r1} Ω
                   </text>
                   <text x="240" y="64" className="ap-sim-value" textAnchor="middle" opacity={removed ? 0.45 : 1}>
-                    {removed ? "Foco 2 · quitado" : `Foco 2 · ${r2} Ω`}
+                    {removed ? t("Foco 2 · quitado") : `${t("Foco 2")} · ${r2} Ω`}
                   </text>
                 </>
               ) : (
@@ -147,16 +149,16 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
                   <BulbSymbol x={170} y={95} bulb={bulbs[0]} />
                   <BulbSymbol x={270} y={95} bulb={bulbs[1]} removed={removed} />
                   <text x="190" y="92" className="ap-sim-value">
-                    Foco 1
+                    {t("Foco 1")}
                   </text>
                   <text x="190" y="108" className="ap-sim-value">
                     {r1} Ω
                   </text>
                   <text x="290" y="92" className="ap-sim-value" opacity={removed ? 0.45 : 1}>
-                    Foco 2
+                    {t("Foco 2")}
                   </text>
                   <text x="290" y="108" className="ap-sim-value" opacity={removed ? 0.45 : 1}>
-                    {removed ? "quitado" : `${r2} Ω`}
+                    {removed ? t("quitado") : `${r2} Ω`}
                   </text>
                 </>
               )}
@@ -170,16 +172,16 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
           </div>
 
           <div className="ap-sim-panel">
-            <div className="ap-readout" role="table" aria-label="Lecturas de cada foco">
+            <div className="ap-readout" role="table" aria-label={t("Lecturas de cada foco")}>
               <div role="row" className="ap-readout-head">
                 <span role="columnheader" />
-                <span role="columnheader">Voltaje</span>
-                <span role="columnheader">Corriente</span>
-                <span role="columnheader">Potencia</span>
+                <span role="columnheader">{t("Voltaje")}</span>
+                <span role="columnheader">{t("Corriente")}</span>
+                <span role="columnheader">{t("Potencia")}</span>
               </div>
               {bulbs.map((bulb, i) => (
                 <div role="row" key={i} className={i === 1 && removed ? "is-off" : ""}>
-                  <span role="rowheader">Foco {i + 1}</span>
+                  <span role="rowheader">{t(i === 0 ? "Foco 1" : "Foco 2")}</span>
                   <span role="cell">{format(bulb.volts)} V</span>
                   <span role="cell">{format(bulb.milliamps)} mA</span>
                   <span role="cell">{format(bulb.watts, 2)} W</span>
@@ -188,7 +190,7 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
             </div>
 
             <div className="ap-sim-toggles">
-              <div className="ap-segment" role="group" aria-label="Tipo de conexión">
+              <div className="ap-segment" role="group" aria-label={t("Tipo de conexión")}>
                 {(["serie", "paralelo"] as const).map((option) => (
                   <button
                     key={option}
@@ -197,7 +199,7 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
                     aria-pressed={mode === option}
                     onClick={() => update({ mode: option })}
                   >
-                    En {option}
+                    {t(option === "serie" ? "En serie" : "En paralelo")}
                   </button>
                 ))}
               </div>
@@ -207,14 +209,14 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
                 aria-pressed={removed}
                 onClick={() => update({ removed: !removed })}
               >
-                {removed ? "Poner foco 2" : "Quitar foco 2"}
+                {removed ? t("Poner foco 2") : t("Quitar foco 2")}
               </button>
             </div>
 
             <div className="ap-sim-controls">
               <label className="ap-slider">
                 <span className="ap-slider-head">
-                  <span>Foco 1</span>
+                  <span>{t("Foco 1")}</span>
                   <output>{r1} Ω</output>
                 </span>
                 <input
@@ -228,7 +230,7 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
               </label>
               <label className="ap-slider">
                 <span className="ap-slider-head">
-                  <span>Foco 2</span>
+                  <span>{t("Foco 2")}</span>
                   <output>{r2} Ω</output>
                 </span>
                 <input

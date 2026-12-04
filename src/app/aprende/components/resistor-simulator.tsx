@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "../lib/i18n";
 import { fmtOhms, Segment, SimFrame, SimProps, Status, useFlags } from "./sim-kit";
 
 const COLORS = [
@@ -32,6 +33,7 @@ type Bands = [number, number, number, number];
 const ohmsOf = ([a, b, m]: Bands) => (a * 10 + b) * 10 ** m;
 
 export default function ResistorSimulator({ onFlags }: SimProps) {
+  const { t } = useLang();
   const [bands, setBands] = useState<Bands>([1, 0, 2, 2]);
   const [active, setActive] = useState(0);
   const report = useFlags(onFlags);
@@ -60,11 +62,11 @@ export default function ResistorSimulator({ onFlags }: SimProps) {
 
   return (
     <SimFrame
-      title="Código de colores"
-      caption="Resistencia de 4 bandas"
+      title={t("Código de colores")}
+      caption={t("Resistencia de 4 bandas")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 170" role="img" aria-label={`Resistencia de ${fmtOhms(ohms)}`}>
+          <svg className="ap-sim-svg" viewBox="0 0 340 170" role="img" aria-label={t("Resistencia de {v}", { v: fmtOhms(ohms) })}>
             <path d="M20 80h80M240 80h80" stroke="#8a8f99" strokeWidth="5" strokeLinecap="round" />
             <g transform="translate(170 80)">
               <path
@@ -93,15 +95,15 @@ export default function ResistorSimulator({ onFlags }: SimProps) {
     >
       <div className="ap-sim-toggles">
         <Segment
-          label="Banda que quieres cambiar"
+          label={t("Banda que quieres cambiar")}
           value={active}
           onChange={setActive}
           options={BAND_LABELS.map((label, i) => ({ value: i, label: `${i + 1}` }))}
         />
-        <span className="ap-sim-note">Banda {active + 1}: {BAND_LABELS[active].toLowerCase()}</span>
+        <span className="ap-sim-note">{t("Banda {n}: {what}", { n: active + 1, what: t(BAND_LABELS[active].toLowerCase()) })}</span>
       </div>
 
-      <div className="ap-swatches" role="group" aria-label={`Color de la banda ${active + 1}`}>
+      <div className="ap-swatches" role="group" aria-label={t("Color de la banda {n}", { n: active + 1 })}>
         {options.map((option, i) => (
           <button
             key={option.name}
@@ -111,15 +113,18 @@ export default function ResistorSimulator({ onFlags }: SimProps) {
             onClick={() => pick(i)}
           >
             <i style={{ background: option.hex }} aria-hidden />
-            <span>{option.name}</span>
+            <span>{t(option.name)}</span>
             <small>{option.hint}</small>
           </button>
         ))}
       </div>
 
       <Status tone="ok">
-        Con ±{tolerance.percent} % de tolerancia, el valor real puede estar entre {fmtOhms(Math.round(low * 100) / 100)} y{" "}
-        {fmtOhms(Math.round(high * 100) / 100)}.
+        {t("Con ±{p} % de tolerancia, el valor real puede estar entre {low} y {high}.", {
+          p: tolerance.percent,
+          low: fmtOhms(Math.round(low * 100) / 100),
+          high: fmtOhms(Math.round(high * 100) / 100),
+        })}
       </Status>
     </SimFrame>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "../lib/i18n";
 import { fmt, fmtOhms, Segment, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
 
 const SUPPLY = 9;
@@ -13,6 +14,7 @@ const MAX_SAMPLES = WINDOW / STEP;
 type Mode = "cargar" | "descargar";
 
 export default function CapacitorSimulator({ onFlags }: SimProps) {
+  const { t } = useLang();
   const [mode, setMode] = useState<Mode>("descargar");
   const [resistorIndex, setResistorIndex] = useState(0);
   const [capacitorIndex, setCapacitorIndex] = useState(1);
@@ -63,18 +65,19 @@ export default function CapacitorSimulator({ onFlags }: SimProps) {
 
   const status = moving
     ? charging
-      ? { tone: "ok" as const, text: `Cargando: al principio sube rápido y luego cada vez más lento. Va por el ${percent} %.` }
-      : { tone: "warn" as const, text: `Descargando: el condensador devuelve su energía a través de la resistencia. Queda el ${percent} %.` }
+      ? { tone: "ok" as const, text: t("Cargando: al principio sube rápido y luego cada vez más lento. Va por el {p} %.", { p: percent }) }
+      : { tone: "warn" as const, text: t("Descargando: el condensador devuelve su energía a través de la resistencia. Queda el {p} %.", { p: percent }) }
     : charging
-      ? { tone: "ok" as const, text: "Lleno: ya tiene el mismo voltaje que la batería y deja de pasar corriente." }
-      : { tone: "idle" as const, text: "Vacío. Pulsa Cargar para llenarlo desde la batería." };
+      ? { tone: "ok" as const, text: t("Lleno: ya tiene el mismo voltaje que la batería y deja de pasar corriente.") }
+      : { tone: "idle" as const, text: t("Vacío. Pulsa Cargar para llenarlo desde la batería.") };
 
   return (
     <SimFrame
-      caption="Batería · resistencia · condensador"
+      title={t("Esquema")}
+      caption={t("Batería · resistencia · condensador")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label="Circuito con batería, resistencia y condensador, y gráfica de su voltaje">
+          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={t("Circuito con batería, resistencia y condensador, y gráfica de su voltaje")}>
             <g className="ap-cap-graph">
               <rect x="30" y="40" width="290" height="110" rx="6" fill="var(--ap-paper)" stroke="var(--ap-line-strong)" strokeWidth="1.5" />
               {[0.63, 1].map((mark) => (
@@ -87,10 +90,10 @@ export default function CapacitorSimulator({ onFlags }: SimProps) {
               ))}
               <polyline points={points} fill="none" stroke="var(--ap-orange)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
               <text x="30" y="166" className="ap-sim-tick">
-                hace {WINDOW} s
+                {t("hace {n} s", { n: WINDOW })}
               </text>
               <text x="320" y="166" className="ap-sim-tick" textAnchor="end">
-                ahora
+                {t("ahora")}
               </text>
             </g>
             <g transform="translate(60 20)">
@@ -100,11 +103,11 @@ export default function CapacitorSimulator({ onFlags }: SimProps) {
                 {fmt(volts)} V
               </text>
               <text x="118" y="5" className="ap-sim-value">
-                {percent} % de carga
+                {t("{p} % de carga", { p: percent })}
               </text>
             </g>
             <text x="175" y="184" className="ap-sim-value" textAnchor="middle">
-              Voltaje del condensador en el tiempo
+              {t("Voltaje del condensador en el tiempo")}
             </text>
           </svg>
           <div className="ap-sim-formula">
@@ -115,19 +118,19 @@ export default function CapacitorSimulator({ onFlags }: SimProps) {
     >
       <div className="ap-sim-toggles">
         <Segment
-          label="Posición del interruptor"
+          label={t("Posición del interruptor")}
           value={mode}
           onChange={setMode}
           options={[
-            { value: "cargar", label: "Cargar" },
-            { value: "descargar", label: "Descargar" },
+            { value: "cargar", label: t("Cargar") },
+            { value: "descargar", label: t("Descargar") },
           ]}
         />
-        <span className="ap-sim-note">Interruptor</span>
+        <span className="ap-sim-note">{t("Interruptor")}</span>
       </div>
       <div className="ap-sim-controls">
         <Slider
-          label="Resistencia"
+          label={t("Resistencia")}
           display={fmtOhms(resistance)}
           min={0}
           max={RESISTORS.length - 1}
@@ -135,7 +138,7 @@ export default function CapacitorSimulator({ onFlags }: SimProps) {
           onChange={setResistorIndex}
         />
         <Slider
-          label="Condensador"
+          label={t("Condensador")}
           display={`${microfarads} µF`}
           min={0}
           max={CAPACITORS.length - 1}
