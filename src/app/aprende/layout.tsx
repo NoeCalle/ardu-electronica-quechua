@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Semi_Condensed, JetBrains_Mono } from "next/font/google";
 import "./aprende.css";
+import { LangProvider } from "./lib/i18n";
 
 const display = Barlow_Semi_Condensed({
   variable: "--ap-font-display",
@@ -32,5 +33,9 @@ export const metadata: Metadata = {
 };
 
 export default function AprendeLayout({ children }: LayoutProps<"/aprende">) {
-  return <div className={`ap-root ${display.variable} ${body.variable} ${mono.variable}`}>{children}</div>;
+  return (
+    <div className={`ap-root ${display.variable} ${body.variable} ${mono.variable}`}>
+      <LangProvider>{children}</LangProvider>
+    </div>
+  );
 }
