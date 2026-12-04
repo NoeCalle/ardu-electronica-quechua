@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Part } from "../lib/board";
+import { Model3D, modelSrc } from "../lib/models";
 import { CloseIcon } from "./icons";
 
 type Status = "loading" | "ready" | "error";
 
-export default function PartViewer({ part, onClose }: { part: Part; onClose: () => void }) {
+export default function PartViewer({ model, onClose }: { model: Model3D; onClose: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("loading");
-  const src = part.model?.src;
+  const src = modelSrc(model.id);
+  const fromTop = model.view === "top";
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -19,7 +20,7 @@ export default function PartViewer({ part, onClose }: { part: Part; onClose: () 
 
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount || !src) return;
+    if (!mount) return;
     let disposed = false;
     let cleanup = () => {};
 
@@ -85,7 +86,7 @@ export default function PartViewer({ part, onClose }: { part: Part; onClose: () 
         const fov = THREE.MathUtils.degToRad(Math.min(camera.fov, camera.fov * camera.aspect));
         const distance = (sphere.radius / Math.sin(fov / 2)) * 1.05;
         controls.target.copy(sphere.center);
-        camera.position.copy(sphere.center).add(new THREE.Vector3(0.45, 0.35, 1).normalize().multiplyScalar(distance));
+        camera.position.copy(sphere.center).add((fromTop ? new THREE.Vector3(0.4, 1, 0.8) : new THREE.Vector3(0.45, 0.35, 1)).normalize().multiplyScalar(distance));
         controls.minDistance = sphere.radius * 0.35;
         controls.maxDistance = distance * 1.6;
         controls.update();
@@ -106,17 +107,15 @@ export default function PartViewer({ part, onClose }: { part: Part; onClose: () 
       disposed = true;
       cleanup();
     };
-  }, [src]);
-
-  if (!part.model) return null;
+  }, [src, fromTop]);
 
   return (
     <div className="ap-viewer-layer">
       <button type="button" className="ap-sheet-scrim" aria-label="Cerrar" onClick={onClose} />
-      <section className="ap-viewer" role="dialog" aria-modal="true" aria-label={`${part.name} en 3D`}>
+      <section className="ap-viewer" role="dialog" aria-modal="true" aria-label={`${model.name} en 3D`}>
         <header className="ap-viewer-head">
           <span className="ap-eyebrow-strong">Vista 3D</span>
-          <h2>{part.name}</h2>
+          <h2>{model.name}</h2>
           <button type="button" className="ap-icon-button" onClick={onClose} aria-label="Cerrar">
             <CloseIcon />
           </button>
@@ -128,7 +127,7 @@ export default function PartViewer({ part, onClose }: { part: Part; onClose: () 
             {status === "ready" && <p className="ap-viewer-hint">Gira arrastrando · acerca con pellizco o rueda</p>}
           </div>
           <ul className="ap-viewer-notes">
-            {part.model.notes.map((note) => (
+            {model.notes.map((note) => (
               <li key={note.title}>
                 <b>{note.title}</b>
                 <span>{note.text}</span>

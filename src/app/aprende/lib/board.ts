@@ -16,15 +16,10 @@ export type Box = {
 
 export type PartFact = { label: string; value: string };
 
-// Modelo 3D de la pieza suelta (tools/blender), para verla de cerca y girarla.
-export type PartModel = {
-  src: string;
-  notes: { title: string; text: string }[];
-};
-
 export type Part = {
   id: string;
-  model?: PartModel;
+  // Id de su modelo en la biblioteca 3D (lib/models.ts).
+  model?: string;
   name: string;
   label: string;
   // Las piezas principales muestran etiqueta también en pantallas pequeñas.
@@ -54,6 +49,7 @@ const ramChips = (x: number, y: number, d: number): Detail[] =>
 export const parts: Part[] = [
   {
     id: "cpu",
+    model: "procesador",
     primary: true,
     name: "Procesador (CPU)",
     label: "Procesador",
@@ -80,6 +76,7 @@ export const parts: Part[] = [
   },
   {
     id: "vrm",
+    model: "fase-vrm",
     primary: true,
     name: "VRM (reguladores de voltaje)",
     label: "VRM",
@@ -97,6 +94,7 @@ export const parts: Part[] = [
   },
   {
     id: "eps",
+    model: "conector-eps",
     name: "Conector de 8 pines (EPS)",
     label: "8 pines CPU",
     summary: "Energía extra de 12 V solo para el procesador.",
@@ -120,15 +118,7 @@ export const parts: Part[] = [
   },
   {
     id: "ram",
-    model: {
-      src: "/aprende/models/ram.glb",
-      notes: [
-        { title: "Contactos dorados", text: "288 contactos bañados en oro, 144 por cara. Por ahí entran la energía y los datos." },
-        { title: "Muesca", text: "No está en el centro: así el módulo solo entra en la ranura en una posición." },
-        { title: "Chips de memoria", text: "Los ocho rectángulos negros. Guardan los datos mientras la computadora está encendida." },
-        { title: "Etiqueta", text: "Dale la vuelta al módulo: indica su capacidad y su velocidad." },
-      ],
-    },
+    model: "ram",
     primary: true,
     name: "Memoria RAM",
     label: "Memoria RAM",
@@ -155,6 +145,7 @@ export const parts: Part[] = [
   },
   {
     id: "atx",
+    model: "conector-atx",
     primary: true,
     name: "Conector ATX de 24 pines",
     label: "Conector ATX",
@@ -179,6 +170,7 @@ export const parts: Part[] = [
   },
   {
     id: "chipset",
+    model: "chipset",
     name: "Chipset",
     label: "Chipset",
     summary: "Reparte el tráfico entre el procesador, discos y puertos.",
@@ -202,6 +194,7 @@ export const parts: Part[] = [
   },
   {
     id: "pcie",
+    model: "ranura-pcie",
     primary: true,
     name: "Ranuras PCIe",
     label: "Ranuras PCIe",
@@ -220,6 +213,7 @@ export const parts: Part[] = [
   },
   {
     id: "m2",
+    model: "ssd-m2",
     name: "Ranura M.2 con SSD",
     label: "SSD M.2",
     summary: "Almacenamiento rápido: guarda tus archivos aunque apagues.",
@@ -249,6 +243,7 @@ export const parts: Part[] = [
   },
   {
     id: "sata",
+    model: "puerto-sata",
     name: "Puertos SATA",
     label: "SATA",
     summary: "Conectan discos duros, SSD de 2,5″ y lectoras.",
@@ -272,6 +267,7 @@ export const parts: Part[] = [
   },
   {
     id: "cmos",
+    model: "pila-cmos",
     name: "Pila CMOS",
     label: "Pila CMOS",
     summary: "Mantiene la hora y la configuración con la PC apagada.",
@@ -287,6 +283,7 @@ export const parts: Part[] = [
   },
   {
     id: "bios",
+    model: "chip-bios",
     name: "Chip del BIOS",
     label: "BIOS",
     summary: "El primer programa que corre al encender.",
@@ -300,6 +297,7 @@ export const parts: Part[] = [
   },
   {
     id: "io",
+    model: "panel-io",
     primary: true,
     name: "Panel de puertos traseros",
     label: "Puertos traseros",

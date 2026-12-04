@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { ComponentType, ReactNode, useEffect, useRef, useState } from "react";
-import { Part, parts } from "../lib/board";
+import { parts } from "../lib/board";
+import { MODEL_GROUPS, getModel, modelThumb, models } from "../lib/models";
 import { Challenge, HighlightIcon, Widget, getLesson, getNextLesson, lessonNumberLabel, lessons, modules } from "../lib/curriculum";
 import { useClock, useProgress } from "../lib/progress";
 import {
@@ -15,6 +16,7 @@ import {
   ChipIcon,
   CloseIcon,
   CrosshairIcon,
+  CubeIcon,
   FlameIcon,
   GearIcon,
   HomeIcon,
@@ -254,7 +256,8 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const [railOpen, setRailOpen] = useState(false);
   const [reading, setReading] = useState<OhmReading>(INITIAL_READING);
   const [flags, setFlags] = useState<string[]>([]);
-  const [viewerPart, setViewerPart] = useState<Part | null>(null);
+  const [viewerId, setViewerId] = useState<string | null>(null);
+  const viewerModel = getModel(viewerId);
   const [challengeIndex, setChallengeIndex] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   const { completed, reset } = useProgress();
@@ -324,7 +327,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       <IsoBoard
         selected={selected}
         onSelectedChange={setSelected}
-        onView3D={setViewerPart}
+        onView3D={setViewerId}
         defaultEnergy={lesson.widget === "energy"}
         focus={lesson.widget === "energy" ? ENERGY_FOCUS : undefined}
       />
@@ -461,6 +464,11 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                         <span className="ap-lesson-title">{part.name}</span>
                         <span className="ap-lesson-sub">{part.summary}</span>
                       </span>
+                      {part.model && (
+                        <button type="button" className="ap-button ap-button-ghost ap-button-small ap-row-3d" onClick={() => setViewerId(part.model!)} aria-label={`Ver en 3D: ${part.name}`}>
+                          <CubeIcon width={16} height={16} /> 3D
+                        </button>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -602,7 +610,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
         {navItems.map((item) => renderNavItem(item, "ap-nav-item"))}
       </nav>
 
-      {viewerPart && <PartViewer part={viewerPart} onClose={() => setViewerPart(null)} />}
+      {viewerModel && <PartViewer model={viewerModel} onClose={() => setViewerId(null)} />}
 
       {sheet === "lessons" && (
         <SheetFrame title="Lecciones" meta={`${doneCount}/${lessons.length} hechas`} onClose={close}>
@@ -611,7 +619,31 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       )}
 
       {sheet === "parts" && (
-        <SheetFrame title="Piezas de la placa" meta={`${parts.length} en vista`} onClose={close}>
+        <SheetFrame title="Piezas" meta={`${models.length} en 3D`} onClose={close}>
+          {MODEL_GROUPS.map((group) => (
+            <section key={group.id} className="ap-library-group">
+              <h3 className="ap-eyebrow-strong">{group.title} · 3D</h3>
+              <div className="ap-library">
+                {models
+                  .filter((model) => model.group === group.id)
+                  .map((model) => (
+                    <button
+                      key={model.id}
+                      type="button"
+                      onClick={() => {
+                        close();
+                        setViewerId(model.id);
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={modelThumb(model.id)} alt="" width={480} height={360} loading="lazy" />
+                      <span>{model.name}</span>
+                    </button>
+                  ))}
+              </div>
+            </section>
+          ))}
+          <h3 className="ap-eyebrow-strong ap-library-title">Ubícalas en la placa madre</h3>
           <ul className="ap-part-list">
             {parts.map((part) => {
               const content = (

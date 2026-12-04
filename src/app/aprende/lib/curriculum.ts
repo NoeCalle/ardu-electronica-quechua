@@ -67,7 +67,7 @@ export type Lesson = {
   thumb: Thumb;
   highlights?: { icon: HighlightIcon; text: string }[];
   challenges?: Challenge[];
-  circuitParts?: { name: string; summary: string }[];
+  circuitParts?: { name: string; summary: string; model?: string }[];
   intro?: string;
   widget?: Widget;
   widgetHint?: string;
@@ -239,9 +239,9 @@ export const modules: Module[] = [
           { kind: "current", min: 0, max: 0, prompt: "Deja el LED apagado bajando el voltaje por debajo de 2 V." },
         ],
         circuitParts: [
-          { name: "Batería", summary: "Da el empuje: el voltaje. En el simulador va de 0 a 12 V." },
-          { name: "Resistencia", summary: "Frena la corriente. Usamos valores comerciales de 47 Ω a 2,2 kΩ." },
-          { name: "LED", summary: "Un diodo que emite luz. Necesita ≈ 2 V para encender y aguanta ≈ 20 mA." },
+          { model: "bateria-9v", name: "Batería", summary: "Da el empuje: el voltaje. En el simulador va de 0 a 12 V." },
+          { model: "resistencia", name: "Resistencia", summary: "Frena la corriente. Usamos valores comerciales de 47 Ω a 2,2 kΩ." },
+          { model: "led", name: "LED", summary: "Un diodo que emite luz. Necesita ≈ 2 V para encender y aguanta ≈ 20 mA." },
           { name: "Cables", summary: "Cierran el circuito: si el camino se corta, no pasa corriente." },
         ],
         title: "Voltaje, corriente y resistencia",
@@ -316,7 +316,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "series-r1-brighter", prompt: "En serie y con los dos focos puestos, haz que el foco 1 brille más que el foco 2." },
         ],
         circuitParts: [
-          { name: "Batería de 9 V", summary: "Mantiene el mismo voltaje en los dos tipos de conexión." },
+          { model: "bateria-9v", name: "Batería de 9 V", summary: "Mantiene el mismo voltaje en los dos tipos de conexión." },
           { name: "Foco 1 y foco 2", summary: "Cada foco se comporta como una resistencia: mientras más potencia recibe, más brilla." },
           { name: "Rama", summary: "Cada camino separado por donde puede ir la corriente. En serie hay una sola; en paralelo, una por foco." },
         ],
@@ -386,7 +386,7 @@ export const modules: Module[] = [
         ],
         circuitParts: [
           { name: "Batería", summary: "En el simulador va de 0 a 12 V. Más voltaje empuja más corriente." },
-          { name: "Resistencia", summary: "Convierte la energía eléctrica en calor. Su valor en ohmios decide cuánta corriente pasa." },
+          { model: "resistencia", name: "Resistencia", summary: "Convierte la energía eléctrica en calor. Su valor en ohmios decide cuánta corriente pasa." },
           { name: "Potencia máxima", summary: "Lo que la resistencia puede disipar sin dañarse: 1/4 W, 1/2 W, 1 W o 2 W. A más potencia, más grande es." },
         ],
         sections: [
@@ -460,7 +460,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "r-4700-1", prompt: "Arma una de 4,7 kΩ con tolerancia del 1 %.", hint: "Cambia los colores de las bandas." },
         ],
         circuitParts: [
-          { name: "Bandas 1 y 2", summary: "Las dos primeras cifras del valor. Rojo y rojo son 2 y 2: veintidós." },
+          { model: "resistencia", name: "Bandas 1 y 2", summary: "Las dos primeras cifras del valor. Rojo y rojo son 2 y 2: veintidós." },
           { name: "Banda 3: multiplicador", summary: "Cuántos ceros se agregan. Marrón agrega uno: 22 pasa a ser 220 Ω." },
           { name: "Banda 4: tolerancia", summary: "Cuánto puede alejarse el valor real del marcado. Va separada de las otras tres." },
         ],
@@ -528,7 +528,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "tau-1", prompt: "Combina resistencia y condensador para que τ sea exactamente 1 segundo." },
         ],
         circuitParts: [
-          { name: "Condensador", summary: "Dos placas de metal separadas por un aislante. Su capacidad se mide en faradios (F); lo normal son microfaradios (µF)." },
+          { model: "condensador", name: "Condensador", summary: "Dos placas de metal separadas por un aislante. Su capacidad se mide en faradios (F); lo normal son microfaradios (µF)." },
           { name: "Resistencia", summary: "Limita la corriente de carga. Mientras más grande, más lento se llena el condensador." },
           { name: "Interruptor", summary: "En Cargar conecta la batería. En Descargar la quita y deja que el condensador se vacíe por la resistencia." },
         ],
@@ -597,9 +597,9 @@ export const modules: Module[] = [
           { kind: "flag", flag: "azul-on", prompt: "Enciende un LED azul. Vas a necesitar más voltaje que con el rojo." },
         ],
         circuitParts: [
-          { name: "Diodo", summary: "Tiene dos patas: ánodo (+) y cátodo (−). En el símbolo, la flecha apunta hacia donde puede ir la corriente." },
-          { name: "LED", summary: "Diodo que emite luz. La pata larga es el ánodo; el lado plano de la cápsula marca el cátodo." },
-          { name: "Resistencia de 330 Ω", summary: "Limita la corriente para que el diodo no se queme, como viste en la ley de Ohm." },
+          { model: "diodo", name: "Diodo", summary: "Tiene dos patas: ánodo (+) y cátodo (−). En el símbolo, la flecha apunta hacia donde puede ir la corriente." },
+          { model: "led", name: "LED", summary: "Diodo que emite luz. La pata larga es el ánodo; el lado plano de la cápsula marca el cátodo." },
+          { model: "resistencia", name: "Resistencia de 330 Ω", summary: "Limita la corriente para que el diodo no se queme, como viste en la ley de Ohm." },
         ],
         sections: [
           {
@@ -666,10 +666,10 @@ export const modules: Module[] = [
           { kind: "flag", flag: "cutoff-with-signal", prompt: "Encuentra una señal mayor que cero que todavía no encienda el foco." },
         ],
         circuitParts: [
-          { name: "Base (B)", summary: "La entrada de control. Necesita unos 0,7 V para empezar a abrir el transistor." },
+          { model: "transistor", name: "Base (B)", summary: "La entrada de control. Necesita unos 0,7 V para empezar a abrir el transistor." },
           { name: "Colector (C) y emisor (E)", summary: "El camino de la corriente grande. Se abre o se cierra según lo que diga la base." },
           { name: "Resistencia de base", summary: "Limita la corriente que entra por la base, para proteger el transistor y la señal que lo controla." },
-          { name: "Foco", summary: "La carga: pide hasta 200 mA, diez veces más de lo que puede dar un pin de Arduino." },
+          { model: "motor", name: "Foco", summary: "La carga: pide hasta 200 mA, diez veces más de lo que puede dar un pin de Arduino." },
         ],
         sections: [
           {
@@ -820,7 +820,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "xor-both", prompt: "Con XOR, pon las dos entradas en 1 y mira qué pasa con la salida." },
         ],
         circuitParts: [
-          { name: "Y (AND)", summary: "Salida 1 solo si todas las entradas son 1. Como dos interruptores en serie." },
+          { model: "chip-logico", name: "Y (AND)", summary: "Salida 1 solo si todas las entradas son 1. Como dos interruptores en serie." },
           { name: "O (OR)", summary: "Salida 1 si al menos una entrada es 1. Como dos interruptores en paralelo." },
           { name: "NO (NOT)", summary: "Una sola entrada. La salida es siempre lo contrario." },
           { name: "O exclusiva (XOR)", summary: "Salida 1 cuando las entradas son distintas. Es la base de los circuitos que suman." },
@@ -895,7 +895,7 @@ export const modules: Module[] = [
         ],
         circuitParts: [
           { name: "Entrada", summary: "Un sensor, un botón, una perilla: todo lo que le da información al chip." },
-          { name: "Programa", summary: "Las instrucciones guardadas en la memoria del chip. Decide qué hacer con lo que lee." },
+          { model: "microcontrolador", name: "Programa", summary: "Las instrucciones guardadas en la memoria del chip. Decide qué hacer con lo que lee." },
           { name: "Salida", summary: "Un LED, un motor, un zumbador: todo lo que el chip puede encender o mover." },
         ],
         sections: [
@@ -974,8 +974,8 @@ export const modules: Module[] = [
           { kind: "flag", flag: "uno-led", prompt: "Encuentra el LED que ya viene conectado al pin 13.", hint: "Toca la zona en la placa." },
         ],
         circuitParts: [
-          { name: "Microcontrolador", summary: "ATmega328P: el chip largo de 28 patas. Guarda tu programa aunque desconectes la placa." },
-          { name: "Pines digitales", summary: "Del 0 al 13. Leen o escriben 0 V o 5 V. Los marcados con ~ pueden hacer PWM." },
+          { model: "microcontrolador", name: "Microcontrolador", summary: "ATmega328P: el chip largo de 28 patas. Guarda tu programa aunque desconectes la placa." },
+          { model: "arduino-uno", name: "Pines digitales", summary: "Del 0 al 13. Leen o escriben 0 V o 5 V. Los marcados con ~ pueden hacer PWM." },
           { name: "Entradas analógicas", summary: "De A0 a A5. Miden voltajes entre 0 y 5 V." },
           { name: "Energía", summary: "USB o conector de 7 a 12 V. Los pines 5 V y GND alimentan tu circuito." },
         ],
@@ -1044,7 +1044,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "one-hz", prompt: "Consigue un parpadeo por segundo, con el mismo tiempo encendido que apagado." },
         ],
         circuitParts: [
-          { name: "pinMode(13, OUTPUT)", summary: "Le dice al chip que el pin 13 se usará como salida. Se hace una sola vez, en setup()." },
+          { model: "arduino-uno", name: "pinMode(13, OUTPUT)", summary: "Le dice al chip que el pin 13 se usará como salida. Se hace una sola vez, en setup()." },
           { name: "digitalWrite(13, HIGH)", summary: "Pone el pin 13 en 5 V. Con LOW lo pone en 0 V." },
           { name: "delay(ms)", summary: "Detiene el programa la cantidad de milisegundos indicada. 1000 ms son un segundo." },
         ],
@@ -1113,7 +1113,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "latched-on", prompt: "Con el programa Interruptor, deja el LED encendido sin tener el dedo en el botón.", hint: "Usa el botón del simulador." },
         ],
         circuitParts: [
-          { name: "Botón", summary: "Al pulsarlo une sus dos contactos y deja pasar los 5 V hacia el pin 2." },
+          { model: "pulsador", name: "Botón", summary: "Al pulsarlo une sus dos contactos y deja pasar los 5 V hacia el pin 2." },
           { name: "Resistencia de 10 kΩ a GND", summary: "Mantiene el pin en 0 V mientras el botón está suelto. Se le llama resistencia pull-down." },
           { name: "digitalRead(2)", summary: "Devuelve HIGH si el pin 2 está en 5 V y LOW si está en 0 V." },
         ],
@@ -1186,7 +1186,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "alarm-on", prompt: "Cambia al programa Alarma y haz que se dispare." },
         ],
         circuitParts: [
-          { name: "Potenciómetro", summary: "Una perilla con tres patas: 5 V, GND y una del medio que entrega un voltaje entre ambos según el giro." },
+          { model: "potenciometro", name: "Potenciómetro", summary: "Una perilla con tres patas: 5 V, GND y una del medio que entrega un voltaje entre ambos según el giro." },
           { name: "analogRead(A0)", summary: "Mide el voltaje del pin A0 y devuelve un número de 0 (0 V) a 1023 (5 V)." },
           { name: "Umbral", summary: "Un número con el que el programa compara la lectura para decidir: por encima hace una cosa, por debajo otra." },
         ],
@@ -1261,7 +1261,7 @@ export const modules: Module[] = [
           { kind: "flag", flag: "motor-full", prompt: "Cambia al motor y ponlo a toda velocidad." },
         ],
         circuitParts: [
-          { name: "Ciclo de trabajo", summary: "El porcentaje del tiempo que la señal está en 5 V. 25 % significa encendida un cuarto del tiempo." },
+          { model: "motor", name: "Ciclo de trabajo", summary: "El porcentaje del tiempo que la señal está en 5 V. 25 % significa encendida un cuarto del tiempo." },
           { name: "analogWrite(pin, valor)", summary: "Genera la señal PWM. El valor va de 0 (siempre apagado) a 255 (siempre encendido)." },
           { name: "Pines con ~", summary: "En el Uno, solo los pines 3, 5, 6, 9, 10 y 11 pueden hacer PWM." },
         ],
@@ -1334,8 +1334,8 @@ export const modules: Module[] = [
           { kind: "flag", flag: "red-longer", prompt: "Dale prioridad a los peatones: haz que el rojo dure más que el verde." },
         ],
         circuitParts: [
-          { name: "Tres LEDs", summary: "Rojo, amarillo y verde, cada uno en un pin digital con su resistencia de 220 Ω." },
-          { name: "Botón del peatón", summary: "En un pin de entrada con su resistencia a GND, igual que en la lección del botón." },
+          { model: "led", name: "Tres LEDs", summary: "Rojo, amarillo y verde, cada uno en un pin digital con su resistencia de 220 Ω." },
+          { model: "pulsador", name: "Botón del peatón", summary: "En un pin de entrada con su resistencia a GND, igual que en la lección del botón." },
           { name: "Estado", summary: "Una variable que recuerda en qué luz está el semáforo. El programa pasa de un estado al siguiente." },
         ],
         sections: [

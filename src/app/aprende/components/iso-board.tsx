@@ -1,7 +1,7 @@
 "use client";
 
 import { CSSProperties, PointerEvent, useEffect, useMemo, useRef, useState } from "react";
-import { BOARD, Box, Part, parts, traces } from "../lib/board";
+import { BOARD, Box, parts, traces } from "../lib/board";
 import {
   CloseIcon,
   CubeIcon,
@@ -151,7 +151,7 @@ export type IsoBoardProps = {
   onSelectedChange?: (id: string | null) => void;
   defaultEnergy?: boolean;
   focus?: string[];
-  onView3D?: (part: Part) => void;
+  onView3D?: (modelId: string) => void;
   className?: string;
 };
 
@@ -469,7 +469,7 @@ export default function IsoBoard({
             ))}
           </dl>
           {activePart.model && onView3D && (
-            <button type="button" className="ap-button ap-button-small ap-view3d" onClick={() => onView3D(activePart)}>
+            <button type="button" className="ap-button ap-button-small ap-view3d" onClick={() => onView3D(activePart.model!)}>
               <CubeIcon width={18} height={18} /> Ver la pieza en 3D
             </button>
           )}

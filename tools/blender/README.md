@@ -24,14 +24,34 @@ node tools/blender/export-board.mjs /tmp/board.json
 Genera `public/aprende/board-0.webp` … `board-3.webp` (unos 2 minutos por vista en CPU).
 Si cambian `PAD` o `MAX_HEIGHT` en `iso-board.tsx`, hay que cambiarlos también en el script.
 
-## Las piezas (modelos para el visor 3D)
+## La biblioteca de piezas (modelos para el visor 3D)
 
-Cada pieza suelta tiene su script y se exporta a `.glb`. El visor (`part-viewer.tsx`) la carga con three.js
-cuando alguien toca "Ver la pieza en 3D".
+Todas las piezas sueltas salen de una sola biblioteca:
+
+- `partlib.py`: funciones comunes (cajas, cilindros, patas, texto, cortes, exportar y miniatura).
+- `parts.py`: una función por pieza, a escala real en milímetros, registrada con `@part("id")`.
+  También tiene bloques reutilizables (`dip`, `pin_header`, `tact`, `smd_cap`) con los que se arman
+  piezas más grandes: el Arduino Uno reutiliza el chip DIP, el pulsador y los condensadores.
+- `build_library.py`: genera por cada pieza `<id>.glb` (modelo) y `<id>.webp` (miniatura).
+
+```bash
+.blender-venv/bin/python tools/blender/build_library.py --list
+.blender-venv/bin/python tools/blender/build_library.py public/aprende/models             # todas (~4 min)
+.blender-venv/bin/python tools/blender/build_library.py public/aprende/models led motor   # solo algunas
+```
+
+La RAM tiene su propio script, anterior a la biblioteca:
 
 ```bash
 .blender-venv/bin/python tools/blender/build_ram.py public/aprende/models/ram.glb
+.blender-venv/bin/python tools/blender/thumbnail.py public/aprende/models/ram.glb
 ```
 
-Para añadir una pieza: crear su `build_<pieza>.py`, exportar el `.glb` y enlazarlo en el campo `model`
-de la pieza en `board.ts`.
+### Añadir una pieza
+
+1. Escribir su función en `parts.py` con `@part("mi-pieza")` (o `view="top"` si es plana).
+2. Generarla con `build_library.py public/aprende/models mi-pieza`.
+3. Registrarla en `src/app/aprende/lib/models.ts` con nombre, grupo y notas. Con eso ya aparece
+   en la galería de Piezas.
+4. Para enlazarla, poner su id en el campo `model` de una pieza de `board.ts` o de un elemento
+   de `circuitParts` en `curriculum.ts`.
