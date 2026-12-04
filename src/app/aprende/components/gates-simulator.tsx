@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LedLamp, Segment, SimFrame, SimProps, Status, useFlags } from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 const GATES = {
   and: { label: "Y", name: "Y (AND)", inputs: 2, fn: (a: boolean, b: boolean) => a && b, rule: "La salida es 1 solo si A y B son 1 a la vez." },
@@ -42,11 +43,16 @@ const SHAPES: Record<GateId, React.ReactNode> = {
   ),
 };
 
+// En quechua se usan los nombres internacionales para no confundir con "y", "o", "no" del castellano.
+const QU_LABELS: Record<GateId, string> = { and: "AND", or: "OR", not: "NOT", xor: "XOR" };
+
 const bit = (value: boolean) => (value ? 1 : 0);
 
 export default function GatesSimulator({ onFlags }: SimProps) {
   const [state, setState] = useState<State>({ gate: "and", a: false, b: false });
   const report = useFlags(onFlags);
+  const { t, lang } = useLang();
+  const labelOf = (id: GateId) => (lang === "qu" ? QU_LABELS[id] : GATES[id].label);
   const { gate, a, b } = state;
   const info = GATES[gate];
   const single = info.inputs === 1;
@@ -78,11 +84,11 @@ export default function GatesSimulator({ onFlags }: SimProps) {
 
   return (
     <SimFrame
-      title="Compuerta"
-      caption={info.name}
+      title={t("Compuerta")}
+      caption={t(info.name)}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={`Compuerta ${info.name} con salida ${bit(out)}`}>
+          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={t("Compuerta {name} con salida {out}", { name: t(info.name), out: bit(out) })}>
             {single ? (
               <path d="M78 95 H150" {...wire(a)} />
             ) : (
@@ -96,7 +102,7 @@ export default function GatesSimulator({ onFlags }: SimProps) {
               {SHAPES[gate]}
             </g>
             <text x="176" y="100" textAnchor="middle" className="ap-sim-value">
-              {info.label}
+              {labelOf(gate)}
             </text>
             {single ? inputSwitch("a", 95) : (
               <>
@@ -104,23 +110,23 @@ export default function GatesSimulator({ onFlags }: SimProps) {
                 {inputSwitch("b", 125)}
               </>
             )}
-            <LedLamp x={290} y={92} level={out ? 1 : 0} color="#2a9d8f" label={`Salida ${bit(out)}`} />
+            <LedLamp x={290} y={92} level={out ? 1 : 0} color="#2a9d8f" label={t("Salida {n}", { n: bit(out) })} />
             <text x="52" y="170" textAnchor="middle" className="ap-sim-tick">
-              TOCA PARA CAMBIAR
+              {t("TOCA PARA CAMBIAR")}
             </text>
           </svg>
           <div className="ap-sim-formula">
-            {single ? `NO ${bit(a)}` : `${bit(a)} ${info.label} ${bit(b)}`} = <b className="is-ok">{bit(out)}</b>
+            {single ? `${labelOf("not")} ${bit(a)}` : `${bit(a)} ${labelOf(gate)} ${bit(b)}`} = <b className="is-ok">{bit(out)}</b>
           </div>
         </>
       }
     >
       <div className="ap-sim-toggles">
         <Segment
-          label="Tipo de compuerta"
+          label={t("Tipo de compuerta")}
           value={gate}
           onChange={(value) => update({ gate: value })}
-          options={(Object.keys(GATES) as GateId[]).map((id) => ({ value: id, label: GATES[id].label }))}
+          options={(Object.keys(GATES) as GateId[]).map((id) => ({ value: id, label: labelOf(id) }))}
         />
       </div>
       <div className="ap-sim-toggles">
@@ -132,16 +138,16 @@ export default function GatesSimulator({ onFlags }: SimProps) {
             B = {bit(b)}
           </button>
         )}
-        <span className="ap-sim-note">Entradas</span>
+        <span className="ap-sim-note">{t("Entradas")}</span>
       </div>
 
       <table className="ap-truth">
-        <caption>Tabla de verdad</caption>
+        <caption>{t("Tabla de verdad")}</caption>
         <thead>
           <tr>
             <th>A</th>
             {!single && <th>B</th>}
-            <th>Salida</th>
+            <th>{t("Salida")}</th>
           </tr>
         </thead>
         <tbody>
@@ -158,7 +164,7 @@ export default function GatesSimulator({ onFlags }: SimProps) {
           })}
         </tbody>
       </table>
-      <Status tone="ok">{info.rule}</Status>
+      <Status tone="ok">{t(info.rule)}</Status>
     </SimFrame>
   );
 }

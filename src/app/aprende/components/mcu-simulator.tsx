@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CodeBlock, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 type State = { temperature: number; limit: number };
 
@@ -20,6 +21,7 @@ export default function McuSimulator({ onFlags }: SimProps) {
   const [state, setState] = useState<State>({ temperature: 24, limit: 28 });
   const [step, setStep] = useState(0);
   const report = useFlags(onFlags);
+  const { t } = useLang();
   const { temperature, limit } = state;
   const fanOn = temperature > limit;
 
@@ -38,11 +40,11 @@ export default function McuSimulator({ onFlags }: SimProps) {
 
   return (
     <SimFrame
-      title="Entrada · programa · salida"
-      caption="Un termostato"
+      title={t("Entrada · programa · salida")}
+      caption={t("Un termostato")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={`Microcontrolador que lee ${temperature} grados y ${fanOn ? "enciende" : "apaga"} un ventilador`}>
+          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={t(fanOn ? "Microcontrolador que lee {n} grados y enciende un ventilador" : "Microcontrolador que lee {n} grados y apaga un ventilador", { n: temperature })}>
             <path d="M74 95 H124" className="ap-wire" stroke={step === 0 ? "var(--ap-orange)" : undefined} strokeWidth={step === 0 ? 4 : undefined} />
             <path d="M216 95 H262" className="ap-wire" stroke={step === 2 ? "var(--ap-orange)" : undefined} strokeWidth={step === 2 ? 4 : undefined} />
 
@@ -55,7 +57,7 @@ export default function McuSimulator({ onFlags }: SimProps) {
                 {temperature} °C
               </text>
               <text y="-62" textAnchor="middle" className="ap-sim-tick">
-                SENSOR
+                {t("SENSOR")}
               </text>
             </g>
 
@@ -70,12 +72,12 @@ export default function McuSimulator({ onFlags }: SimProps) {
                 <g key={label} transform={`translate(0 ${-18 + i * 18})`}>
                   <rect x="-38" y="-8" width="76" height="16" rx="4" fill={step === i ? "var(--ap-orange)" : "#3a465c"} />
                   <text y="4" textAnchor="middle" className="ap-sim-chip" fill={step === i ? "#1f2b3d" : "#c9d2e0"}>
-                    {i + 1}. {label.toUpperCase()}
+                    {i + 1}. {t(label).toUpperCase()}
                   </text>
                 </g>
               ))}
               <text y="66" textAnchor="middle" className="ap-sim-tick">
-                MICROCONTROLADOR
+                {t("MICROCONTROLADOR")}
               </text>
             </g>
 
@@ -89,39 +91,39 @@ export default function McuSimulator({ onFlags }: SimProps) {
               </g>
               <circle r="4.5" fill="var(--ap-ink)" />
               <text y="50" textAnchor="middle" className="ap-sim-value">
-                {fanOn ? "Encendido" : "Apagado"}
+                {t(fanOn ? "Encendido" : "Apagado")}
               </text>
               <text y="-40" textAnchor="middle" className="ap-sim-tick">
-                VENTILADOR
+                {t("VENTILADOR")}
               </text>
             </g>
           </svg>
           <div className="ap-sim-formula">
-            ¿<b>{temperature}</b> &gt; <b>{limit}</b>? → <b className={fanOn ? "is-ok" : "is-warn"}>{fanOn ? "sí: encender" : "no: apagar"}</b>
+            ¿<b>{temperature}</b> &gt; <b>{limit}</b>? → <b className={fanOn ? "is-ok" : "is-warn"}>{t(fanOn ? "sí: encender" : "no: apagar")}</b>
           </div>
         </>
       }
     >
       <CodeBlock
-        label="Programa del termostato"
+        label={t("Programa del termostato")}
         active={step === 0 ? 1 : step === 1 ? 2 : fanOn ? 3 : 5}
         lines={[
-          "repetir para siempre:",
-          "  temperatura = leer(sensor)",
-          `  si temperatura > ${limit}:`,
-          "    encender(ventilador)",
-          "  si no:",
-          "    apagar(ventilador)",
+          t("repetir para siempre:"),
+          t("  temperatura = leer(sensor)"),
+          t("  si temperatura > {limit}:", { limit }),
+          t("    encender(ventilador)"),
+          t("  si no:"),
+          t("    apagar(ventilador)"),
         ]}
       />
       <div className="ap-sim-controls">
-        <Slider label="Temperatura" display={`${temperature} °C`} min={15} max={40} value={temperature} onChange={(value) => update({ temperature: value })} />
-        <Slider label="Límite" display={`${limit} °C`} min={20} max={38} value={limit} onChange={(value) => update({ limit: value })} />
+        <Slider label={t("Temperatura")} display={`${temperature} °C`} min={15} max={40} value={temperature} onChange={(value) => update({ temperature: value })} />
+        <Slider label={t("Límite")} display={`${limit} °C`} min={20} max={38} value={limit} onChange={(value) => update({ limit: value })} />
       </div>
       <Status tone={fanOn ? "ok" : "idle"}>
         {fanOn
-          ? "El programa vio que la temperatura pasó el límite y encendió el ventilador."
-          : "La temperatura no supera el límite, así que el programa mantiene el ventilador apagado."}
+          ? t("El programa vio que la temperatura pasó el límite y encendió el ventilador.")
+          : t("La temperatura no supera el límite, así que el programa mantiene el ventilador apagado.")}
       </Status>
     </SimFrame>
   );

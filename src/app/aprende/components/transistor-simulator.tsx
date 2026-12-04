@@ -2,6 +2,7 @@
 
 import { CSSProperties, useState } from "react";
 import { fmt, ResistorSymbol, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 const SUPPLY = 9;
 const LOAD_OHMS = 45;
@@ -29,6 +30,7 @@ function flagsOf(control: number) {
 export default function TransistorSimulator({ onFlags }: SimProps) {
   const [control, setControl] = useState(0);
   const report = useFlags(onFlags);
+  const { t } = useLang();
   const { baseMa, collectorMa, region } = solve(control);
   const level = collectorMa / MAX_MA;
 
@@ -43,18 +45,18 @@ export default function TransistorSimulator({ onFlags }: SimProps) {
   const status =
     region === "corte"
       ? control === 0
-        ? { tone: "idle" as const, text: "Sin señal en la base, el transistor está cerrado: no deja pasar corriente al foco." }
-        : { tone: "idle" as const, text: "Hay señal, pero por debajo de 0,7 V la base no se abre. El transistor sigue en corte." }
+        ? { tone: "idle" as const, text: t("Sin señal en la base, el transistor está cerrado: no deja pasar corriente al foco.") }
+        : { tone: "idle" as const, text: t("Hay señal, pero por debajo de 0,7 V la base no se abre. El transistor sigue en corte.") }
       : region === "activa"
-        ? { tone: "ok" as const, text: "Zona activa: cada miliamperio en la base deja pasar unos 100 por el foco. Así amplifica." }
-        : { tone: "ok" as const, text: "Saturación: el transistor está abierto del todo, como un interruptor cerrado. El foco recibe su máximo." };
+        ? { tone: "ok" as const, text: t("Zona activa: cada miliamperio en la base deja pasar unos 100 por el foco. Así amplifica.") }
+        : { tone: "ok" as const, text: t("Saturación: el transistor está abierto del todo, como un interruptor cerrado. El foco recibe su máximo.") };
 
   return (
     <SimFrame
-      caption="Transistor NPN como interruptor"
+      caption={t("Transistor NPN como interruptor")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label="Transistor NPN que controla un foco">
+          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={t("Transistor NPN que controla un foco")}>
             <defs>
               <radialGradient id="ap-tr-glow">
                 <stop offset="0%" stopColor="#f2c14e" stopOpacity="0.95" />
@@ -76,7 +78,7 @@ export default function TransistorSimulator({ onFlags }: SimProps) {
               <circle r="13" className="ap-symbol" fill={level > 0 ? `rgba(242, 193, 78, ${0.25 + level * 0.75})` : "var(--ap-card)"} />
               <path d="M-9 -9 L9 9 M9 -9 L-9 9" className="ap-symbol ap-symbol-thin" />
               <text x="24" y="5" className="ap-sim-value">
-                Foco
+                {t("Foco")}
               </text>
             </g>
 
@@ -89,7 +91,7 @@ export default function TransistorSimulator({ onFlags }: SimProps) {
               {fmt(control)} V
             </text>
             <text x="40" y="92" className="ap-sim-tick" textAnchor="middle">
-              SEÑAL
+              {t("SEÑAL")}
             </text>
 
             {/* Símbolo del transistor */}
@@ -114,35 +116,35 @@ export default function TransistorSimulator({ onFlags }: SimProps) {
               {fmt(collectorMa, 0)} mA
             </text>
             <text x="290" y="118" className="ap-sim-tick" textAnchor="middle">
-              POR EL FOCO
+              {t("POR EL FOCO")}
             </text>
             <text x="120" y="150" className="ap-sim-value" textAnchor="middle" fill="var(--ap-teal-strong)">
-              {fmt(baseMa, 2)} mA en la base
+              {t("{ma} mA en la base", { ma: fmt(baseMa, 2) })}
             </text>
           </svg>
           <div className="ap-sim-formula">
-            Base <b>{fmt(baseMa, 2)} mA</b> × 100 → foco <b className="is-ok">{fmt(collectorMa, 0)} mA</b>
-            {region === "saturación" && " (tope)"}
+            {t("Base")} <b>{fmt(baseMa, 2)} mA</b> × 100 → {t("foco")} <b className="is-ok">{fmt(collectorMa, 0)} mA</b>
+            {region === "saturación" && t(" (tope)")}
           </div>
         </>
       }
     >
-      <div className="ap-readout ap-readout-pairs" role="table" aria-label="Lecturas del transistor">
+      <div className="ap-readout ap-readout-pairs" role="table" aria-label={t("Lecturas del transistor")}>
         <div role="row">
-          <span role="rowheader">Estado</span>
-          <span role="cell">{region}</span>
+          <span role="rowheader">{t("Estado")}</span>
+          <span role="cell">{t(region)}</span>
         </div>
         <div role="row">
-          <span role="rowheader">Corriente de base</span>
+          <span role="rowheader">{t("Corriente de base")}</span>
           <span role="cell">{fmt(baseMa, 2)} mA</span>
         </div>
         <div role="row">
-          <span role="rowheader">Corriente del foco</span>
+          <span role="rowheader">{t("Corriente del foco")}</span>
           <span role="cell">{fmt(collectorMa, 0)} mA</span>
         </div>
       </div>
       <div className="ap-sim-controls ap-sim-controls-single">
-        <Slider label="Señal de control" display={`${fmt(control)} V`} min={0} max={5} step={0.1} value={control} onChange={update} />
+        <Slider label={t("Señal de control")} display={`${fmt(control)} V`} min={0} max={5} step={0.1} value={control} onChange={update} />
       </div>
       <Status tone={status.tone}>{status.text}</Status>
     </SimFrame>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SimFrame, SimProps, useFlags } from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 type Zone = { id: string; name: string; label: string; summary: string; facts: string[]; box: [number, number, number, number] };
 
@@ -83,6 +84,7 @@ export const UNO_ZONES: Zone[] = [
 export default function UnoExplorer({ onFlags }: SimProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const report = useFlags(onFlags);
+  const { t } = useLang();
   const zone = UNO_ZONES.find((item) => item.id === selected);
 
   const pick = (id: string) => {
@@ -93,9 +95,9 @@ export default function UnoExplorer({ onFlags }: SimProps) {
   return (
     <SimFrame
       title="Arduino Uno"
-      caption="Vista desde arriba"
+      caption={t("Vista desde arriba")}
       view={
-        <svg className="ap-sim-svg ap-uno" viewBox="0 0 340 240" role="group" aria-label="Placa Arduino Uno">
+        <svg className="ap-sim-svg ap-uno" viewBox="0 0 340 240" role="group" aria-label={t("Placa Arduino Uno")}>
           <path d="M26 20 H296 L316 36 V212 a8 8 0 0 1 -8 8 H26 a8 8 0 0 1 -8 -8 V28 a8 8 0 0 1 8 -8 Z" fill="#1f7a8c" className="ap-symbol" />
           <g stroke="#3fa3b5" strokeWidth="1.4" fill="none" opacity="0.8">
             <path d="M62 74 H110 V110 M170 76 V120 H200 V138 M220 40 V100 H250 V138 M160 200 V174 M250 200 V174 M64 174 H100 V150" />
@@ -186,7 +188,7 @@ export default function UnoExplorer({ onFlags }: SimProps) {
                 key={item.id}
                 role="button"
                 tabIndex={0}
-                aria-label={item.name}
+                aria-label={t(item.name)}
                 aria-pressed={active}
                 className={`ap-uno-zone${active ? " is-active" : ""}`}
                 onClick={() => pick(item.id)}
@@ -207,26 +209,26 @@ export default function UnoExplorer({ onFlags }: SimProps) {
     >
       {zone ? (
         <div className="ap-uno-info">
-          <span className="ap-eyebrow-strong">{zone.label}</span>
-          <h3>{zone.name}</h3>
-          <p>{zone.summary}</p>
+          <span className="ap-eyebrow-strong">{t(zone.label)}</span>
+          <h3>{t(zone.name)}</h3>
+          <p>{t(zone.summary)}</p>
           <ul>
             {zone.facts.map((fact) => (
-              <li key={fact}>{fact}</li>
+              <li key={fact}>{t(fact)}</li>
             ))}
           </ul>
         </div>
       ) : (
         <div className="ap-uno-info">
-          <span className="ap-eyebrow-strong">Explora</span>
-          <h3>Toca un punto de la placa</h3>
-          <p>Cada punto turquesa es una zona del Arduino Uno. Tócalos para saber qué hace cada una.</p>
+          <span className="ap-eyebrow-strong">{t("Explora")}</span>
+          <h3>{t("Toca un punto de la placa")}</h3>
+          <p>{t("Cada punto turquesa es una zona del Arduino Uno. Tócalos para saber qué hace cada una.")}</p>
         </div>
       )}
-      <div className="ap-uno-list" role="group" aria-label="Zonas de la placa">
+      <div className="ap-uno-list" role="group" aria-label={t("Zonas de la placa")}>
         {UNO_ZONES.map((item) => (
           <button key={item.id} type="button" className={item.id === selected ? "is-active" : ""} aria-pressed={item.id === selected} onClick={() => pick(item.id)}>
-            {item.label}
+            {t(item.label)}
           </button>
         ))}
       </div>

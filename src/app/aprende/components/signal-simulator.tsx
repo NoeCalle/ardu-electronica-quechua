@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fmt, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 const LOW_MAX = 1.5;
 const HIGH_MIN = 3;
@@ -21,6 +22,7 @@ function flagsOf({ voltage, bits }: State) {
 export default function SignalSimulator({ onFlags }: SimProps) {
   const [state, setState] = useState<State>({ voltage: 0, bits: [false, false, false, false] });
   const report = useFlags(onFlags);
+  const { t } = useLang();
   const { voltage, bits } = state;
   const level = readLevel(voltage);
   const value = valueOf(bits);
@@ -38,20 +40,20 @@ export default function SignalSimulator({ onFlags }: SimProps) {
 
   const status =
     level === "1"
-      ? { tone: "ok" as const, text: "Por encima de 3 V, el chip lo lee como un 1 (ALTO), sin importar si son 3,2 V o 5 V." }
+      ? { tone: "ok" as const, text: t("Por encima de 3 V, el chip lo lee como un 1 (ALTO), sin importar si son 3,2 V o 5 V.") }
       : level === "0"
-        ? { tone: "idle" as const, text: "Por debajo de 1,5 V, el chip lo lee como un 0 (BAJO)." }
-        : { tone: "warn" as const, text: "Zona indefinida: el chip no puede asegurar si es 0 o 1. Los circuitos digitales la evitan." };
+        ? { tone: "idle" as const, text: t("Por debajo de 1,5 V, el chip lo lee como un 0 (BAJO).") }
+        : { tone: "warn" as const, text: t("Zona indefinida: el chip no puede asegurar si es 0 o 1. Los circuitos digitales la evitan.") };
 
   return (
     <SimFrame
-      title="Señal y bits"
-      caption="Lógica de 5 V"
+      title={t("Señal y bits")}
+      caption={t("Lógica de 5 V")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={`Voltaje de ${fmt(voltage)} voltios leído como ${level}`}>
+          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={t("Voltaje de {v} voltios leído como {level}", { v: fmt(voltage), level })}>
             <text x="30" y="20" className="ap-sim-tick">
-              UN CABLE: ¿0 O 1?
+              {t("UN CABLE: ¿0 O 1?")}
             </text>
             <rect x={x(0)} y="30" width={x(LOW_MAX) - x(0)} height="22" fill="#cdd5df" />
             <rect x={x(LOW_MAX)} y="30" width={x(HIGH_MIN) - x(LOW_MAX)} height="22" fill="#fbe6d5" />
@@ -75,7 +77,7 @@ export default function SignalSimulator({ onFlags }: SimProps) {
             <line x1={x(voltage)} x2={x(voltage)} y1="28" y2="54" stroke="var(--ap-ink)" strokeWidth="2.5" />
 
             <text x="30" y="96" className="ap-sim-tick">
-              CUATRO CABLES: UN NÚMERO
+              {t("CUATRO CABLES: UN NÚMERO")}
             </text>
             {bits.map((bit, i) => (
               <g key={i} transform={`translate(${62 + i * 56} 130)`} onClick={() => toggle(i)} style={{ cursor: "pointer" }}>
@@ -84,37 +86,37 @@ export default function SignalSimulator({ onFlags }: SimProps) {
                   {bit ? 1 : 0}
                 </text>
                 <text y="42" textAnchor="middle" className="ap-sim-tick">
-                  vale {WEIGHTS[i]}
+                  {t("vale {n}", { n: WEIGHTS[i] })}
                 </text>
               </g>
             ))}
             <text x="296" y="128" className="ap-sim-tick" textAnchor="middle">
-              NÚMERO
+              {t("NÚMERO")}
             </text>
             <text x="296" y="156" className="ap-sim-big" textAnchor="middle">
               {value}
             </text>
           </svg>
           <div className="ap-sim-formula">
-            {bits.map((bit) => (bit ? 1 : 0)).join("")} en binario = {sum.length ? `${sum.join(" + ")} = ` : ""}
+            {t("{bits} en binario =", { bits: bits.map((bit) => (bit ? 1 : 0)).join("") })} {sum.length ? `${sum.join(" + ")} = ` : ""}
             <b className="is-ok">{value}</b>
           </div>
         </>
       }
     >
       <div className="ap-sim-controls ap-sim-controls-single">
-        <Slider label="Voltaje del cable" display={`${fmt(voltage)} V → ${level}`} min={0} max={5} step={0.1} value={voltage} onChange={(next) => update({ voltage: next })} />
+        <Slider label={t("Voltaje del cable")} display={`${fmt(voltage)} V → ${level}`} min={0} max={5} step={0.1} value={voltage} onChange={(next) => update({ voltage: next })} />
       </div>
       <Status tone={status.tone}>{status.text}</Status>
-      <div className="ap-bit-row" role="group" aria-label="Bits">
+      <div className="ap-bit-row" role="group" aria-label={t("Bits")}>
         {bits.map((bit, i) => (
           <button key={i} type="button" className={bit ? "is-active" : ""} aria-pressed={bit} onClick={() => toggle(i)}>
             <b>{bit ? 1 : 0}</b>
-            <small>bit del {WEIGHTS[i]}</small>
+            <small>{t("bit del {n}", { n: WEIGHTS[i] })}</small>
           </button>
         ))}
       </div>
-      <p className="ap-sim-note">Enciende y apaga los bits. Con 4 bits puedes escribir del 0 al 15.</p>
+      <p className="ap-sim-note">{t("Enciende y apaga los bits. Con 4 bits puedes escribir del 0 al 15.")}</p>
     </SimFrame>
   );
 }
