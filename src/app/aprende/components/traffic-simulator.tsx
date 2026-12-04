@@ -1,7 +1,16 @@
 "use client";
 
 import { CSSProperties, useEffect, useState } from "react";
-import { CodeBlock, fmt, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import {
+  CodeBlock,
+  fmt,
+  SimFrame,
+  SimProps,
+  Slider,
+  Status,
+  useFlags,
+} from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 const YELLOW_MS = 1500;
 const HURRY_MS = 700;
@@ -9,7 +18,11 @@ const HURRY_MS = 700;
 type Phase = "verde" | "amarillo" | "rojo";
 type Times = { greenMs: number; redMs: number };
 
-const NEXT: Record<Phase, Phase> = { verde: "amarillo", amarillo: "rojo", rojo: "verde" };
+const NEXT: Record<Phase, Phase> = {
+  verde: "amarillo",
+  amarillo: "rojo",
+  rojo: "verde",
+};
 const LAMPS: { phase: Phase; color: string; y: number }[] = [
   { phase: "rojo", color: "#d1495b", y: 46 },
   { phase: "amarillo", color: "#f2c14e", y: 86 },
@@ -21,9 +34,17 @@ export default function TrafficSimulator({ onFlags }: SimProps) {
   const [phase, setPhase] = useState<Phase>("verde");
   const [request, setRequest] = useState(false);
   const report = useFlags(onFlags);
+  const { t } = useLang();
   const { greenMs, redMs } = times;
 
-  const duration = phase === "verde" ? (request ? HURRY_MS : greenMs) : phase === "amarillo" ? YELLOW_MS : redMs;
+  const duration =
+    phase === "verde"
+      ? request
+        ? HURRY_MS
+        : greenMs
+      : phase === "amarillo"
+        ? YELLOW_MS
+        : redMs;
   const current = redMs > greenMs ? ["red-longer"] : [];
 
   useEffect(() => {
@@ -55,68 +76,138 @@ export default function TrafficSimulator({ onFlags }: SimProps) {
 
   return (
     <SimFrame
-      title="Proyecto"
-      caption="Semáforo con botón de peatón"
+      title={t("Proyecto")}
+      caption={t("Semáforo con botón de peatón")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={`Semáforo en ${phase}`}>
+          <svg
+            className="ap-sim-svg"
+            viewBox="0 0 340 190"
+            role="img"
+            aria-label={t("Semáforo en {phase}", { phase: t(phase) })}
+          >
             <rect x="0" y="150" width="340" height="40" fill="#3d4757" />
-            <path d="M10 170 h40 M80 170 h40 M150 170 h40 M220 170 h40 M290 170 h40" stroke="#f5eedf" strokeWidth="3" opacity="0.7" />
+            <path
+              d="M10 170 h40 M80 170 h40 M150 170 h40 M220 170 h40 M290 170 h40"
+              stroke="#f5eedf"
+              strokeWidth="3"
+              opacity="0.7"
+            />
 
             {/* Semáforo de autos */}
             <path d="M112 150 V20" stroke="var(--ap-ink)" strokeWidth="6" />
-            <rect x="86" y="20" width="52" height="132" rx="12" fill="#232a36" className="ap-symbol" />
+            <rect
+              x="86"
+              y="20"
+              width="52"
+              height="132"
+              rx="12"
+              fill="#232a36"
+              className="ap-symbol"
+            />
             {LAMPS.map((lamp) => {
               const on = lamp.phase === phase;
               return (
                 <g key={lamp.phase}>
-                  {on && <circle cx="112" cy={lamp.y} r="26" fill={lamp.color} opacity="0.3" />}
-                  <circle cx="112" cy={lamp.y} r="15" fill={on ? lamp.color : "#3a4354"} stroke="var(--ap-ink)" strokeWidth="2" />
+                  {on && (
+                    <circle
+                      cx="112"
+                      cy={lamp.y}
+                      r="26"
+                      fill={lamp.color}
+                      opacity="0.3"
+                    />
+                  )}
+                  <circle
+                    cx="112"
+                    cy={lamp.y}
+                    r="15"
+                    fill={on ? lamp.color : "#3a4354"}
+                    stroke="var(--ap-ink)"
+                    strokeWidth="2"
+                  />
                 </g>
               );
             })}
             <text x="112" y="12" textAnchor="middle" className="ap-sim-tick">
-              AUTOS
+              {t("AUTOS")}
             </text>
 
             {/* Semáforo de peatones */}
-            <rect x="214" y="40" width="46" height="92" rx="10" fill="#232a36" className="ap-symbol" />
+            <rect
+              x="214"
+              y="40"
+              width="46"
+              height="92"
+              rx="10"
+              fill="#232a36"
+              className="ap-symbol"
+            />
             <path d="M237 132 V150" stroke="var(--ap-ink)" strokeWidth="6" />
-            <circle cx="237" cy="64" r="13" fill={walk ? "#3a4354" : "#d1495b"} stroke="var(--ap-ink)" strokeWidth="2" />
-            <circle cx="237" cy="106" r="13" fill={walk ? "#3d9950" : "#3a4354"} stroke="var(--ap-ink)" strokeWidth="2" />
-            {walk && <circle cx="237" cy="106" r="22" fill="#3d9950" opacity="0.3" />}
+            <circle
+              cx="237"
+              cy="64"
+              r="13"
+              fill={walk ? "#3a4354" : "#d1495b"}
+              stroke="var(--ap-ink)"
+              strokeWidth="2"
+            />
+            <circle
+              cx="237"
+              cy="106"
+              r="13"
+              fill={walk ? "#3d9950" : "#3a4354"}
+              stroke="var(--ap-ink)"
+              strokeWidth="2"
+            />
+            {walk && (
+              <circle cx="237" cy="106" r="22" fill="#3d9950" opacity="0.3" />
+            )}
             <text x="237" y="30" textAnchor="middle" className="ap-sim-tick">
-              PEATONES
+              {t("PEATONES")}
             </text>
             <text x="290" y="90" textAnchor="middle" className="ap-sim-value">
-              {walk ? "Cruza" : "Espera"}
+              {walk ? t("Cruza") : t("Espera")}
             </text>
             {request && (
-              <text x="290" y="110" textAnchor="middle" className="ap-sim-alert">
-                PEDIDO
+              <text
+                x="290"
+                y="110"
+                textAnchor="middle"
+                className="ap-sim-alert"
+              >
+                {t("PEDIDO")}
               </text>
             )}
 
             <text x="34" y="80" textAnchor="middle" className="ap-sim-current">
-              {phase.toUpperCase()}
+              {t(phase).toUpperCase()}
             </text>
             <text x="34" y="98" textAnchor="middle" className="ap-sim-tick">
               {fmt(duration / 1000, 1)} s
             </text>
           </svg>
           <div className="ap-phase" aria-hidden>
-            <div key={`${phase}-${request}-${duration}`} className={`ap-phase-bar is-${phase}`} style={barStyle} />
+            <div
+              key={`${phase}-${request}-${duration}`}
+              className={`ap-phase-bar is-${phase}`}
+              style={barStyle}
+            />
           </div>
           <Status tone={request ? "warn" : "ok"}>
             {request
-              ? "El programa vio el botón mientras esperaba y acorta el verde. Por eso no usa delay(): con delay() no habría visto nada."
-              : "Tres salidas, una entrada y un programa que repite los mismos pasos. Es todo lo que aprendiste, junto."}
+              ? t(
+                  "El programa vio el botón mientras esperaba y acorta el verde. Por eso no usa delay(): con delay() no habría visto nada.",
+                )
+              : t(
+                  "Tres salidas, una entrada y un programa que repite los mismos pasos. Es todo lo que aprendiste, junto.",
+                )}
           </Status>
         </>
       }
     >
       <CodeBlock
-        label="Programa del semáforo"
+        label={t("Programa del semáforo")}
         active={activeLine}
         lines={[
           "void loop() {",
@@ -127,14 +218,41 @@ export default function TrafficSimulator({ onFlags }: SimProps) {
         ]}
       />
       <div className="ap-sim-controls">
-        <Slider label="Verde" display={`${fmt(greenMs / 1000)} s`} min={2000} max={8000} step={500} value={greenMs} onChange={(value) => update({ greenMs: value })} />
-        <Slider label="Rojo" display={`${fmt(redMs / 1000)} s`} min={2000} max={8000} step={500} value={redMs} onChange={(value) => update({ redMs: value })} />
+        <Slider
+          label={t("Verde")}
+          display={`${fmt(greenMs / 1000)} s`}
+          min={2000}
+          max={8000}
+          step={500}
+          value={greenMs}
+          onChange={(value) => update({ greenMs: value })}
+        />
+        <Slider
+          label={t("Rojo")}
+          display={`${fmt(redMs / 1000)} s`}
+          min={2000}
+          max={8000}
+          step={500}
+          value={redMs}
+          onChange={(value) => update({ redMs: value })}
+        />
       </div>
       <div className="ap-press-row">
-        <button type="button" className="ap-press" onClick={askToCross} disabled={phase !== "verde" || request}>
-          Botón del peatón
+        <button
+          type="button"
+          className="ap-press"
+          onClick={askToCross}
+          disabled={phase !== "verde" || request}
+        >
+          {t("Botón del peatón")}
         </button>
-        <span className="ap-sim-note">{phase === "verde" ? (request ? "Pedido recibido" : "Púlsalo para pedir paso") : "Solo actúa en verde"}</span>
+        <span className="ap-sim-note">
+          {phase === "verde"
+            ? request
+              ? t("Pedido recibido")
+              : t("Púlsalo para pedir paso")
+            : t("Solo actúa en verde")}
+        </span>
       </div>
     </SimFrame>
   );

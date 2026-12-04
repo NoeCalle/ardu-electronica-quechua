@@ -1,7 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CodeBlock, fmt, LedLamp, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import {
+  CodeBlock,
+  fmt,
+  LedLamp,
+  SimFrame,
+  SimProps,
+  Slider,
+  Status,
+  useFlags,
+} from "./sim-kit";
+import { useLang } from "../lib/i18n";
 
 type State = { onMs: number; offMs: number };
 
@@ -13,18 +23,24 @@ function flagsOf({ onMs, offMs }: State) {
   return flags;
 }
 
-const Num = ({ children }: { children: number }) => <b className="ap-code-num">{children}</b>;
+const Num = ({ children }: { children: number }) => (
+  <b className="ap-code-num">{children}</b>
+);
 
 export default function BlinkSimulator({ onFlags }: SimProps) {
   const [state, setState] = useState<State>({ onMs: 1000, offMs: 1000 });
   const [lit, setLit] = useState(true);
   const [running, setRunning] = useState(true);
   const report = useFlags(onFlags);
+  const { t } = useLang();
   const { onMs, offMs } = state;
 
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(() => setLit((value) => !value), lit ? onMs : offMs);
+    const timer = setTimeout(
+      () => setLit((value) => !value),
+      lit ? onMs : offMs,
+    );
     return () => clearTimeout(timer);
   }, [lit, running, onMs, offMs]);
 
@@ -43,22 +59,46 @@ export default function BlinkSimulator({ onFlags }: SimProps) {
 
   return (
     <SimFrame
-      title="Programa"
-      caption="LED en el pin 13"
+      title={t("Programa")}
+      caption={t("LED en el pin 13")}
       view={
         <>
-          <svg className="ap-sim-svg" viewBox="0 0 340 190" role="img" aria-label={`LED ${lit ? "encendido" : "apagado"}`}>
-            <rect x="30" y="16" width="130" height="74" rx="8" fill="#1f7a8c" className="ap-symbol" />
+          <svg
+            className="ap-sim-svg"
+            viewBox="0 0 340 190"
+            role="img"
+            aria-label={lit ? t("LED encendido") : t("LED apagado")}
+          >
+            <rect
+              x="30"
+              y="16"
+              width="130"
+              height="74"
+              rx="8"
+              fill="#1f7a8c"
+              className="ap-symbol"
+            />
             <rect x="44" y="24" width="102" height="10" rx="2" fill="#11151c" />
             <rect x="62" y="56" width="70" height="20" rx="3" fill="#232a36" />
             <text x="96" y="50" textAnchor="middle" className="ap-uno-silk">
               ARDUINO UNO
             </text>
-            <circle cx="56" cy="29" r="4" fill={lit ? "#f2c14e" : "#c9a227"} stroke="var(--ap-ink)" strokeWidth="1" />
+            <circle
+              cx="56"
+              cy="29"
+              r="4"
+              fill={lit ? "#f2c14e" : "#c9a227"}
+              stroke="var(--ap-ink)"
+              strokeWidth="1"
+            />
             <text x="56" y="12" textAnchor="middle" className="ap-sim-tick">
               PIN 13
             </text>
-            <path d="M160 40 H216" className="ap-wire" stroke={lit ? "var(--ap-orange)" : undefined} />
+            <path
+              d="M160 40 H216"
+              className="ap-wire"
+              stroke={lit ? "var(--ap-orange)" : undefined}
+            />
             <LedLamp x={240} y={44} level={lit ? 1 : 0} color="#f2a541" />
             <text x="290" y="40" className="ap-sim-current" textAnchor="middle">
               {lit ? "5 V" : "0 V"}
@@ -68,10 +108,23 @@ export default function BlinkSimulator({ onFlags }: SimProps) {
             </text>
 
             <text x="30" y="110" className="ap-sim-tick">
-              SEÑAL DEL PIN 13 EN EL TIEMPO
+              {t("SEÑAL DEL PIN 13 EN EL TIEMPO")}
             </text>
-            <line x1="30" x2="310" y1="150" y2="150" stroke="var(--ap-line-strong)" strokeWidth="1.5" />
-            <path d={wave.join(" ")} fill="none" stroke="var(--ap-teal)" strokeWidth="3" strokeLinejoin="round" />
+            <line
+              x1="30"
+              x2="310"
+              y1="150"
+              y2="150"
+              stroke="var(--ap-line-strong)"
+              strokeWidth="1.5"
+            />
+            <path
+              d={wave.join(" ")}
+              fill="none"
+              stroke="var(--ap-teal)"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
             <text x="30" y="170" className="ap-sim-tick">
               0 s
             </text>
@@ -80,18 +133,23 @@ export default function BlinkSimulator({ onFlags }: SimProps) {
             </text>
           </svg>
           <div className="ap-sim-formula">
-            Un ciclo dura <b>{onMs}</b> + <b>{offMs}</b> = <b className="is-ok">{fmt(period / 1000, 2)} s</b>
+            {t("Un ciclo dura")} <b>{onMs}</b> + <b>{offMs}</b> ={" "}
+            <b className="is-ok">{fmt(period / 1000, 2)} s</b>
           </div>
           <Status tone={running ? "ok" : "idle"}>
             {running
-              ? "El Arduino repite loop() sin parar: enciende, espera, apaga, espera… La línea resaltada es donde está ahora."
-              : "En pausa. En un Arduino real el programa nunca se detiene mientras tenga energía."}
+              ? t(
+                  "El Arduino repite loop() sin parar: enciende, espera, apaga, espera… La línea resaltada es donde está ahora.",
+                )
+              : t(
+                  "En pausa. En un Arduino real el programa nunca se detiene mientras tenga energía.",
+                )}
           </Status>
         </>
       }
     >
       <CodeBlock
-        label="Programa de Arduino"
+        label={t("Programa de Arduino")}
         active={running ? (lit ? 6 : 8) : null}
         lines={[
           "void setup() {",
@@ -115,14 +173,35 @@ export default function BlinkSimulator({ onFlags }: SimProps) {
         ]}
       />
       <div className="ap-sim-controls">
-        <Slider label="Encendido" display={`${onMs} ms`} min={100} max={2000} step={100} value={onMs} onChange={(value) => update({ onMs: value })} />
-        <Slider label="Apagado" display={`${offMs} ms`} min={100} max={2000} step={100} value={offMs} onChange={(value) => update({ offMs: value })} />
+        <Slider
+          label={t("Encendido")}
+          display={`${onMs} ms`}
+          min={100}
+          max={2000}
+          step={100}
+          value={onMs}
+          onChange={(value) => update({ onMs: value })}
+        />
+        <Slider
+          label={t("Apagado")}
+          display={`${offMs} ms`}
+          min={100}
+          max={2000}
+          step={100}
+          value={offMs}
+          onChange={(value) => update({ offMs: value })}
+        />
       </div>
       <div className="ap-sim-toggles">
-        <button type="button" className="ap-button ap-button-ghost ap-button-small" aria-pressed={!running} onClick={() => setRunning(!running)}>
-          {running ? "Pausar" : "Continuar"}
+        <button
+          type="button"
+          className="ap-button ap-button-ghost ap-button-small"
+          aria-pressed={!running}
+          onClick={() => setRunning(!running)}
+        >
+          {running ? t("Pausar") : t("Continuar")}
         </button>
-        <span className="ap-sim-note">1000 ms = 1 segundo</span>
+        <span className="ap-sim-note">{t("1000 ms = 1 segundo")}</span>
       </div>
     </SimFrame>
   );
