@@ -71,6 +71,9 @@ export type Lesson = {
   intro?: string;
   widget?: Widget;
   widgetHint?: string;
+  // Escena del modo "Armar" (lib/assembly.ts) y miniatura 3D de la lección.
+  assembly?: string;
+  image?: string;
   sections?: LessonSection[];
   quiz?: QuizQuestion[];
 };
@@ -88,6 +91,8 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "conoce-la-placa-madre",
+        image: "/aprende/board-0.webp",
+        assembly: "placa",
         thumb: "board",
         highlights: [
           { icon: "chip", text: "12 piezas para explorar, del procesador a la pila CMOS" },
@@ -154,6 +159,8 @@ export const modules: Module[] = [
       },
       {
         slug: "el-camino-de-la-energia",
+        image: "/aprende/models/conector-atx.webp",
+        assembly: "placa",
         thumb: "energy",
         highlights: [
           { icon: "bolt", text: "12 V entran por el conector ATX y el de 8 pines" },
@@ -227,6 +234,7 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "voltaje-corriente-resistencia",
+        image: "/aprende/models/bateria-9v.webp",
         thumb: "ohm",
         highlights: [
           { icon: "bolt", text: "V = I × R: la ley de Ohm en una línea" },
@@ -296,6 +304,7 @@ export const modules: Module[] = [
       },
       {
         slug: "serie-y-paralelo",
+        image: "/aprende/models/foco.webp",
         thumb: "series",
         title: "Serie y paralelo",
         subtitle: "Cómo se conectan las piezas",
@@ -366,6 +375,7 @@ export const modules: Module[] = [
       },
       {
         slug: "potencia-y-calor",
+        image: "/aprende/models/chipset.webp",
         thumb: "heat",
         title: "Potencia y calor",
         subtitle: "Por qué se calientan las cosas",
@@ -441,6 +451,7 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "resistencias",
+        image: "/aprende/models/resistencia.webp",
         thumb: "resistor",
         title: "Resistencias",
         subtitle: "El código de colores",
@@ -509,6 +520,7 @@ export const modules: Module[] = [
       },
       {
         slug: "condensadores",
+        image: "/aprende/models/condensador.webp",
         thumb: "capacitor",
         title: "Condensadores",
         subtitle: "Pequeños depósitos de energía",
@@ -578,6 +590,7 @@ export const modules: Module[] = [
       },
       {
         slug: "diodos-y-leds",
+        image: "/aprende/models/diodo.webp",
         thumb: "led",
         title: "Diodos y LEDs",
         subtitle: "Calles de un solo sentido",
@@ -647,6 +660,7 @@ export const modules: Module[] = [
       },
       {
         slug: "transistores",
+        image: "/aprende/models/transistor.webp",
         thumb: "transistor",
         title: "Transistores",
         subtitle: "Interruptores sin manos",
@@ -726,6 +740,7 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "senales-digitales",
+        image: "/aprende/models/ram.webp",
         thumb: "signal",
         title: "Señales digitales",
         subtitle: "Ceros y unos",
@@ -800,6 +815,7 @@ export const modules: Module[] = [
       },
       {
         slug: "compuertas-logicas",
+        image: "/aprende/models/chip-logico.webp",
         thumb: "gate",
         title: "Compuertas lógicas",
         subtitle: "Y, O, NO",
@@ -875,6 +891,7 @@ export const modules: Module[] = [
       },
       {
         slug: "el-microcontrolador",
+        image: "/aprende/models/microcontrolador.webp",
         thumb: "mcu",
         title: "El microcontrolador",
         subtitle: "Una computadora en un chip",
@@ -954,6 +971,7 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "conoce-el-arduino",
+        image: "/aprende/models/arduino-uno.webp",
         thumb: "arduino",
         title: "Conoce el Arduino",
         subtitle: "Arduino Uno",
@@ -1025,6 +1043,8 @@ export const modules: Module[] = [
       },
       {
         slug: "parpadea-un-led",
+        image: "/aprende/models/led.webp",
+        assembly: "parpadeo",
         thumb: "blink",
         title: "Parpadea un LED",
         subtitle: "Tu primer programa",
@@ -1094,6 +1114,8 @@ export const modules: Module[] = [
       },
       {
         slug: "pulsa-un-boton",
+        image: "/aprende/models/pulsador.webp",
+        assembly: "boton",
         thumb: "button",
         title: "Pulsa un botón",
         subtitle: "Entradas digitales",
@@ -1167,6 +1189,8 @@ export const modules: Module[] = [
       },
       {
         slug: "lee-un-sensor",
+        image: "/aprende/models/potenciometro.webp",
+        assembly: "sensor",
         thumb: "sensor",
         title: "Lee un sensor",
         subtitle: "Entradas analógicas",
@@ -1242,6 +1266,7 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "regula-con-pwm",
+        image: "/aprende/models/motor.webp",
         thumb: "pwm",
         title: "Regula con PWM",
         subtitle: "Brillo y velocidad",
@@ -1315,6 +1340,7 @@ export const modules: Module[] = [
       },
       {
         slug: "proyecto-semaforo",
+        image: "/aprende/models/semaforo.webp",
         thumb: "traffic",
         title: "Proyecto: semáforo",
         subtitle: "Todo junto",

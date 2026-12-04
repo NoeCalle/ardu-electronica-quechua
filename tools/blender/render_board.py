@@ -54,6 +54,9 @@ def mat(hexcolor, rough=0.75, metallic=0.0):
     return mats[key]
 
 
+CURRENT = None  # id de la pieza que se está construyendo (para renderizarla por separado)
+
+
 def fine(o):
     for c in o.users_collection:
         c.objects.unlink(o)
@@ -64,6 +67,8 @@ def fine(o):
 def box(x, y, w, d, z0, h, color, bevel=0.6, rough=0.75, ink=True):
     bpy.ops.mesh.primitive_cube_add(size=1)
     o = bpy.context.object
+    if CURRENT:
+        o["part"] = CURRENT
     o.scale = (w * S, d * S, h * S)
     o.location = ((x + w / 2) * S, -(y + d / 2) * S, (z0 + h / 2) * S)
     bpy.ops.object.transform_apply(scale=True)
@@ -78,6 +83,8 @@ def box(x, y, w, d, z0, h, color, bevel=0.6, rough=0.75, ink=True):
 def cyl(x, y, r, z0, h, color, rough=0.5, axis="z", ink=True):
     bpy.ops.mesh.primitive_cylinder_add(radius=r * S, depth=h * S, vertices=32)
     o = bpy.context.object
+    if CURRENT:
+        o["part"] = CURRENT
     if axis == "x":
         o.rotation_euler = (0, math.radians(90), 0)
         o.location = ((x + h / 2) * S, -y * S, z0 * S)
@@ -168,6 +175,7 @@ def pin_grid(b, cols, rows, color=CREAM):
 
 
 for part in data["parts"]:
+    CURRENT = part["id"]
     pid, boxes = part["id"], part["boxes"]
     for b in boxes:
         footprints.append((b["x"] - 2, b["y"] - 2, b["x"] + b["w"] + 2, b["y"] + b["d"] + 2))
@@ -233,6 +241,8 @@ for part in data["parts"]:
     else:
         for b in boxes:
             generic(b)
+
+CURRENT = None
 
 for b in data["decorations"]:
     footprints.append((b["x"] - 2, b["y"] - 2, b["x"] + b["w"] + 2, b["y"] + b["d"] + 2))
@@ -324,7 +334,7 @@ ROOT = {
     3: (90, (0, -W)),
 }
 
-for k in views:
+def aim(k):
     angle, (tx, ty) = ROOT[k]
     root.rotation_euler = (0, 0, math.radians(angle))
     root.location = (tx * S, ty * S, 0)
@@ -336,5 +346,27 @@ for k in views:
     cam.location = target + Vector((1, -1, 1)).normalized() * 12
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 
-    scene.render.filepath = f"{out}-{k}.webp"
+
+def render(path):
+    scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
+
+if len(sys.argv) > 5 and sys.argv[5] == "layers":
+    # Capas para el modo "Armar": la placa vacía y cada pieza sola, todas con el mismo encuadre (vista 0).
+    aim(0)
+    tagged = [o for o in bpy.data.objects if o.get("part")]
+    rest = [o for o in bpy.data.objects if o.type in {"MESH", "FONT"} and not o.get("part")]
+    for o in tagged:
+        o.hide_render = True
+    render(f"{out}-bare.webp")
+    for o in rest:
+        o.hide_render = True
+    for part in data["parts"]:
+        for o in tagged:
+            o.hide_render = o["part"] != part["id"]
+        render(f"{out}-part-{part['id']}.webp")
+else:
+    for k in views:
+        aim(k)
+        render(f"{out}-{k}.webp")

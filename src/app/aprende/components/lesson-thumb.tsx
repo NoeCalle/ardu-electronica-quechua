@@ -164,7 +164,10 @@ const drawings: Record<Thumb, React.ReactNode> = {
   ),
 };
 
-export default function LessonThumb({ thumb }: { thumb: Thumb }) {
+export default function LessonThumb({ thumb, image }: { thumb: Thumb; image?: string }) {
+  // Las lecciones con modelo en la biblioteca usan su miniatura 3D; el dibujo queda de respaldo.
+  // eslint-disable-next-line @next/next/no-img-element
+  if (image) return <img src={image} alt="" width={96} height={72} loading="lazy" className="ap-thumb ap-thumb-3d" />;
   return (
     <svg viewBox="0 0 96 72" width="96" height="72" aria-hidden className="ap-thumb">
       {drawings[thumb]}

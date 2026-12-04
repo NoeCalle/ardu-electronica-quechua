@@ -49,6 +49,8 @@ import TrafficSimulator from "./traffic-simulator";
 import TransistorSimulator from "./transistor-simulator";
 import UnoExplorer from "./uno-explorer";
 import type { SimProps } from "./sim-kit";
+import Assembly from "./assembly";
+import { assemblyScenes } from "../lib/assembly";
 
 type Sheet = "lessons" | "parts" | "settings" | null;
 type Tab = "resumen" | "teoria" | "piezas" | "comprueba";
@@ -259,6 +261,8 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const [viewerId, setViewerId] = useState<string | null>(null);
   const viewerModel = getModel(viewerId);
   const [challengeIndex, setChallengeIndex] = useState(0);
+  const [building, setBuilding] = useState(false);
+  const buildScene = lesson.assembly ? assemblyScenes[lesson.assembly] : undefined;
   const stripRef = useRef<HTMLDivElement>(null);
   const { completed, reset } = useProgress();
 
@@ -310,7 +314,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   if (!lesson.ready) {
     stage = (
       <div className="ap-stage ap-stage-soon">
-        <LessonThumb thumb={lesson.thumb} />
+        <LessonThumb thumb={lesson.thumb} image={lesson.image} />
         <p className="ap-eyebrow-strong">Próximamente</p>
         <p>Esta lección todavía está en preparación. Mientras tanto, sigue con las que ya están disponibles.</p>
         <Link href="/aprende" className="ap-button">
@@ -333,6 +337,9 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       />
     );
   }
+
+  const mainLabel = isBoard ? "Explorar la placa" : "Probar en el simulador";
+  if (building && buildScene) stage = <Assembly scene={buildScene} doneLabel={mainLabel} onDone={() => setBuilding(false)} />;
 
   const partList = isBoard
     ? [...parts].sort((a, b) => {
@@ -415,6 +422,11 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                   </ul>
                 )}
                 {lesson.widgetHint && <p className="ap-hint">{lesson.widgetHint}</p>}
+                {buildScene && buildScene.pieces.length > 0 && (
+                  <button type="button" className={`ap-button ap-button-small ap-build-toggle${building ? " ap-button-ghost" : ""}`} onClick={() => setBuilding(!building)}>
+                    <CubeIcon width={18} height={18} /> {building ? mainLabel : isBoard ? "Armar la placa pieza por pieza" : "Armar el circuito pieza por pieza"}
+                  </button>
+                )}
               </>
             )}
 
@@ -584,7 +596,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                   className={`ap-strip-card${item.slug === slug ? " is-current" : ""}${item.ready ? "" : " is-locked"}`}
                   aria-current={item.slug === slug ? "page" : undefined}
                 >
-                  <LessonThumb thumb={item.thumb} />
+                  <LessonThumb thumb={item.thumb} image={item.image} />
                   <span className="ap-strip-label">
                     {item.number}. {item.title}
                   </span>

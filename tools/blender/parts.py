@@ -488,3 +488,69 @@ def arduino():
     text("POWER", (37.5, 6.3, th), 1.5, silk)
     text("ANALOG IN", (57.4, 6.3, th), 1.5, silk)
     text("RESET", (8.5, 44.3, th), 1.2, silk)
+
+
+# ───────────────────────── Piezas para escenas y miniaturas ─────────────────────────
+
+
+@part("foco")
+def bulb():
+    m = M()
+    glass = mat("vidrio", "#f6dc8a", 0.1, alpha=0.55, emission=0.6)
+    globe = sphere((0, 0, 14), 6.5, glass)
+    union(globe, cyl((0, 0, 7), 4.2, 5, glass, r2=5.6))
+    cyl((0, 0, 2.6), 4.3, 5.2, m["brass"], bevel=0.3)
+    for i in range(4):
+        cyl((0, 0, 0.9 + i * 1.1), 4.5, 0.45, m["metal"])
+    cyl((0, 0, -0.4), 2.2, 0.9, m["black"], r2=3.6)
+    cyl((0, 0, -1.1), 1.6, 0.6, m["metal"])
+    wire([(-1.6, 0, 5), (-1.6, 0, 12), (1.6, 0, 12), (1.6, 0, 5)], 0.2, m["steel"])
+
+
+@part("semaforo")
+def traffic_light():
+    m = M()
+    box((0, 0, 21), (13, 9, 34), m["dark"], bevel=1.6)
+    cyl((0, 0, 0), 1.6, 12, m["dark"])
+    for z, color in ((31, "#d1495b"), (21, "#f2c14e"), (11, "#3d9950")):
+        cyl((0, -4.6, z), 4.0, 1.2, mat("luz", color, 0.3, emission=1.2), axis="y")
+        box((0, -5.6, z + 4.2), (9, 3.2, 0.8), m["black"], bevel=0.2)
+
+
+BB = {"x": 80.0, "y": 0.0, "h": 8.5}  # dónde va la protoboard en las escenas con Arduino
+
+
+def bb_hole(col, row):
+    """Centro (x, y) de un agujero de la protoboard: col 0–29, row 0–9 (el canal queda entre 4 y 5)."""
+    return (BB["x"] + 4.6 + col * 2.54, BB["y"] + 13.5 + (row + (2 if row > 4 else 0)) * 2.54)
+
+
+def breadboard():
+    m = M()
+    w, d, h = 82.5, 55.0, BB["h"]
+    x0, y0 = BB["x"], BB["y"]
+    body = box((x0 + w / 2, y0 + d / 2, h / 2), (w, d, h), m["white"], bevel=0.5)
+    cut(body, box((x0 + w / 2, bb_hole(0, 4)[1] + 3.81, h), (w + 2, 2.6, 3), m["white"]))
+    holes = []
+    for col in range(30):
+        for row in range(10):
+            hx, hy = bb_hole(col, row)
+            holes.append(plane((hx, hy, h + 0.02), (1.1, 1.1), m["dark"]))
+    for rail_y, color in ((y0 + 3.2, "#2f66b3"), (y0 + 6.2, "#c8362b"), (y0 + d - 6.2, "#2f66b3"), (y0 + d - 3.2, "#c8362b")):
+        for col in range(30):
+            if col % 6 != 5:
+                holes.append(plane((bb_hole(col, 0)[0], rail_y, h + 0.02), (1.1, 1.1), m["dark"]))
+        plane((x0 + w / 2, rail_y + (1.5 if rail_y < y0 + d / 2 else -1.5) * (1 if color == "#c8362b" else -1), h + 0.02), (w - 8, 0.35), mat("riel", color, 0.6))
+    join(holes)
+
+
+def jumper(start, end, color, lift=14.0):
+    """Cable de conexión entre dos puntos (x, y, z), con sus puntas negras."""
+    plastic = mat("cable", color, 0.45)
+    (x1, y1, z1), (x2, y2, z2) = start, end
+    top = max(z1, z2) + lift
+    mid = ((x1 + x2) / 2, (y1 + y2) / 2, top + 4)
+    wire([(x1, y1, z1 + 5), (x1, y1, top - 3), (x1 * 0.8 + x2 * 0.2, y1 * 0.8 + y2 * 0.2, top + 2), mid,
+          (x1 * 0.2 + x2 * 0.8, y1 * 0.2 + y2 * 0.8, top + 2), (x2, y2, top - 3), (x2, y2, z2 + 5)], 0.75, plastic)
+    for x, y, z in (start, end):
+        cyl((x, y, z + 4), 1.15, 8, M()["black"], verts=12)

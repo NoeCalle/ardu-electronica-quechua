@@ -55,3 +55,22 @@ La RAM tiene su propio script, anterior a la biblioteca:
    en la galería de Piezas.
 4. Para enlazarla, poner su id en el campo `model` de una pieza de `board.ts` o de un elemento
    de `circuitParts` en `curriculum.ts`.
+
+## Modo "Armar" (piezas por capas)
+
+El armado tipo Lego de las lecciones usa una imagen base y una capa transparente por pieza,
+todas renderizadas con la misma cámara para que encajen al superponerlas.
+
+```bash
+# Placa madre: base vacía + una capa por pieza
+python tools/blender/render_board.py board.json out/board 1600 0 layers
+# -> out/board-bare.webp y out/board-part-<id>.webp (se copian como placa-base.webp y placa-<id>.webp)
+
+# Circuitos de Arduino (parpadeo, boton, sensor): base + capas
+python tools/blender/render_scenes.py public/aprende/armar
+
+# Mide dónde cae cada capa y lo guarda para la web
+python tools/blender/layer_manifest.py public/aprende/armar <escena> base src/app/aprende/lib/assembly-layout.json
+```
+
+Las escenas se describen en `src/app/aprende/lib/assembly.ts` (nombre y pista de cada pieza).
