@@ -76,6 +76,7 @@ export default function LessonQuiz({
             {allCorrect ? "Marcar como completada" : "Responde todo bien para completar"}
           </button>
         )}
+        {!next && done && <p className="ap-next-soon">¡Terminaste el curso! Ya tienes las bases para armar tu primer proyecto con un Arduino de verdad.</p>}
         {next &&
           (next.ready ? (
             <Link href={`/aprende/leccion/${next.slug}`} className="ap-button ap-button-ghost">

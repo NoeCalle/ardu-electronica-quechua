@@ -147,6 +147,21 @@ const drawings: Record<Thumb, React.ReactNode> = {
       <path d="M48 14v8" stroke="#efe7d6" strokeWidth={2.4} strokeLinecap="round" />
     </>
   ),
+  pwm: (
+    <>
+      <rect x="10" y="12" width="76" height="48" rx="6" fill="#1f2b3d" {...line} />
+      <path d="M18 46V26h6v20h14V26h12v20h8V26h18v20h4" fill="none" stroke="#f2a541" strokeWidth={2.6} strokeLinejoin="round" />
+    </>
+  ),
+  traffic: (
+    <>
+      <path d="M48 58v10" {...line} strokeWidth={4} />
+      <rect x="36" y="6" width="24" height="54" rx="7" fill="#2b3445" {...line} />
+      <circle cx="48" cy="17" r="6" fill="#d1495b" {...line} />
+      <circle cx="48" cy="33" r="6" fill="#f2c14e" {...line} />
+      <circle cx="48" cy="49" r="6" fill="#3d9950" {...line} />
+    </>
+  ),
 };
 
 export default function LessonThumb({ thumb }: { thumb: Thumb }) {

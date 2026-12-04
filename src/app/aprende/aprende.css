@@ -940,8 +940,12 @@ button.ap-lesson-row:hover {
   animation: ap-flow var(--ap-flow-duration, 1s) linear infinite;
 }
 
-.ap-symbol {
+/* Un símbolo sin relleno propio queda hueco; si trae `fill`, se respeta. */
+.ap-symbol:not([fill]) {
   fill: none;
+}
+
+.ap-symbol {
   stroke: var(--ap-ink);
   stroke-width: 2.5;
   stroke-linecap: round;
@@ -2170,4 +2174,472 @@ button.ap-lesson-row:hover {
     align-content: start;
     border-left: 1.5px solid var(--ap-line);
   }
+}
+
+/* Piezas comunes de los simuladores de componentes, lógica y Arduino */
+
+.ap-sim-tick {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ap-muted);
+}
+
+.ap-sim-big {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  fill: var(--ap-ink);
+}
+
+.ap-sim-bit {
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ap-sim-chip {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ap-sim-lcd {
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 18px;
+  font-weight: 600;
+  fill: #5fd3c2;
+}
+
+.ap-sim-svg text {
+  user-select: none;
+}
+
+.ap-wire-flow-teal {
+  stroke: var(--ap-teal);
+}
+
+.ap-sim-controls.ap-sim-controls-single,
+.ap-sim-panel .ap-sim-controls.ap-sim-controls-single {
+  grid-template-columns: 1fr;
+}
+
+.ap-sim-panel > .ap-sim-note {
+  margin: 8px 0 0;
+}
+
+.ap-readout.ap-readout-pairs > div {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+/* Paleta del código de colores */
+
+.ap-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ap-root .ap-swatches button {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 10px;
+  background: var(--ap-paper);
+  text-align: left;
+  line-height: 1.15;
+}
+
+.ap-root .ap-swatches button.is-active {
+  border-color: var(--ap-teal);
+  background: var(--ap-teal-soft);
+  box-shadow: inset 0 0 0 1px var(--ap-teal);
+}
+
+.ap-swatches i {
+  grid-row: span 2;
+  width: 20px;
+  height: 28px;
+  border: 1.5px solid var(--ap-ink);
+  border-radius: 5px;
+}
+
+.ap-swatches span {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ap-swatches small {
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--ap-muted);
+}
+
+/* Bits */
+
+.ap-bit-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ap-root .ap-bit-row button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 12px;
+  background: var(--ap-paper);
+}
+
+.ap-root .ap-bit-row button.is-active {
+  border-color: var(--ap-ink);
+  background: var(--ap-ink);
+  color: #5fd3c2;
+}
+
+.ap-bit-row b {
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 1.3rem;
+}
+
+.ap-bit-row small {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* Tabla de verdad */
+
+.ap-truth {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ap-truth caption {
+  padding-bottom: 4px;
+  color: var(--ap-muted);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ap-truth th {
+  padding: 2px 8px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ap-truth td {
+  padding: 4px 8px;
+  background: var(--ap-paper);
+}
+
+.ap-truth td:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.ap-truth td:last-child {
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+}
+
+.ap-truth .is-current td {
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+}
+
+.ap-truth .is-current td:last-child {
+  color: #5fd3c2;
+}
+
+/* Código */
+
+.ap-code {
+  display: grid;
+  margin: 12px 0 0;
+  padding: 10px 0;
+  border-radius: 12px;
+  background: #1f2b3d;
+  color: #e8edf5;
+  font-family: var(--ap-font-mono), monospace;
+  font-size: clamp(0.7rem, 0.62rem + 0.35vw, 0.84rem);
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.ap-code-line {
+  display: flex;
+  min-width: max-content;
+  padding-right: 12px;
+  border-left: 3px solid transparent;
+}
+
+.ap-code-line.is-active {
+  border-left-color: var(--ap-orange);
+  background: rgba(229, 113, 58, 0.24);
+}
+
+.ap-code-line i {
+  flex: none;
+  width: 2.2em;
+  padding-right: 0.8em;
+  color: #6f7c93;
+  font-style: normal;
+  text-align: right;
+  user-select: none;
+}
+
+.ap-code code {
+  font: inherit;
+  white-space: pre;
+}
+
+.ap-code-num {
+  color: #f2c14e;
+  font-weight: 600;
+}
+
+/* Botón para mantener pulsado */
+
+.ap-press-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.ap-root .ap-press {
+  min-height: 52px;
+  padding: 10px 22px;
+  border: 2px solid var(--ap-ink);
+  border-radius: 14px;
+  background: var(--ap-red);
+  color: #fff;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 5px 0 var(--ap-ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 60ms ease, box-shadow 60ms ease;
+}
+
+.ap-root .ap-press.is-down,
+.ap-root .ap-press:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ap-ink);
+}
+
+.ap-root .ap-press:disabled {
+  background: #b9a79a;
+  opacity: 0.7;
+}
+
+/* Ventilador y motor */
+
+.ap-fan {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ap-fan.is-on {
+  animation: ap-spin var(--ap-spin-duration, 0.7s) linear infinite;
+}
+
+@keyframes ap-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Barra de tiempo del semáforo */
+
+.ap-phase {
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--ap-line);
+  overflow: hidden;
+}
+
+.ap-phase-bar {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left;
+  animation: ap-phase linear both;
+}
+
+.ap-phase-bar.is-verde {
+  background: #3d9950;
+}
+
+.ap-phase-bar.is-amarillo {
+  background: #f2c14e;
+}
+
+.ap-phase-bar.is-rojo {
+  background: #d1495b;
+}
+
+@keyframes ap-phase {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Arduino Uno */
+
+.ap-uno-silk {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: #e9f4f6;
+}
+
+.ap-uno-brand {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: #e9f4f6;
+  opacity: 0.85;
+}
+
+.ap-sim-svg.ap-uno {
+  max-height: 44vh;
+}
+
+.ap-uno-zone {
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-uno-zone rect {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+}
+
+.ap-uno-zone circle {
+  fill: var(--ap-teal);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.ap-uno-zone:hover rect,
+.ap-uno-zone:focus-visible rect {
+  stroke: rgba(255, 255, 255, 0.7);
+}
+
+.ap-uno-zone.is-active rect {
+  fill: rgba(242, 165, 65, 0.22);
+  stroke: var(--ap-amber);
+}
+
+.ap-uno-zone.is-active circle {
+  fill: var(--ap-orange);
+}
+
+.ap-uno-info {
+  margin-top: 12px;
+}
+
+.ap-uno-info h3 {
+  margin: 4px 0 6px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.ap-uno-info p {
+  margin: 0;
+}
+
+.ap-uno-info ul {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-uno-info li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ap-paper);
+  font-size: 0.92rem;
+}
+
+.ap-uno-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.ap-root .ap-uno-list button {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 999px;
+  background: var(--ap-paper);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ap-root .ap-uno-list button.is-active {
+  border-color: var(--ap-ink);
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-fan.is-on,
+  .ap-phase-bar {
+    animation: none;
+  }
+}
+
+.ap-slider-head {
+  gap: 8px;
+}
+
+.ap-slider-head output {
+  white-space: nowrap;
+  text-transform: none;
 }

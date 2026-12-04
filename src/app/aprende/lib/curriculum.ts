@@ -1,4 +1,22 @@
-export type Widget = "board" | "energy" | "ohm" | "series" | "power";
+export type Widget =
+  | "board"
+  | "energy"
+  | "ohm"
+  | "series"
+  | "power"
+  | "resistor"
+  | "capacitor"
+  | "diode"
+  | "transistor"
+  | "bits"
+  | "gates"
+  | "mcu"
+  | "uno"
+  | "blink"
+  | "button"
+  | "sensor"
+  | "pwm"
+  | "traffic";
 
 export type QuizQuestion = {
   question: string;
@@ -28,7 +46,9 @@ export type Thumb =
   | "arduino"
   | "blink"
   | "button"
-  | "sensor";
+  | "sensor"
+  | "pwm"
+  | "traffic";
 
 export type HighlightIcon = "chip" | "bolt" | "book" | "flame" | "resistor" | "led" | "trace";
 
@@ -37,7 +57,7 @@ export type Challenge =
   | { prompt: string; kind: "current"; min: number; max: number }
   | { prompt: string; kind: "burn" }
   // `flag` es un estado que el simulador de la lección reporta como alcanzado.
-  | { prompt: string; kind: "flag"; flag: string };
+  | { prompt: string; kind: "flag"; flag: string; hint?: string };
 
 export type Lesson = {
   slug: string;
@@ -419,29 +439,961 @@ export const modules: Module[] = [
     id: "componentes",
     title: "Componentes",
     lessons: [
-      { slug: "resistencias", thumb: "resistor", title: "Resistencias", subtitle: "El código de colores", ready: false },
-      { slug: "condensadores", thumb: "capacitor", title: "Condensadores", subtitle: "Pequeños depósitos de energía", ready: false },
-      { slug: "diodos-y-leds", thumb: "led", title: "Diodos y LEDs", subtitle: "Calles de un solo sentido", ready: false },
-      { slug: "transistores", thumb: "transistor", title: "Transistores", subtitle: "Interruptores sin manos", ready: false },
+      {
+        slug: "resistencias",
+        thumb: "resistor",
+        title: "Resistencias",
+        subtitle: "El código de colores",
+        ready: true,
+        intro:
+          "Las resistencias son tan pequeñas que no cabe un número impreso. Por eso llevan bandas de colores que dicen cuántos ohmios tienen. En esta lección aprendes a leerlas.",
+        widget: "resistor",
+        widgetHint: "Elige una banda y cámbiale el color. Mira cómo cambia el valor de la resistencia.",
+        highlights: [
+          { icon: "resistor", text: "Dos cifras, un multiplicador y una tolerancia" },
+          { icon: "book", text: "Diez colores, del negro (0) al blanco (9)" },
+          { icon: "bolt", text: "Dorado significa ±5 %: el valor real varía un poco" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "r-220", prompt: "Arma una resistencia de 220 Ω: rojo, rojo, marrón.", hint: "Cambia los colores de las bandas." },
+          { kind: "flag", flag: "r-10000", prompt: "Ahora arma una de 10 kΩ (10 000 Ω).", hint: "Cambia los colores de las bandas." },
+          { kind: "flag", flag: "r-4700-1", prompt: "Arma una de 4,7 kΩ con tolerancia del 1 %.", hint: "Cambia los colores de las bandas." },
+        ],
+        circuitParts: [
+          { name: "Bandas 1 y 2", summary: "Las dos primeras cifras del valor. Rojo y rojo son 2 y 2: veintidós." },
+          { name: "Banda 3: multiplicador", summary: "Cuántos ceros se agregan. Marrón agrega uno: 22 pasa a ser 220 Ω." },
+          { name: "Banda 4: tolerancia", summary: "Cuánto puede alejarse el valor real del marcado. Va separada de las otras tres." },
+        ],
+        sections: [
+          {
+            title: "Cómo se lee",
+            body: [
+              "Pon la resistencia con la banda separada a la derecha. Las dos primeras bandas son cifras; la tercera dice cuántos ceros agregar.",
+              "Ejemplo: marrón (1), negro (0), rojo (dos ceros) = 1000 Ω, que también se escribe 1 kΩ.",
+            ],
+          },
+          {
+            title: "Los colores",
+            body: [
+              "Negro 0, marrón 1, rojo 2, naranja 3, amarillo 4, verde 5, azul 6, violeta 7, gris 8 y blanco 9. Del rojo al violeta siguen el orden del arcoíris, lo que ayuda a recordarlos.",
+            ],
+          },
+          {
+            title: "Tolerancia y valores comerciales",
+            body: [
+              "Ninguna resistencia es exacta. La última banda dice cuánto puede variar: dorado ±5 %, marrón ±1 %. Una de 220 Ω con ±5 % puede medir entre 209 y 231 Ω.",
+              "Por eso no se fabrican todos los valores, sino una serie escalonada: 100, 220, 330, 470, 1 k, 2,2 k, 4,7 k, 10 k… Son los mismos números que ya usaste en los simuladores.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué valor tiene una resistencia marrón, negro, rojo?",
+            options: ["102 Ω", "1000 Ω (1 kΩ)", "100 Ω"],
+            answer: 1,
+            explanation: "Marrón es 1, negro es 0 y rojo agrega dos ceros: 1000 Ω.",
+          },
+          {
+            question: "¿Qué indica la banda dorada?",
+            options: ["Que la resistencia es de oro", "Una tolerancia de ±5 %", "Que soporta más potencia"],
+            answer: 1,
+            explanation: "La última banda es la tolerancia. Dorado significa que el valor real puede variar hasta un 5 %.",
+          },
+          {
+            question: "¿Qué colores tiene una resistencia de 470 Ω?",
+            options: ["Amarillo, violeta, marrón", "Amarillo, violeta, negro", "Verde, azul, marrón"],
+            answer: 0,
+            explanation: "Amarillo es 4, violeta es 7 y marrón agrega un cero: 470 Ω.",
+          },
+        ],
+      },
+      {
+        slug: "condensadores",
+        thumb: "capacitor",
+        title: "Condensadores",
+        subtitle: "Pequeños depósitos de energía",
+        ready: true,
+        intro:
+          "Un condensador guarda un poco de energía eléctrica y la devuelve cuando hace falta. Aquí vas a cargar y descargar uno, y a ver por qué no lo hace de golpe.",
+        widget: "capacitor",
+        widgetHint: "Pulsa Cargar y mira la curva. Luego cambia la resistencia o el condensador y repite.",
+        highlights: [
+          { icon: "bolt", text: "Se carga rápido al inicio y cada vez más lento" },
+          { icon: "resistor", text: "τ = R × C: el tiempo que tarda en llegar al 63 %" },
+          { icon: "chip", text: "En la placa madre, suavizan el voltaje del procesador" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "charged", prompt: "Carga el condensador hasta que llegue a 9 V." },
+          { kind: "flag", flag: "discharged", prompt: "Ahora descárgalo por completo." },
+          { kind: "flag", flag: "tau-1", prompt: "Combina resistencia y condensador para que τ sea exactamente 1 segundo." },
+        ],
+        circuitParts: [
+          { name: "Condensador", summary: "Dos placas de metal separadas por un aislante. Su capacidad se mide en faradios (F); lo normal son microfaradios (µF)." },
+          { name: "Resistencia", summary: "Limita la corriente de carga. Mientras más grande, más lento se llena el condensador." },
+          { name: "Interruptor", summary: "En Cargar conecta la batería. En Descargar la quita y deja que el condensador se vacíe por la resistencia." },
+        ],
+        sections: [
+          {
+            title: "Un balde con una manguera",
+            body: [
+              "Piensa en un balde que se llena con una manguera. El condensador es el balde, la capacidad es su tamaño y la resistencia es qué tan angosta es la manguera.",
+              "Al principio el balde está vacío y el agua entra con fuerza. A medida que se llena, la diferencia de presión baja y entra cada vez más despacio. Por eso la curva sube rápido y luego se aplana.",
+            ],
+          },
+          {
+            title: "La constante de tiempo",
+            body: [
+              "El producto τ = R × C da un tiempo en segundos. En un τ el condensador llega al 63 % de la carga; en unos cinco τ está prácticamente lleno.",
+              "Con 1 kΩ y 1000 µF, τ = 1 segundo. Con 10 kΩ y el mismo condensador, 10 segundos.",
+            ],
+          },
+          {
+            title: "¿Para qué sirven?",
+            body: [
+              "Suavizan el voltaje: cuando el procesador pide corriente de golpe, los condensadores cercanos se la dan al instante. Son los cilindros que viste junto a los VRM en la placa madre.",
+              "También sirven para medir tiempos y para filtrar ruido. Ojo: los electrolíticos tienen polaridad, con una pata positiva y otra negativa, y no deben conectarse al revés.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué hace un condensador?",
+            options: ["Guarda energía y la devuelve", "Frena la corriente", "Convierte corriente en luz"],
+            answer: 0,
+            explanation: "Almacena carga eléctrica entre sus placas y la entrega cuando el circuito la necesita.",
+          },
+          {
+            question: "Si aumentas la resistencia, el condensador se carga…",
+            options: ["Más rápido", "Más lento", "Igual"],
+            answer: 1,
+            explanation: "τ = R × C. Más resistencia significa menos corriente y, por tanto, más tiempo.",
+          },
+          {
+            question: "Después de un tiempo τ, ¿cuánta carga tiene?",
+            options: ["El 100 %", "Alrededor del 63 %", "El 10 %"],
+            answer: 1,
+            explanation: "En una constante de tiempo llega al 63 %. Hacen falta unas cinco para considerarlo lleno.",
+          },
+        ],
+      },
+      {
+        slug: "diodos-y-leds",
+        thumb: "led",
+        title: "Diodos y LEDs",
+        subtitle: "Calles de un solo sentido",
+        ready: true,
+        intro:
+          "Un diodo deja pasar la corriente en un solo sentido. Un LED es un diodo que, además, emite luz. Aquí vas a darle la vuelta a uno y a ver qué voltaje necesita cada color.",
+        widget: "diode",
+        widgetHint: "Dale la vuelta al diodo, cambia de tipo y sube el voltaje para ver cuándo empieza a conducir.",
+        highlights: [
+          { icon: "trace", text: "La corriente solo pasa de ánodo a cátodo" },
+          { icon: "bolt", text: "Un diodo de silicio se queda con unos 0,7 V" },
+          { icon: "led", text: "Cada color de LED necesita un voltaje distinto" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "reverse", prompt: "Dale la vuelta al diodo con al menos 3 V y comprueba que la corriente se corta." },
+          { kind: "flag", flag: "rojo-on", prompt: "Ponlo al derecho y enciende un LED rojo." },
+          { kind: "flag", flag: "azul-on", prompt: "Enciende un LED azul. Vas a necesitar más voltaje que con el rojo." },
+        ],
+        circuitParts: [
+          { name: "Diodo", summary: "Tiene dos patas: ánodo (+) y cátodo (−). En el símbolo, la flecha apunta hacia donde puede ir la corriente." },
+          { name: "LED", summary: "Diodo que emite luz. La pata larga es el ánodo; el lado plano de la cápsula marca el cátodo." },
+          { name: "Resistencia de 330 Ω", summary: "Limita la corriente para que el diodo no se queme, como viste en la ley de Ohm." },
+        ],
+        sections: [
+          {
+            title: "Una válvula para la corriente",
+            body: [
+              "Un diodo se comporta como una válvula antirretorno: en un sentido deja pasar, en el otro bloquea. Por eso importa cómo lo conectas.",
+              "Para que conduzca hay que vencer un pequeño umbral, llamado voltaje directo. En un diodo de silicio son unos 0,7 V.",
+            ],
+          },
+          {
+            title: "Los LEDs y sus colores",
+            body: [
+              "En un LED, la energía que pierde la corriente al cruzar se convierte en luz. El color depende del material, y cada color tiene su voltaje: rojo unos 1,8 V, verde unos 2,1 V, azul y blanco unos 3 V.",
+              "Por eso un LED azul no enciende con dos pilas gastadas, y uno rojo sí.",
+            ],
+          },
+          {
+            title: "¿Dónde se usan?",
+            body: [
+              "Los diodos protegen circuitos contra conexiones al revés y convierten la corriente alterna del enchufe en continua dentro de los cargadores.",
+              "Los LEDs están en todas partes: indicadores, pantallas, focos. En la placa madre, los pequeños LEDs de diagnóstico son exactamente esto.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué pasa si conectas un diodo al revés?",
+            options: ["Conduce el doble", "No deja pasar corriente", "Se convierte en resistencia"],
+            answer: 1,
+            explanation: "El diodo solo conduce de ánodo a cátodo. En sentido contrario bloquea.",
+          },
+          {
+            question: "¿Qué pata de un LED es el positivo (ánodo)?",
+            options: ["La más larga", "La más corta", "Cualquiera"],
+            answer: 0,
+            explanation: "La pata larga es el ánodo. El cátodo es la corta y coincide con el lado plano de la cápsula.",
+          },
+          {
+            question: "Con 2,5 V, ¿qué LED puede encender?",
+            options: ["El azul (3 V)", "El rojo (1,8 V)", "Ninguno"],
+            answer: 1,
+            explanation: "El rojo necesita unos 1,8 V, así que 2,5 V alcanzan. El azul necesita unos 3 V.",
+          },
+        ],
+      },
+      {
+        slug: "transistores",
+        thumb: "transistor",
+        title: "Transistores",
+        subtitle: "Interruptores sin manos",
+        ready: true,
+        intro:
+          "Un transistor es un interruptor que se acciona con electricidad en lugar de con el dedo. Con una señal pequeña controla una corriente grande. Es la pieza con la que se construyen todos los chips.",
+        widget: "transistor",
+        widgetHint: "Sube la señal de control poco a poco y mira cuánta corriente llega al foco.",
+        highlights: [
+          { icon: "chip", text: "Tres patas: base, colector y emisor" },
+          { icon: "bolt", text: "Una corriente pequeña controla una grande" },
+          { icon: "led", text: "Un procesador tiene miles de millones de transistores" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "saturated", prompt: "Sube la señal hasta encender el foco al máximo." },
+          { kind: "flag", flag: "half", prompt: "Déjalo a medias: entre 80 y 120 mA por el foco." },
+          { kind: "flag", flag: "cutoff-with-signal", prompt: "Encuentra una señal mayor que cero que todavía no encienda el foco." },
+        ],
+        circuitParts: [
+          { name: "Base (B)", summary: "La entrada de control. Necesita unos 0,7 V para empezar a abrir el transistor." },
+          { name: "Colector (C) y emisor (E)", summary: "El camino de la corriente grande. Se abre o se cierra según lo que diga la base." },
+          { name: "Resistencia de base", summary: "Limita la corriente que entra por la base, para proteger el transistor y la señal que lo controla." },
+          { name: "Foco", summary: "La carga: pide hasta 200 mA, diez veces más de lo que puede dar un pin de Arduino." },
+        ],
+        sections: [
+          {
+            title: "Un grifo eléctrico",
+            body: [
+              "Imagina un grifo: con poca fuerza en la llave controlas un chorro grande. En el transistor, la llave es la base y el chorro va del colector al emisor.",
+              "Sin señal en la base, el transistor está en corte: no pasa nada. Con suficiente señal, está en saturación: abierto del todo. En medio, deja pasar una corriente proporcional, unas 100 veces la de la base.",
+            ],
+          },
+          {
+            title: "Para qué sirve",
+            body: [
+              "Un pin de Arduino entrega como mucho unos 20 mA. Un motor o una tira de LEDs piden mucho más. El transistor hace de intermediario: el pin controla la base y la corriente grande viene de la fuente.",
+            ],
+          },
+          {
+            title: "De uno a miles de millones",
+            body: [
+              "Si usas el transistor solo en sus dos extremos, apagado o encendido, tienes un 0 y un 1. Eso es la base de todo lo digital.",
+              "Los chips usan un tipo llamado MOSFET, que se controla con voltaje en vez de corriente, pero la idea es la misma. El procesador de la primera lección tiene miles de millones.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué pata controla al transistor?",
+            options: ["El colector", "La base", "El emisor"],
+            answer: 1,
+            explanation: "Una pequeña corriente en la base decide cuánta corriente pasa del colector al emisor.",
+          },
+          {
+            question: "¿Por qué se usa un transistor para mover un motor con Arduino?",
+            options: [
+              "Porque el pin no puede dar tanta corriente",
+              "Porque el motor necesita más resistencia",
+              "Para que el motor gire al revés",
+            ],
+            answer: 0,
+            explanation: "El pin controla la base con muy poca corriente y el transistor maneja la corriente grande del motor.",
+          },
+          {
+            question: "Un transistor en saturación se comporta como…",
+            options: ["Un interruptor cerrado", "Un interruptor abierto", "Una batería"],
+            answer: 0,
+            explanation: "En saturación deja pasar toda la corriente que la carga pida, como un interruptor cerrado.",
+          },
+        ],
+      },
     ],
   },
   {
     id: "digital",
     title: "Lo digital",
     lessons: [
-      { slug: "senales-digitales", thumb: "signal", title: "Señales digitales", subtitle: "Ceros y unos", ready: false },
-      { slug: "compuertas-logicas", thumb: "gate", title: "Compuertas lógicas", subtitle: "Y, O, NO", ready: false },
-      { slug: "el-microcontrolador", thumb: "mcu", title: "El microcontrolador", subtitle: "Una computadora en un chip", ready: false },
+      {
+        slug: "senales-digitales",
+        thumb: "signal",
+        title: "Señales digitales",
+        subtitle: "Ceros y unos",
+        ready: true,
+        intro:
+          "Dentro de un chip no importa el voltaje exacto: solo si es bajo o alto, 0 o 1. Con muchos ceros y unos se escribe cualquier número, texto o imagen.",
+        widget: "bits",
+        widgetHint: "Mueve el voltaje para ver cuándo se lee 0 o 1. Luego toca los bits para formar números.",
+        highlights: [
+          { icon: "bolt", text: "Bajo es 0, alto es 1: solo dos estados" },
+          { icon: "chip", text: "Un bit es un 0 o un 1; ocho bits forman un byte" },
+          { icon: "book", text: "Con 4 bits se cuentan 16 valores: del 0 al 15" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "high", prompt: "Sube el voltaje hasta que el chip lea un 1." },
+          { kind: "flag", flag: "undefined", prompt: "Ahora déjalo en la zona indefinida, donde no es ni 0 ni 1." },
+          { kind: "flag", flag: "n-5", prompt: "Escribe el número 5 con los cuatro bits.", hint: "Toca los bits para encenderlos." },
+          { kind: "flag", flag: "n-10", prompt: "Escribe el número 10.", hint: "Toca los bits para encenderlos." },
+        ],
+        circuitParts: [
+          { name: "Nivel bajo (0)", summary: "En un sistema de 5 V, cualquier voltaje por debajo de 1,5 V se lee como 0." },
+          { name: "Nivel alto (1)", summary: "Cualquier voltaje por encima de 3 V se lee como 1." },
+          { name: "Bit", summary: "La unidad mínima de información: un solo 0 o 1. Cada bit vale el doble que el de su derecha." },
+        ],
+        sections: [
+          {
+            title: "Analógico y digital",
+            body: [
+              "Una señal analógica puede tomar cualquier valor, como el volumen de una perilla. Una señal digital solo tiene dos: bajo o alto.",
+              "La ventaja es la resistencia al ruido. Si un cable de 5 V llega con 4,6 V por una interferencia, sigue siendo un 1 sin ninguna duda.",
+            ],
+          },
+          {
+            title: "Contar con dos dedos",
+            body: [
+              "Nosotros contamos en decimal: cada posición vale diez veces la anterior (1, 10, 100…). En binario, cada posición vale el doble: 1, 2, 4, 8…",
+              "El número 0101 es 4 + 1 = 5. El 1010 es 8 + 2 = 10. Con 4 bits llegas hasta 15; con 8 bits, hasta 255.",
+            ],
+          },
+          {
+            title: "De vuelta a la placa",
+            body: [
+              "Las pistas de la placa madre llevan justamente esto: millones de ceros y unos por segundo entre el procesador, la memoria y los demás chips.",
+              "Y cada bit que guarda la RAM es, en el fondo, un condensador diminuto cargado o descargado.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Cuántos valores puede tener un bit?",
+            options: ["Dos", "Ocho", "Diez"],
+            answer: 0,
+            explanation: "Un bit solo puede ser 0 o 1.",
+          },
+          {
+            question: "¿Qué número decimal es 0110 en binario?",
+            options: ["3", "6", "110"],
+            answer: 1,
+            explanation: "Los bits encendidos valen 4 y 2: 4 + 2 = 6.",
+          },
+          {
+            question: "¿Por qué las señales digitales resisten mejor el ruido?",
+            options: [
+              "Porque usan más voltaje",
+              "Porque solo importa si el nivel es alto o bajo, no el valor exacto",
+              "Porque viajan más lento",
+            ],
+            answer: 1,
+            explanation: "Una pequeña variación no cambia la lectura: 4,6 V sigue siendo un 1.",
+          },
+        ],
+      },
+      {
+        slug: "compuertas-logicas",
+        thumb: "gate",
+        title: "Compuertas lógicas",
+        subtitle: "Y, O, NO",
+        ready: true,
+        intro:
+          "Una compuerta lógica toma uno o dos bits y entrega otro, según una regla simple. Combinando millones de ellas, un chip puede sumar, comparar y decidir.",
+        widget: "gates",
+        widgetHint: "Elige una compuerta y cambia las entradas A y B. La tabla muestra todas las combinaciones.",
+        highlights: [
+          { icon: "chip", text: "Y: las dos entradas deben ser 1" },
+          { icon: "trace", text: "O: basta con que una sea 1" },
+          { icon: "bolt", text: "NO: invierte la entrada" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "and-on", prompt: "Con la compuerta Y, consigue un 1 en la salida." },
+          { kind: "flag", flag: "or-single", prompt: "Con la compuerta O, enciende la salida usando una sola entrada." },
+          { kind: "flag", flag: "not-on", prompt: "Con la compuerta NO, consigue un 1 en la salida." },
+          { kind: "flag", flag: "xor-both", prompt: "Con XOR, pon las dos entradas en 1 y mira qué pasa con la salida." },
+        ],
+        circuitParts: [
+          { name: "Y (AND)", summary: "Salida 1 solo si todas las entradas son 1. Como dos interruptores en serie." },
+          { name: "O (OR)", summary: "Salida 1 si al menos una entrada es 1. Como dos interruptores en paralelo." },
+          { name: "NO (NOT)", summary: "Una sola entrada. La salida es siempre lo contrario." },
+          { name: "O exclusiva (XOR)", summary: "Salida 1 cuando las entradas son distintas. Es la base de los circuitos que suman." },
+        ],
+        sections: [
+          {
+            title: "Decisiones simples",
+            body: [
+              "Una alarma que suena si la puerta está abierta Y el sistema está activado es una compuerta Y. Una luz que se enciende con el interruptor de arriba O el de abajo es una compuerta O.",
+              "Cada compuerta se describe con una tabla de verdad: la lista de todas las combinaciones de entradas y la salida de cada una.",
+            ],
+          },
+          {
+            title: "Hechas con transistores",
+            body: [
+              "Una compuerta no es magia: son unos pocos transistores usados como interruptores. Dos en serie hacen una Y; dos en paralelo, una O.",
+              "Ya conoces esas dos palabras: son las mismas conexiones que viste con los focos.",
+            ],
+          },
+          {
+            title: "De compuertas a computadoras",
+            body: [
+              "Con una XOR y una Y se puede sumar dos bits. Encadenando sumadores se suman números grandes; con más compuertas se compara, se guarda y se decide.",
+              "Un procesador es eso: miles de millones de compuertas organizadas para seguir instrucciones.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "En una compuerta Y, la salida es 1 cuando…",
+            options: ["Alguna entrada es 1", "Todas las entradas son 1", "Ninguna entrada es 1"],
+            answer: 1,
+            explanation: "La Y necesita que las dos entradas sean 1 al mismo tiempo.",
+          },
+          {
+            question: "Si a una compuerta NO le entra un 1, sale…",
+            options: ["1", "0", "Depende"],
+            answer: 1,
+            explanation: "La NO siempre invierte: 1 se vuelve 0 y 0 se vuelve 1.",
+          },
+          {
+            question: "¿Qué diferencia a la XOR de la O?",
+            options: [
+              "La XOR da 0 cuando las dos entradas son 1",
+              "La XOR tiene una sola entrada",
+              "No hay diferencia",
+            ],
+            answer: 0,
+            explanation: "La O da 1 con las dos entradas en 1. La XOR solo da 1 si son distintas.",
+          },
+        ],
+      },
+      {
+        slug: "el-microcontrolador",
+        thumb: "mcu",
+        title: "El microcontrolador",
+        subtitle: "Una computadora en un chip",
+        ready: true,
+        intro:
+          "Un microcontrolador junta procesador, memoria y conexiones en un solo chip barato. No sirve para navegar por internet, pero es perfecto para repetir una tarea: leer, decidir y actuar.",
+        widget: "mcu",
+        widgetHint: "Cambia la temperatura y el límite del programa. Mira cómo el chip repite sus tres pasos.",
+        highlights: [
+          { icon: "chip", text: "Procesador, memoria y pines en un solo chip" },
+          { icon: "trace", text: "Entradas para sentir, salidas para actuar" },
+          { icon: "book", text: "Un programa que se repite sin parar" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "fan-on", prompt: "Sube la temperatura hasta que el ventilador arranque." },
+          { kind: "flag", flag: "off-above-30", prompt: "Consigue que el ventilador esté apagado con más de 30 °C. Tendrás que cambiar el programa." },
+          { kind: "flag", flag: "limit-35-on", prompt: "Pon el límite en 35 °C o más y haz que arranque igual." },
+        ],
+        circuitParts: [
+          { name: "Entrada", summary: "Un sensor, un botón, una perilla: todo lo que le da información al chip." },
+          { name: "Programa", summary: "Las instrucciones guardadas en la memoria del chip. Decide qué hacer con lo que lee." },
+          { name: "Salida", summary: "Un LED, un motor, un zumbador: todo lo que el chip puede encender o mover." },
+        ],
+        sections: [
+          {
+            title: "La placa madre, en miniatura",
+            body: [
+              "En la primera lección viste procesador, memoria y conectores repartidos por una placa grande. Un microcontrolador mete versiones pequeñas de todo eso dentro de un solo chip.",
+              "Es mucho menos potente: el de un Arduino Uno tiene 2 KB de memoria RAM, millones de veces menos que una computadora. Pero cuesta muy poco y gasta poquísima energía.",
+            ],
+          },
+          {
+            title: "Leer, decidir, actuar",
+            body: [
+              "Casi todos los programas de un microcontrolador hacen lo mismo en bucle: leen sus entradas, deciden según las reglas del programa y escriben sus salidas. Y lo repiten miles de veces por segundo.",
+              "Lo importante: el comportamiento está en el programa, no en los cables. Cambias un número y el mismo circuito se comporta distinto.",
+            ],
+          },
+          {
+            title: "Están en todas partes",
+            body: [
+              "Un microondas, un control remoto, una lavadora, el teclado de la computadora: todos llevan un microcontrolador. Un auto moderno tiene decenas.",
+              "Arduino es una placa que hace fácil usar uno. Es lo que viene en el siguiente módulo.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué tiene un microcontrolador dentro de un solo chip?",
+            options: ["Solo un procesador", "Procesador, memoria y pines de entrada y salida", "Solo memoria"],
+            answer: 1,
+            explanation: "Esa es su gracia: todo lo necesario para funcionar está en un único chip.",
+          },
+          {
+            question: "¿Qué hace normalmente el programa de un microcontrolador?",
+            options: [
+              "Se ejecuta una vez y se apaga",
+              "Repite sin parar: leer, decidir, actuar",
+              "Espera a que lo conecten a internet",
+            ],
+            answer: 1,
+            explanation: "El programa corre en un bucle infinito mientras el chip tenga energía.",
+          },
+          {
+            question: "Si quieres que el ventilador arranque a otra temperatura, cambias…",
+            options: ["El ventilador", "El sensor", "Un número en el programa"],
+            answer: 2,
+            explanation: "El comportamiento vive en el programa. El circuito queda igual.",
+          },
+        ],
+      },
     ],
   },
   {
     id: "arduino",
     title: "Arduino",
     lessons: [
-      { slug: "conoce-el-arduino", thumb: "arduino", title: "Conoce el Arduino", subtitle: "Arduino Uno", ready: false },
-      { slug: "parpadea-un-led", thumb: "blink", title: "Parpadea un LED", subtitle: "Tu primer programa", ready: false },
-      { slug: "pulsa-un-boton", thumb: "button", title: "Pulsa un botón", subtitle: "Entradas digitales", ready: false },
-      { slug: "lee-un-sensor", thumb: "sensor", title: "Lee un sensor", subtitle: "Entradas analógicas", ready: false },
+      {
+        slug: "conoce-el-arduino",
+        thumb: "arduino",
+        title: "Conoce el Arduino",
+        subtitle: "Arduino Uno",
+        ready: true,
+        intro:
+          "El Arduino Uno es una placa pequeña con un microcontrolador y todo lo necesario para usarlo: energía, USB y pines listos para conectar piezas. Recórrela como hiciste con la placa madre.",
+        widget: "uno",
+        widgetHint: "Toca los puntos turquesa de la placa para ver qué es cada zona.",
+        highlights: [
+          { icon: "chip", text: "Un microcontrolador ATmega328P a 16 MHz" },
+          { icon: "trace", text: "14 pines digitales y 6 entradas analógicas" },
+          { icon: "bolt", text: "Funciona con 5 V, por USB o con fuente externa" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "uno-usb", prompt: "¿Por dónde se le envían los programas desde la computadora?", hint: "Toca la zona en la placa." },
+          { kind: "flag", flag: "uno-mcu", prompt: "Toca el chip que guarda y ejecuta tu programa.", hint: "Toca la zona en la placa." },
+          { kind: "flag", flag: "uno-analog", prompt: "¿Dónde conectarías un sensor que entrega voltajes intermedios?", hint: "Toca la zona en la placa." },
+          { kind: "flag", flag: "uno-led", prompt: "Encuentra el LED que ya viene conectado al pin 13.", hint: "Toca la zona en la placa." },
+        ],
+        circuitParts: [
+          { name: "Microcontrolador", summary: "ATmega328P: el chip largo de 28 patas. Guarda tu programa aunque desconectes la placa." },
+          { name: "Pines digitales", summary: "Del 0 al 13. Leen o escriben 0 V o 5 V. Los marcados con ~ pueden hacer PWM." },
+          { name: "Entradas analógicas", summary: "De A0 a A5. Miden voltajes entre 0 y 5 V." },
+          { name: "Energía", summary: "USB o conector de 7 a 12 V. Los pines 5 V y GND alimentan tu circuito." },
+        ],
+        sections: [
+          {
+            title: "Qué es Arduino",
+            body: [
+              "Arduino es una familia de placas con un microcontrolador ya montado, más un programa gratuito para escribirle instrucciones desde la computadora.",
+              "Nació en 2005 en Italia para que estudiantes sin experiencia pudieran hacer proyectos de electrónica. El modelo Uno es el más usado para aprender.",
+            ],
+          },
+          {
+            title: "Lo que ya conoces",
+            body: [
+              "Mira la placa con lo que sabes: tiene un conector de energía y un regulador que baja el voltaje, como el ATX y los VRM. Tiene un chip central, como el procesador. Y tiene un cristal que marca el ritmo.",
+              "La diferencia es que aquí los pines están a la vista, listos para que conectes tus propias piezas.",
+            ],
+          },
+          {
+            title: "Reglas para no dañarlo",
+            body: [
+              "Cada pin entrega como mucho unos 20 mA: suficiente para un LED con su resistencia, no para un motor. Para eso está el transistor.",
+              "Nunca metas más de 5 V en un pin, y conecta siempre el GND de tu circuito con el GND del Arduino. Sin ese camino de vuelta, nada funciona.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Cuál es el cerebro del Arduino Uno?",
+            options: ["El puerto USB", "El microcontrolador ATmega328P", "El cristal de 16 MHz"],
+            answer: 1,
+            explanation: "El microcontrolador guarda y ejecuta el programa. El cristal solo le marca el ritmo.",
+          },
+          {
+            question: "¿Para qué sirven los pines A0 a A5?",
+            options: ["Para medir voltajes entre 0 y 5 V", "Para alimentar motores", "Para conectar el USB"],
+            answer: 0,
+            explanation: "Son entradas analógicas: convierten un voltaje en un número de 0 a 1023.",
+          },
+          {
+            question: "¿Qué es GND?",
+            options: ["Un pin de 5 V", "El punto de 0 V al que vuelve la corriente", "El botón de reinicio"],
+            answer: 1,
+            explanation: "GND (tierra) es la referencia de 0 V. Todo circuito necesita volver a él para cerrarse.",
+          },
+        ],
+      },
+      {
+        slug: "parpadea-un-led",
+        thumb: "blink",
+        title: "Parpadea un LED",
+        subtitle: "Tu primer programa",
+        ready: true,
+        intro:
+          "El primer programa de casi todo el mundo en Arduino hace parpadear un LED. Son diez líneas, pero tienen todo: preparar un pin, escribir en él y esperar.",
+        widget: "blink",
+        widgetHint: "Cambia los tiempos y mira cómo cambian el código, el LED y la señal.",
+        highlights: [
+          { icon: "book", text: "setup() se ejecuta una vez; loop() se repite siempre" },
+          { icon: "led", text: "digitalWrite pone un pin en HIGH (5 V) o LOW (0 V)" },
+          { icon: "bolt", text: "delay(1000) espera un segundo" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "fast", prompt: "Haz que parpadee rápido: 200 ms o menos, tanto encendido como apagado." },
+          { kind: "flag", flag: "beacon", prompt: "Imita un faro: un destello corto (200 ms o menos) y una pausa larga (1000 ms o más)." },
+          { kind: "flag", flag: "one-hz", prompt: "Consigue un parpadeo por segundo, con el mismo tiempo encendido que apagado." },
+        ],
+        circuitParts: [
+          { name: "pinMode(13, OUTPUT)", summary: "Le dice al chip que el pin 13 se usará como salida. Se hace una sola vez, en setup()." },
+          { name: "digitalWrite(13, HIGH)", summary: "Pone el pin 13 en 5 V. Con LOW lo pone en 0 V." },
+          { name: "delay(ms)", summary: "Detiene el programa la cantidad de milisegundos indicada. 1000 ms son un segundo." },
+        ],
+        sections: [
+          {
+            title: "Dos bloques",
+            body: [
+              "Todo programa de Arduino tiene dos partes. setup() se ejecuta una sola vez al encender: ahí se prepara todo. loop() se repite una y otra vez mientras haya energía.",
+              "Es el bucle leer, decidir, actuar de la lección anterior, escrito en el lenguaje de Arduino.",
+            ],
+          },
+          {
+            title: "Línea por línea",
+            body: [
+              "pinMode(13, OUTPUT) configura el pin 13 como salida. digitalWrite(13, HIGH) lo pone en 5 V y el LED se enciende. delay(1000) espera un segundo. digitalWrite(13, LOW) lo apaga, y otro delay espera antes de volver a empezar.",
+              "Cada instrucción termina en punto y coma, y las llaves { } marcan dónde empieza y termina cada bloque.",
+            ],
+          },
+          {
+            title: "En un Arduino real",
+            body: [
+              "Escribes el programa en la computadora, conectas la placa por USB y pulsas Subir. En unos segundos el programa queda guardado en el chip y empieza a correr.",
+              "No necesitas ninguna pieza extra: el LED marcado con la L ya está conectado al pin 13.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Cuántas veces se ejecuta setup()?",
+            options: ["Una sola vez, al encender", "Sin parar", "Cada segundo"],
+            answer: 0,
+            explanation: "setup() corre una vez al arrancar. Lo que se repite es loop().",
+          },
+          {
+            question: "¿Cuánto espera delay(500)?",
+            options: ["500 segundos", "Medio segundo", "5 segundos"],
+            answer: 1,
+            explanation: "delay cuenta en milisegundos: 500 ms son medio segundo.",
+          },
+          {
+            question: "¿Qué hace digitalWrite(13, LOW)?",
+            options: ["Pone el pin 13 en 0 V", "Pone el pin 13 en 5 V", "Lee el pin 13"],
+            answer: 0,
+            explanation: "LOW es 0 V: el LED conectado al pin se apaga.",
+          },
+        ],
+      },
+      {
+        slug: "pulsa-un-boton",
+        thumb: "button",
+        title: "Pulsa un botón",
+        subtitle: "Entradas digitales",
+        ready: true,
+        intro:
+          "Hasta ahora el Arduino solo hablaba. Con un botón aprende a escuchar: lee si un pin está en 0 o en 1 y decide qué hacer.",
+        widget: "button",
+        widgetHint: "Mantén pulsado el botón y mira el LED. Luego cambia de programa sin tocar el circuito.",
+        highlights: [
+          { icon: "trace", text: "digitalRead lee si un pin está en HIGH o LOW" },
+          { icon: "resistor", text: "Una resistencia a GND evita lecturas al azar" },
+          { icon: "book", text: "if … else: el programa elige entre dos caminos" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "direct-on", prompt: "En modo Directo, enciende el LED manteniendo el botón pulsado.", hint: "Usa el botón del simulador." },
+          { kind: "flag", flag: "inverted-off", prompt: "Cambia al programa Invertido y apaga el LED con el botón.", hint: "Usa el botón del simulador." },
+          { kind: "flag", flag: "latched-on", prompt: "Con el programa Interruptor, deja el LED encendido sin tener el dedo en el botón.", hint: "Usa el botón del simulador." },
+        ],
+        circuitParts: [
+          { name: "Botón", summary: "Al pulsarlo une sus dos contactos y deja pasar los 5 V hacia el pin 2." },
+          { name: "Resistencia de 10 kΩ a GND", summary: "Mantiene el pin en 0 V mientras el botón está suelto. Se le llama resistencia pull-down." },
+          { name: "digitalRead(2)", summary: "Devuelve HIGH si el pin 2 está en 5 V y LOW si está en 0 V." },
+        ],
+        sections: [
+          {
+            title: "Leer un pin",
+            body: [
+              "digitalRead(2) mira el voltaje del pin 2 y responde HIGH o LOW. Es la versión en código de la señal digital que ya conoces.",
+              "Con if … else, el programa toma un camino si el botón está pulsado y otro si no.",
+            ],
+          },
+          {
+            title: "Por qué hace falta la resistencia",
+            body: [
+              "Con el botón suelto, el pin quedaría conectado a nada. Un pin al aire capta interferencias y lee 0 o 1 al azar.",
+              "La resistencia de 10 kΩ lo une suavemente a GND: mientras nadie pulse, lee 0. Al pulsar, los 5 V ganan y lee 1.",
+            ],
+          },
+          {
+            title: "Mismo circuito, otro comportamiento",
+            body: [
+              "Los tres programas del simulador usan exactamente el mismo cableado. Lo único que cambia es el código.",
+              "El modo Interruptor necesita memoria: guarda en una variable si el LED está encendido y la cambia solo en el instante en que el botón pasa de suelto a pulsado.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué instrucción lee el estado de un botón?",
+            options: ["digitalWrite", "digitalRead", "delay"],
+            answer: 1,
+            explanation: "digitalRead(pin) devuelve HIGH o LOW según el voltaje del pin.",
+          },
+          {
+            question: "¿Para qué sirve la resistencia de 10 kΩ a GND?",
+            options: [
+              "Para que el pin lea 0 mientras el botón está suelto",
+              "Para que el LED brille más",
+              "Para proteger el USB",
+            ],
+            answer: 0,
+            explanation: "Sin ella, el pin quedaría al aire y leería valores al azar.",
+          },
+          {
+            question: "Para cambiar del modo Directo al Invertido, hay que cambiar…",
+            options: ["El botón", "Los cables", "Solo el programa"],
+            answer: 2,
+            explanation: "El circuito es el mismo. El comportamiento lo decide el código.",
+          },
+        ],
+      },
+      {
+        slug: "lee-un-sensor",
+        thumb: "sensor",
+        title: "Lee un sensor",
+        subtitle: "Entradas analógicas",
+        ready: true,
+        intro:
+          "El mundo real no es solo 0 o 1: la luz, la temperatura o el giro de una perilla cambian poco a poco. Las entradas analógicas le permiten al Arduino medir esos valores intermedios.",
+        widget: "sensor",
+        widgetHint: "Gira la perilla y mira cómo el voltaje se convierte en un número. Luego cambia de programa.",
+        highlights: [
+          { icon: "bolt", text: "analogRead convierte de 0 a 5 V en un número de 0 a 1023" },
+          { icon: "resistor", text: "Una perilla es una resistencia que cambia al girar" },
+          { icon: "book", text: "Comparar con un umbral convierte una medida en una decisión" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "half", prompt: "Deja la lectura cerca de la mitad: entre 480 y 540." },
+          { kind: "flag", flag: "max", prompt: "Llega a la lectura máxima: 1023." },
+          { kind: "flag", flag: "alarm-on", prompt: "Cambia al programa Alarma y haz que se dispare." },
+        ],
+        circuitParts: [
+          { name: "Potenciómetro", summary: "Una perilla con tres patas: 5 V, GND y una del medio que entrega un voltaje entre ambos según el giro." },
+          { name: "analogRead(A0)", summary: "Mide el voltaje del pin A0 y devuelve un número de 0 (0 V) a 1023 (5 V)." },
+          { name: "Umbral", summary: "Un número con el que el programa compara la lectura para decidir: por encima hace una cosa, por debajo otra." },
+        ],
+        sections: [
+          {
+            title: "De voltaje a número",
+            body: [
+              "El Arduino tiene un conversor que divide el rango de 0 a 5 V en 1024 escalones. Cada escalón mide unos 0,005 V. analogRead(A0) te dice en qué escalón está el voltaje.",
+              "Así, 2,5 V se leen como 512 y 5 V como 1023.",
+            ],
+          },
+          {
+            title: "Sensores de verdad",
+            body: [
+              "Un potenciómetro es un divisor de voltaje: dos resistencias en serie cuyo reparto cambia al girar. Es la lección de serie y paralelo puesta a trabajar.",
+              "Muchos sensores funcionan igual: una fotorresistencia cambia con la luz, un termistor con la temperatura. Para el Arduino, todos son un voltaje en un pin analógico.",
+            ],
+          },
+          {
+            title: "Qué hacer con la lectura",
+            body: [
+              "Puedes usarla directamente, por ejemplo para regular un brillo, o compararla con un umbral para tomar una decisión: si está oscuro, enciende la luz.",
+              "Ese segundo caso es el termostato de la lección del microcontrolador, ahora con el código real.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué rango de números devuelve analogRead?",
+            options: ["De 0 a 1", "De 0 a 255", "De 0 a 1023"],
+            answer: 2,
+            explanation: "El conversor tiene 1024 escalones: del 0 al 1023.",
+          },
+          {
+            question: "Si el pin A0 recibe 2,5 V, la lectura será de unos…",
+            options: ["512", "250", "1023"],
+            answer: 0,
+            explanation: "2,5 V es la mitad de 5 V, así que la lectura es la mitad de 1023.",
+          },
+          {
+            question: "¿Qué pin usarías para leer un sensor de luz?",
+            options: ["Uno analógico, como A0", "El pin 13", "El pin GND"],
+            answer: 0,
+            explanation: "El sensor entrega un voltaje intermedio, y eso solo lo miden las entradas analógicas.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "intermedio",
+    title: "Nivel intermedio",
+    lessons: [
+      {
+        slug: "regula-con-pwm",
+        thumb: "pwm",
+        title: "Regula con PWM",
+        subtitle: "Brillo y velocidad",
+        ready: true,
+        intro:
+          "Un pin digital solo sabe dar 0 V o 5 V. Entonces, ¿cómo se baja el brillo de un LED o la velocidad de un motor? Encendiendo y apagando muy rápido. Eso es PWM.",
+        widget: "pwm",
+        widgetHint: "Mueve el porcentaje y mira la señal. Luego cambia el LED por un motor.",
+        highlights: [
+          { icon: "bolt", text: "PWM: encender y apagar cientos de veces por segundo" },
+          { icon: "led", text: "El porcentaje de tiempo encendido decide el brillo" },
+          { icon: "book", text: "analogWrite acepta valores de 0 a 255" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "half", prompt: "Deja la señal encendida exactamente la mitad del tiempo." },
+          { kind: "flag", flag: "dim", prompt: "Consigue un brillo tenue: entre 5 % y 20 %." },
+          { kind: "flag", flag: "motor-full", prompt: "Cambia al motor y ponlo a toda velocidad." },
+        ],
+        circuitParts: [
+          { name: "Ciclo de trabajo", summary: "El porcentaje del tiempo que la señal está en 5 V. 25 % significa encendida un cuarto del tiempo." },
+          { name: "analogWrite(pin, valor)", summary: "Genera la señal PWM. El valor va de 0 (siempre apagado) a 255 (siempre encendido)." },
+          { name: "Pines con ~", summary: "En el Uno, solo los pines 3, 5, 6, 9, 10 y 11 pueden hacer PWM." },
+        ],
+        sections: [
+          {
+            title: "Un truco de velocidad",
+            body: [
+              "PWM significa modulación por ancho de pulso. El pin cambia entre 0 V y 5 V unas 490 veces por segundo, y lo que se ajusta es cuánto dura cada pulso.",
+              "Como el cambio es tan rápido, el ojo solo percibe el promedio: con pulsos cortos, un brillo tenue; con pulsos largos, un brillo fuerte.",
+            ],
+          },
+          {
+            title: "En el código",
+            body: [
+              "analogWrite(9, 127) deja el pin 9 encendido la mitad del tiempo. A pesar del nombre, no produce un voltaje intermedio: sigue siendo una señal digital.",
+              "En la lección del sensor dividiste la lectura entre 4. Ahora se entiende: es para pasar del rango 0 a 1023 de la entrada al rango 0 a 255 de la salida.",
+            ],
+          },
+          {
+            title: "Más allá del LED",
+            body: [
+              "Con un transistor de por medio, la misma señal regula la velocidad de un motor o la potencia de una tira de LEDs.",
+              "Y de vuelta a la placa madre: los ventiladores de una computadora se controlan con PWM, y los VRM usan la misma idea para bajar 12 V a 1,2 V sin desperdiciar tanta energía en calor.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Qué hace realmente una señal PWM?",
+            options: [
+              "Entrega un voltaje intermedio fijo",
+              "Se enciende y apaga muy rápido",
+              "Cambia la resistencia del LED",
+            ],
+            answer: 1,
+            explanation: "El pin solo da 0 V o 5 V. Lo que cambia es cuánto tiempo pasa en cada uno.",
+          },
+          {
+            question: "¿Qué valor de analogWrite da aproximadamente la mitad del brillo?",
+            options: ["50", "127", "512"],
+            answer: 1,
+            explanation: "El rango va de 0 a 255, así que la mitad es alrededor de 127.",
+          },
+          {
+            question: "¿Qué pines del Arduino Uno pueden hacer PWM?",
+            options: ["Todos", "Los marcados con ~", "Solo los analógicos"],
+            answer: 1,
+            explanation: "Son los pines 3, 5, 6, 9, 10 y 11, señalados con el símbolo ~ en la placa.",
+          },
+        ],
+      },
+      {
+        slug: "proyecto-semaforo",
+        thumb: "traffic",
+        title: "Proyecto: semáforo",
+        subtitle: "Todo junto",
+        ready: true,
+        intro:
+          "Para cerrar el curso, un proyecto completo: un semáforo con botón para peatones. Tiene salidas, una entrada, tiempos y un programa que debe estar atento mientras espera.",
+        widget: "traffic",
+        widgetHint: "Mira un ciclo completo, cambia los tiempos y pulsa el botón del peatón mientras está en verde.",
+        highlights: [
+          { icon: "led", text: "Tres LEDs como salidas y un botón como entrada" },
+          { icon: "book", text: "Una secuencia de estados: verde, amarillo, rojo" },
+          { icon: "bolt", text: "millis() permite esperar sin dejar de escuchar" },
+        ],
+        challenges: [
+          { kind: "flag", flag: "cycle", prompt: "Observa un ciclo completo hasta que vuelva a ponerse en verde.", hint: "Espera y observa el semáforo." },
+          { kind: "flag", flag: "ped-request", prompt: "Pide paso: pulsa el botón del peatón mientras está en verde.", hint: "Usa el botón del peatón." },
+          { kind: "flag", flag: "red-longer", prompt: "Dale prioridad a los peatones: haz que el rojo dure más que el verde." },
+        ],
+        circuitParts: [
+          { name: "Tres LEDs", summary: "Rojo, amarillo y verde, cada uno en un pin digital con su resistencia de 220 Ω." },
+          { name: "Botón del peatón", summary: "En un pin de entrada con su resistencia a GND, igual que en la lección del botón." },
+          { name: "Estado", summary: "Una variable que recuerda en qué luz está el semáforo. El programa pasa de un estado al siguiente." },
+        ],
+        sections: [
+          {
+            title: "Una máquina de estados",
+            body: [
+              "El semáforo siempre está en uno de tres estados y pasa de uno a otro en orden. A esto se le llama máquina de estados, y es la forma más común de organizar programas que controlan cosas.",
+              "Cada estado dice qué salidas encender y cuánto durar antes de pasar al siguiente.",
+            ],
+          },
+          {
+            title: "El problema de delay()",
+            body: [
+              "Si el programa hiciera delay(5000) durante el verde, estaría cinco segundos sin mirar el botón. El peatón pulsaría y nadie lo notaría.",
+              "La solución es millis(), que devuelve cuántos milisegundos lleva encendido el Arduino. En vez de quedarse detenido, el programa anota la hora de inicio y en cada vuelta de loop() pregunta: ¿ya pasó el tiempo?, ¿pulsaron el botón?",
+            ],
+          },
+          {
+            title: "Lo que ya sabes hacer",
+            body: [
+              "Repasa lo que hay en este proyecto: resistencias que protegen LEDs, señales digitales, entradas con resistencia a GND, un microcontrolador que lee, decide y actúa.",
+              "Con estas piezas puedes armar una alarma, un riego automático o una lámpara que se enciende sola. El siguiente paso es hacerlo con un Arduino de verdad.",
+            ],
+          },
+        ],
+        quiz: [
+          {
+            question: "¿Por qué no conviene usar delay() en este proyecto?",
+            options: [
+              "Porque gasta más energía",
+              "Porque mientras espera, el programa no puede leer el botón",
+              "Porque solo funciona con LEDs rojos",
+            ],
+            answer: 1,
+            explanation: "delay() detiene todo. Con millis() el programa puede esperar y seguir atento a las entradas.",
+          },
+          {
+            question: "¿Qué devuelve millis()?",
+            options: [
+              "Los milisegundos desde que se encendió el Arduino",
+              "El voltaje de un pin",
+              "La hora del reloj de la computadora",
+            ],
+            answer: 0,
+            explanation: "Es un cronómetro que arranca al encender la placa.",
+          },
+          {
+            question: "¿Qué es una máquina de estados?",
+            options: [
+              "Un tipo de motor",
+              "Un programa que pasa por situaciones definidas, una a la vez",
+              "Un sensor de temperatura",
+            ],
+            answer: 1,
+            explanation: "El programa siempre está en un estado y tiene reglas claras para pasar al siguiente.",
+          },
+        ],
+      },
     ],
   },
 ];

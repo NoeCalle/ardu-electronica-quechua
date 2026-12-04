@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ComponentType, ReactNode, useEffect, useRef, useState } from "react";
 import { Part, parts } from "../lib/board";
-import { Challenge, HighlightIcon, getLesson, getNextLesson, lessonNumberLabel, lessons, modules } from "../lib/curriculum";
+import { Challenge, HighlightIcon, Widget, getLesson, getNextLesson, lessonNumberLabel, lessons, modules } from "../lib/curriculum";
 import { useClock, useProgress } from "../lib/progress";
 import {
   BoltIcon,
@@ -33,6 +33,20 @@ import OhmSimulator, { INITIAL_READING, OhmReading } from "./ohm-simulator";
 import PartViewer from "./part-viewer";
 import PowerSimulator from "./power-simulator";
 import SeriesSimulator from "./series-simulator";
+import BlinkSimulator from "./blink-simulator";
+import ButtonSimulator from "./button-simulator";
+import CapacitorSimulator from "./capacitor-simulator";
+import DiodeSimulator from "./diode-simulator";
+import GatesSimulator from "./gates-simulator";
+import McuSimulator from "./mcu-simulator";
+import PwmSimulator from "./pwm-simulator";
+import ResistorSimulator from "./resistor-simulator";
+import SensorSimulator from "./sensor-simulator";
+import SignalSimulator from "./signal-simulator";
+import TrafficSimulator from "./traffic-simulator";
+import TransistorSimulator from "./transistor-simulator";
+import UnoExplorer from "./uno-explorer";
+import type { SimProps } from "./sim-kit";
 
 type Sheet = "lessons" | "parts" | "settings" | null;
 type Tab = "resumen" | "teoria" | "piezas" | "comprueba";
@@ -204,6 +218,24 @@ function CircuitBackdrop() {
   );
 }
 
+const FLAG_SIMULATORS: Partial<Record<Widget, ComponentType<SimProps>>> = {
+  series: SeriesSimulator,
+  power: PowerSimulator,
+  resistor: ResistorSimulator,
+  capacitor: CapacitorSimulator,
+  diode: DiodeSimulator,
+  transistor: TransistorSimulator,
+  bits: SignalSimulator,
+  gates: GatesSimulator,
+  mcu: McuSimulator,
+  uno: UnoExplorer,
+  blink: BlinkSimulator,
+  button: ButtonSimulator,
+  sensor: SensorSimulator,
+  pwm: PwmSimulator,
+  traffic: TrafficSimulator,
+};
+
 function isSolved(challenge: Challenge, selected: string | null, reading: OhmReading, flags: string[]) {
   if (challenge.kind === "part") return selected === challenge.target;
   if (challenge.kind === "flag") return flags.includes(challenge.flag);
@@ -270,6 +302,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       </button>
     );
 
+  const FlagSimulator = lesson.widget ? FLAG_SIMULATORS[lesson.widget] : undefined;
   let stage: ReactNode;
   if (!lesson.ready) {
     stage = (
@@ -284,10 +317,8 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
     );
   } else if (lesson.widget === "ohm") {
     stage = <OhmSimulator onReading={setReading} />;
-  } else if (lesson.widget === "series") {
-    stage = <SeriesSimulator onFlags={setFlags} />;
-  } else if (lesson.widget === "power") {
-    stage = <PowerSimulator onFlags={setFlags} />;
+  } else if (FlagSimulator) {
+    stage = <FlagSimulator onFlags={setFlags} />;
   } else {
     stage = (
       <IsoBoard
@@ -512,7 +543,9 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                 </div>
               ) : (
                 <p className="ap-try-waiting">
-                  {challenge.kind === "part" ? "Toca la pieza en la placa." : "Mueve los controles del simulador."}
+                  {challenge.kind === "part"
+                    ? "Toca la pieza en la placa."
+                    : (challenge.kind === "flag" && challenge.hint) || "Mueve los controles del simulador."}
                 </p>
               )}
             </div>
