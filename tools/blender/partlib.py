@@ -227,10 +227,20 @@ def wire(points, r, material, square=False):
     return o
 
 
+def font():
+    """Tipografía Inter (viene con Blender): su «1» no se confunde con una «I», como pasa con la de por defecto."""
+    path = os.path.join(bpy.utils.system_resource("DATAFILES"), "fonts", "Inter.woff2")
+    if not os.path.exists(path):
+        return bpy.data.fonts.get("Bfont Regular") or bpy.data.fonts[0]
+    return next((f for f in bpy.data.fonts if f.filepath == path), None) or bpy.data.fonts.load(path)
+
+
 def text(body, c, size, material, rot=(0, 0, 0), depth=0.03, align="CENTER"):
     """Texto en relieve. Sin rotación queda tumbado mirando hacia arriba; rot=(90,0,0) mira al frente."""
     bpy.ops.object.text_add(rotation=[math.radians(a) for a in rot])
     o = bpy.context.object
+    o.data.font = font()
+    o.data.resolution_u = 3
     o.data.body = body
     o.data.size = size * S
     o.data.extrude = depth * S
@@ -317,7 +327,7 @@ def finish(name, out_dir, view="front", thumb=True):
 
     os.makedirs(out_dir, exist_ok=True)
     bpy.ops.export_scene.gltf(
-        filepath=os.path.join(out_dir, f"{name}.glb"), export_format="GLB", export_apply=True, use_selection=True
+        filepath=os.path.join(out_dir, f"{name}.glb"), export_format="GLB", export_apply=True, use_selection=True, export_texcoords=False
     )
     if thumb:
         _thumbnail(obj, os.path.join(out_dir, f"{name}.webp"), view)

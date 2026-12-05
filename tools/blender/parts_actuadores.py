@@ -4,7 +4,7 @@ import math
 import bpy
 
 from partkit import part
-from partlib import M, S, arc, box, cut, cyl, join, lathe, mat, plane, prism, sphere, text, wire  # noqa: F401
+from partlib import M, S, arc, box, cut, cyl, join, lathe, mat, plane, prism, sphere, text, wire, font  # noqa: F401
 
 
 # ───────────────────────── Utilidades de esta familia ─────────────────────────
@@ -79,6 +79,7 @@ def label(body, c, size, material, rot=(0, 0, 0), depth=0.02, align="CENTER"):
     """Texto impreso (serigrafía, etiquetas). Como `text()` de partlib pero con menos polígonos."""
     bpy.ops.object.text_add(rotation=[math.radians(a) for a in rot])
     o = bpy.context.object
+    o.data.font = font()
     o.data.body = body
     o.data.size = size * S
     o.data.extrude = depth * S

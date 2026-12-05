@@ -1,12 +1,11 @@
 """Componentes sueltos del kit básico: resistencia, condensador, diodo, LED, transistor, pulsador y potenciómetro. Medidas reales en mm."""
 import math
 
-import os
 
 import bpy
 
 from partkit import part
-from partlib import M, S, arc, box, cut, cyl, lathe, mat, paint, prism, wire
+from partlib import M, S, arc, box, cut, cyl, lathe, mat, paint, prism, wire, font
 
 
 def _round_path(points, rad, steps=5):
@@ -37,9 +36,7 @@ def text(body, c, size, material, rot=(0, 0, 0), depth=0.02, align="CENTER"):
     """Como partlib.text, pero con la tipografía Inter que trae Blender: su «1» no se confunde con una «I»."""
     bpy.ops.object.text_add(rotation=[math.radians(a) for a in rot])
     o = bpy.context.object
-    path = os.path.join(bpy.utils.system_resource("DATAFILES"), "fonts", "Inter.woff2")
-    if os.path.exists(path):
-        o.data.font = next((f for f in bpy.data.fonts if f.filepath == path), None) or bpy.data.fonts.load(path)
+    o.data.font = font()
     o.data.body = body
     o.data.resolution_u = 3
     o.data.size = size * S

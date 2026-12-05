@@ -5,7 +5,7 @@ import bpy
 from mathutils import Euler, Vector
 
 from partkit import part
-from partlib import S, M, arc, box, cut, cyl, join, lathe, mat, prism, torus, wire
+from partlib import S, M, arc, box, cut, cyl, join, lathe, mat, prism, torus, wire, font
 
 # ───────────────────────── Utilidades de la familia ─────────────────────────
 
@@ -60,6 +60,7 @@ def text(body, c, size, material, rot=(0, 0, 0), depth=0.03, align="CENTER"):
     euler = Euler([math.radians(a) for a in rot])
     bpy.ops.object.text_add(rotation=euler)
     o = bpy.context.object
+    o.data.font = font()
     o.data.body = body
     o.data.size = size * S
     o.data.resolution_u = 2

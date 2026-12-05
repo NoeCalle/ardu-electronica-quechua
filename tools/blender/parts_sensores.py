@@ -4,7 +4,7 @@ import math
 import bpy
 
 from partkit import part
-from partlib import S, M, arc, box, cut, cyl, join, lathe, mat, prism, torus, wire
+from partlib import S, M, arc, box, cut, cyl, join, lathe, mat, prism, torus, wire, font
 
 # ───────────────────────── Ayudas de esta familia ─────────────────────────
 
@@ -63,6 +63,7 @@ def mark(body, c, size, material, rot=(0, 0, 0)):
     """Serigrafía plana y ligera (pocas caras): para letras pequeñas pintadas sobre una pieza."""
     bpy.ops.object.text_add(rotation=[math.radians(a) for a in rot])
     o = bpy.context.object
+    o.data.font = font()
     o.data.body = body
     o.data.size = size * S
     o.data.resolution_u = 2
