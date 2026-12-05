@@ -3,6 +3,9 @@ const dict: Record<string, string> = {
   "Taller y sensores": "Taller, sensorkuna",
   "Manos a la obra": "Makiwan ruraspa",
   "Proyectos de la sierra": "Sallqapa proyectonkuna",
+  "Primeros proyectos": "Ñawpaq proyectokuna",
+  "Proyectos con Arduino": "Arduinowan proyectokuna",
+  "Más proyectos": "Aswan proyectokuna",
   Protoboard: "Protoboard",
   "Tablero para armar circuitos sin soldar. Por dentro, sus agujeros están unidos en grupos.":
     "Mana soldaspa circuitokunata huñunapaq tabla. Ukunpim uchkunkuna huñu-huñulla tinkisqa kachkan.",
