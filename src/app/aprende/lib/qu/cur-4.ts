@@ -262,7 +262,6 @@ const dict: Record<string, string> = {
     "Sensorqa chawpi voltajetam qun, chaytaqa analogica yaykunakunallam tupun.",
 
   // ── Módulo: Nivel intermedio ────────────────────────────────────
-  "Nivel intermedio": "Chawpi nivel",
 
   // Regula con PWM
   "Regula con PWM": "PWM-wan kamachiy",

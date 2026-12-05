@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Semi_Condensed, JetBrains_Mono } from "next/font/google";
+import {
+  Barlow,
+  Barlow_Semi_Condensed,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./aprende.css";
 import { LangProvider } from "./lib/i18n";
 
@@ -27,14 +31,16 @@ export const metadata: Metadata = {
     template: "%s · Aprende electrónica",
   },
   description:
-    "Curso interactivo de electrónica: de la placa madre de una computadora a los fundamentos de electricidad y las simulaciones con Arduino.",
+    "Curso interactivo de electrónica para niñas, niños y adolescentes, en español y quechua: de las piezas y la electricidad básica a Arduino y proyectos para la vida en la sierra.",
   // Sección en construcción: no indexar hasta que esté lista para publicarse.
   robots: { index: false, follow: false },
 };
 
 export default function AprendeLayout({ children }: LayoutProps<"/aprende">) {
   return (
-    <div className={`ap-root ${display.variable} ${body.variable} ${mono.variable}`}>
+    <div
+      className={`ap-root ${display.variable} ${body.variable} ${mono.variable}`}
+    >
       <LangProvider>{children}</LangProvider>
     </div>
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ComponentType, ReactNode, useEffect, useRef, useState } from "react";
 import { parts } from "../lib/board";
 import { MODEL_GROUPS, getModel, modelThumb, models } from "../lib/models";
-import { Challenge, HighlightIcon, Widget, getLesson, getNextLesson, lessonNumberLabel, lessons, modules } from "../lib/curriculum";
+import { Challenge, HighlightIcon, Widget, getLesson, getNextLesson, lessonNumberLabel, lessons, levels, modules, readyLessons } from "../lib/curriculum";
 import { useLang } from "../lib/i18n";
 import { useClock, useProgress } from "../lib/progress";
 import {
@@ -51,6 +51,7 @@ import TransistorSimulator from "./transistor-simulator";
 import UnoExplorer from "./uno-explorer";
 import type { SimProps } from "./sim-kit";
 import Assembly from "./assembly";
+import LangSwitch from "./lang-switch";
 import { assemblyScenes } from "../lib/assembly";
 
 type Sheet = "lessons" | "parts" | "settings" | null;
@@ -66,20 +67,6 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "piezas", label: "Piezas" },
   { id: "comprueba", label: "Comprueba" },
 ];
-
-/** Interruptor de idioma: apagado = español, encendido = quechua. */
-function LangSwitch({ className = "" }: { className?: string }) {
-  const { lang, setLang } = useLang();
-  const on = lang === "qu";
-  return (
-    <button type="button" role="switch" aria-checked={on} className={`ap-lang${on ? " is-on" : ""} ${className}`} onClick={() => setLang(on ? "es" : "qu")}>
-      <span className="ap-lang-label">Quechua</span>
-      <span className="ap-lang-track" aria-hidden>
-        <span className="ap-lang-thumb" />
-      </span>
-    </button>
-  );
-}
 
 const highlightIcons: Record<HighlightIcon, ReactNode> = {
   chip: <ChipIcon />,
@@ -107,7 +94,7 @@ function Clock() {
 function ProgressCard({ moduleTitle }: { moduleTitle: string }) {
   const { completed } = useProgress();
   const { t } = useLang();
-  const done = lessons.filter((lesson) => completed.includes(lesson.slug)).length;
+  const done = readyLessons.filter((lesson) => completed.includes(lesson.slug)).length;
 
   return (
     <div className="ap-progress-card">
@@ -119,14 +106,14 @@ function ProgressCard({ moduleTitle }: { moduleTitle: string }) {
             className="ap-progress-track"
             role="progressbar"
             aria-valuemin={0}
-            aria-valuemax={lessons.length}
+            aria-valuemax={readyLessons.length}
             aria-valuenow={done}
             aria-label={t("Lecciones completadas")}
           >
-            <div className="ap-progress-fill" style={{ width: `max(12px, ${(done / lessons.length) * 100}%)` }} />
+            <div className="ap-progress-fill" style={{ width: `max(12px, ${(done / readyLessons.length) * 100}%)` }} />
           </div>
           <span className="ap-progress-count">
-            {done}/{lessons.length}
+            {done}/{readyLessons.length}
           </span>
         </div>
       </div>
@@ -141,6 +128,9 @@ function LessonList({ current, onNavigate }: { current: string; onNavigate?: () 
     <div className="ap-lesson-groups">
       {loc(modules).map((module, moduleIndex) => (
         <div key={module.id}>
+          {modules[moduleIndex - 1]?.level !== module.level && (
+            <p className={`ap-group-level is-${module.level}`}>{t("Nivel {nombre}", { nombre: loc(levels).find((level) => level.id === module.level)!.title })}</p>
+          )}
           <p className="ap-group-title">
             <span>{t("Módulo {n}", { n: moduleIndex + 1 })}</span> {module.title}
           </p>
@@ -272,7 +262,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const { t, loc } = useLang();
   const lesson = loc(getLesson(slug)!);
   const next = loc(getNextLesson(slug));
-  const allLessons = loc(lessons);
+  const allLessons = loc(readyLessons);
   const boardParts = loc(parts);
   const [selected, setSelected] = useState<string | null>(initialPart);
   const [sheet, setSheet] = useState<Sheet>(null);
@@ -288,7 +278,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const stripRef = useRef<HTMLDivElement>(null);
   const { completed, reset } = useProgress();
 
-  const doneCount = lessons.filter((item) => completed.includes(item.slug)).length;
+  const doneCount = readyLessons.filter((item) => completed.includes(item.slug)).length;
   const isBoard = lesson.widget === "board" || lesson.widget === "energy";
   const challenges = lesson.challenges ?? [];
   const challenge = challenges[challengeIndex];
@@ -304,7 +294,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const toggleSheet = (value: Exclude<Sheet, null>) => setSheet(sheet === value ? null : value);
 
   const navItems: { key: string; label: string; icon: ReactNode; active: boolean; href?: string; onClick?: () => void }[] = [
-    { key: "home", label: t("Inicio"), icon: <HomeIcon />, active: !sheet && slug === lessons[0].slug, href: "/aprende" },
+    { key: "home", label: t("Inicio"), icon: <HomeIcon />, active: false, href: "/aprende" },
     { key: "lessons", label: t("Lecciones"), icon: <BookIcon />, active: sheet === "lessons", onClick: () => toggleSheet("lessons") },
     { key: "parts", label: t("Piezas"), icon: <ChipIcon />, active: sheet === "parts", onClick: () => toggleSheet("parts") },
     { key: "sim", label: t("Simular"), icon: <PlayIcon />, active: !sheet && slug === SIMULATOR_SLUG, href: `/aprende/leccion/${SIMULATOR_SLUG}` },
@@ -648,7 +638,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       {viewerModel && <PartViewer model={viewerModel} onClose={() => setViewerId(null)} />}
 
       {sheet === "lessons" && (
-        <SheetFrame title={t("Lecciones")} meta={t("{n}/{total} hechas", { n: doneCount, total: lessons.length })} onClose={close}>
+        <SheetFrame title={t("Lecciones")} meta={t("{n}/{total} hechas", { n: doneCount, total: readyLessons.length })} onClose={close}>
           <LessonList current={slug} onNavigate={close} />
         </SheetFrame>
       )}
@@ -699,7 +689,7 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                       {content}
                     </button>
                   ) : (
-                    <Link href={`/aprende?pieza=${part.id}`} className="ap-lesson-row" onClick={close}>
+                    <Link href={`/aprende/placa?pieza=${part.id}`} className="ap-lesson-row" onClick={close}>
                       {content}
                     </Link>
                   )}

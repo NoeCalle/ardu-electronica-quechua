@@ -76,3 +76,12 @@ hablante de quechua ayacuchano antes de publicarse.
 | valor | chanin, valor |
 | peatón | chakipi puriq |
 | parpadear | chipipichiy |
+| nivel básico / intermedio / avanzado | qallariq / chawpi / ñawpariq nivel |
+| proyecto | proyecto |
+| sierra | sallqa |
+| chacra / regar / sembrar | chakra / parquy / tarpuy |
+| helada / lluvia / frío | qasa / para / chiri |
+| planta / tierra, suelo / agua | yura / allpa / yaku |
+| animales (de crianza) / corral | uywakuna / kancha |
+| gallina / cuy / huevo / pollito / zorro | wallpa / quwi / runtu / chiwchi / atuq |
+| amanecer / anochecer | achikyay / tutayay |

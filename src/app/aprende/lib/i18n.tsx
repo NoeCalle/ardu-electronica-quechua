@@ -69,6 +69,10 @@ const SKIP = new Set([
   "group",
   "base",
   "finished",
+  "level",
+  "theme",
+  "lesson",
+  "status",
 ]);
 const cache = new WeakMap<object, unknown>();
 

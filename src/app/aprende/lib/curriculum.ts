@@ -50,7 +50,14 @@ export type Thumb =
   | "pwm"
   | "traffic";
 
-export type HighlightIcon = "chip" | "bolt" | "book" | "flame" | "resistor" | "led" | "trace";
+export type HighlightIcon =
+  | "chip"
+  | "bolt"
+  | "book"
+  | "flame"
+  | "resistor"
+  | "led"
+  | "trace";
 
 export type Challenge =
   | { prompt: string; kind: "part"; target: string }
@@ -78,8 +85,43 @@ export type Lesson = {
   quiz?: QuizQuestion[];
 };
 
+export type LevelId = "basico" | "intermedio" | "avanzado";
+
+export type Level = {
+  id: LevelId;
+  title: string;
+  tagline: string;
+  description: string;
+};
+
+// Los tres niveles del curso. Cada módulo pertenece a uno.
+export const levels: Level[] = [
+  {
+    id: "basico",
+    title: "Básico",
+    tagline: "Descubre cómo funciona",
+    description:
+      "Sin programar todavía: conoce las piezas, entiende la electricidad y arma tus primeros circuitos.",
+  },
+  {
+    id: "intermedio",
+    title: "Intermedio",
+    tagline: "Dale órdenes a un chip",
+    description:
+      "Del mundo digital a tu primer programa: enciende luces, lee botones y sensores con un Arduino.",
+  },
+  {
+    id: "avanzado",
+    title: "Avanzado",
+    tagline: "Construye cosas que ayudan",
+    description:
+      "Sensores, motores y energía para proyectos de verdad: cuidar plantas, animales y tu casa.",
+  },
+];
+
 export type Module = {
   id: string;
+  level: LevelId;
   title: string;
   lessons: Lesson[];
 };
@@ -87,6 +129,7 @@ export type Module = {
 export const modules: Module[] = [
   {
     id: "placa",
+    level: "basico",
     title: "La placa por dentro",
     lessons: [
       {
@@ -95,15 +138,35 @@ export const modules: Module[] = [
         assembly: "placa",
         thumb: "board",
         highlights: [
-          { icon: "chip", text: "12 piezas para explorar, del procesador a la pila CMOS" },
+          {
+            icon: "chip",
+            text: "12 piezas para explorar, del procesador a la pila CMOS",
+          },
           { icon: "trace", text: "Pistas de cobre: las calles que unen todo" },
           { icon: "book", text: "3 preguntas para comprobar lo aprendido" },
         ],
         challenges: [
-          { kind: "part", target: "cmos", prompt: "Toca la pieza que guarda la hora cuando la computadora está apagada." },
-          { kind: "part", target: "ram", prompt: "Encuentra la memoria que se borra al apagar." },
-          { kind: "part", target: "atx", prompt: "¿Por dónde entra la energía de la fuente de poder?" },
-          { kind: "part", target: "pcie", prompt: "¿Dónde conectarías una tarjeta de video?" },
+          {
+            kind: "part",
+            target: "cmos",
+            prompt:
+              "Toca la pieza que guarda la hora cuando la computadora está apagada.",
+          },
+          {
+            kind: "part",
+            target: "ram",
+            prompt: "Encuentra la memoria que se borra al apagar.",
+          },
+          {
+            kind: "part",
+            target: "atx",
+            prompt: "¿Por dónde entra la energía de la fuente de poder?",
+          },
+          {
+            kind: "part",
+            target: "pcie",
+            prompt: "¿Dónde conectarías una tarjeta de video?",
+          },
         ],
         title: "Conoce la placa madre",
         subtitle: "El mapa de una computadora",
@@ -149,8 +212,13 @@ export const modules: Module[] = [
               "Las pistas son líneas de cobre impresas en la placa que llevan energía y señales.",
           },
           {
-            question: "¿Qué pasa con los datos de la RAM al apagar la computadora?",
-            options: ["Se guardan para siempre", "Se borran", "Pasan a la pila CMOS"],
+            question:
+              "¿Qué pasa con los datos de la RAM al apagar la computadora?",
+            options: [
+              "Se guardan para siempre",
+              "Se borran",
+              "Pasan a la pila CMOS",
+            ],
             answer: 1,
             explanation:
               "La RAM es memoria volátil: necesita energía para mantener los datos. Por eso guardamos los archivos en un disco.",
@@ -163,14 +231,32 @@ export const modules: Module[] = [
         assembly: "placa",
         thumb: "energy",
         highlights: [
-          { icon: "bolt", text: "12 V entran por el conector ATX y el de 8 pines" },
-          { icon: "chip", text: "Los VRM los bajan a ≈ 1,2 V para el procesador" },
+          {
+            icon: "bolt",
+            text: "12 V entran por el conector ATX y el de 8 pines",
+          },
+          {
+            icon: "chip",
+            text: "Los VRM los bajan a ≈ 1,2 V para el procesador",
+          },
           { icon: "flame", text: "Convertir energía siempre genera calor" },
         ],
         challenges: [
-          { kind: "part", target: "eps", prompt: "Encuentra el conector que alimenta solo al procesador." },
-          { kind: "part", target: "vrm", prompt: "Toca las piezas que bajan el voltaje para la CPU." },
-          { kind: "part", target: "cpu", prompt: "¿Qué pieza trabaja con apenas ≈ 1,2 V?" },
+          {
+            kind: "part",
+            target: "eps",
+            prompt: "Encuentra el conector que alimenta solo al procesador.",
+          },
+          {
+            kind: "part",
+            target: "vrm",
+            prompt: "Toca las piezas que bajan el voltaje para la CPU.",
+          },
+          {
+            kind: "part",
+            target: "cpu",
+            prompt: "¿Qué pieza trabaja con apenas ≈ 1,2 V?",
+          },
         ],
         title: "El camino de la energía",
         subtitle: "De la fuente al procesador",
@@ -230,6 +316,7 @@ export const modules: Module[] = [
   },
   {
     id: "electricidad",
+    level: "basico",
     title: "Electricidad básica",
     lessons: [
       {
@@ -238,19 +325,55 @@ export const modules: Module[] = [
         thumb: "ohm",
         highlights: [
           { icon: "bolt", text: "V = I × R: la ley de Ohm en una línea" },
-          { icon: "resistor", text: "La resistencia limita cuánta corriente pasa" },
+          {
+            icon: "resistor",
+            text: "La resistencia limita cuánta corriente pasa",
+          },
           { icon: "led", text: "Un LED común aguanta unos 20 mA" },
         ],
         challenges: [
-          { kind: "current", min: 15, max: 20, prompt: "Haz que pasen entre 15 y 20 mA: brillo máximo sin forzar el LED." },
-          { kind: "burn", prompt: "Ahora quema el LED. En la simulación no cuesta nada." },
-          { kind: "current", min: 0, max: 0, prompt: "Deja el LED apagado bajando el voltaje por debajo de 2 V." },
+          {
+            kind: "current",
+            min: 15,
+            max: 20,
+            prompt:
+              "Haz que pasen entre 15 y 20 mA: brillo máximo sin forzar el LED.",
+          },
+          {
+            kind: "burn",
+            prompt: "Ahora quema el LED. En la simulación no cuesta nada.",
+          },
+          {
+            kind: "current",
+            min: 0,
+            max: 0,
+            prompt: "Deja el LED apagado bajando el voltaje por debajo de 2 V.",
+          },
         ],
         circuitParts: [
-          { model: "bateria-9v", name: "Batería", summary: "Da el empuje: el voltaje. En el simulador va de 0 a 12 V." },
-          { model: "resistencia", name: "Resistencia", summary: "Frena la corriente. Usamos valores comerciales de 47 Ω a 2,2 kΩ." },
-          { model: "led", name: "LED", summary: "Un diodo que emite luz. Necesita ≈ 2 V para encender y aguanta ≈ 20 mA." },
-          { name: "Cables", summary: "Cierran el circuito: si el camino se corta, no pasa corriente." },
+          {
+            model: "bateria-9v",
+            name: "Batería",
+            summary:
+              "Da el empuje: el voltaje. En el simulador va de 0 a 12 V.",
+          },
+          {
+            model: "resistencia",
+            name: "Resistencia",
+            summary:
+              "Frena la corriente. Usamos valores comerciales de 47 Ω a 2,2 kΩ.",
+          },
+          {
+            model: "led",
+            name: "LED",
+            summary:
+              "Un diodo que emite luz. Necesita ≈ 2 V para encender y aguanta ≈ 20 mA.",
+          },
+          {
+            name: "Cables",
+            summary:
+              "Cierran el circuito: si el camino se corta, no pasa corriente.",
+          },
         ],
         title: "Voltaje, corriente y resistencia",
         subtitle: "La ley de Ohm",
@@ -278,16 +401,19 @@ export const modules: Module[] = [
         ],
         quiz: [
           {
-            question: "Si subes la resistencia y el voltaje queda igual, la corriente…",
+            question:
+              "Si subes la resistencia y el voltaje queda igual, la corriente…",
             options: ["Sube", "Baja", "No cambia"],
             answer: 1,
             explanation: "I = V ÷ R: si R crece, I se hace más pequeña.",
           },
           {
-            question: "Con 5 V, un LED (2 V) y una resistencia de 150 Ω, ¿cuánta corriente pasa?",
+            question:
+              "Con 5 V, un LED (2 V) y una resistencia de 150 Ω, ¿cuánta corriente pasa?",
             options: ["Unos 20 mA", "Unos 33 mA", "Unos 2 mA"],
             answer: 0,
-            explanation: "(5 − 2) ÷ 150 = 0,020 A, es decir 20 mA: justo el límite del LED.",
+            explanation:
+              "(5 − 2) ÷ 150 = 0,020 A, es decir 20 mA: justo el límite del LED.",
           },
           {
             question: "¿Para qué sirve la resistencia junto al LED?",
@@ -312,22 +438,62 @@ export const modules: Module[] = [
         intro:
           "Hay dos maneras básicas de conectar piezas: una detrás de otra (en serie) o cada una en su propio camino (en paralelo). Con dos focos y una batería de 9 V vas a ver por qué las luces de tu casa no se apagan todas cuando se quema una.",
         widget: "series",
-        widgetHint: "Cambia entre serie y paralelo, mueve la resistencia de cada foco y prueba a quitar uno.",
+        widgetHint:
+          "Cambia entre serie y paralelo, mueve la resistencia de cada foco y prueba a quitar uno.",
         highlights: [
-          { icon: "trace", text: "En serie hay un solo camino: la corriente es la misma" },
-          { icon: "bolt", text: "En paralelo cada rama recibe el voltaje completo" },
-          { icon: "resistor", text: "En serie las resistencias se suman; en paralelo, el total baja" },
+          {
+            icon: "trace",
+            text: "En serie hay un solo camino: la corriente es la misma",
+          },
+          {
+            icon: "bolt",
+            text: "En paralelo cada rama recibe el voltaje completo",
+          },
+          {
+            icon: "resistor",
+            text: "En serie las resistencias se suman; en paralelo, el total baja",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "parallel", prompt: "Conecta los dos focos en paralelo." },
-          { kind: "flag", flag: "parallel-open", prompt: "En paralelo, quita el foco 2. ¿El foco 1 sigue encendido?" },
-          { kind: "flag", flag: "series-open", prompt: "Ahora pasa a serie con el foco 2 quitado y mira qué le pasa al foco 1." },
-          { kind: "flag", flag: "series-r1-brighter", prompt: "En serie y con los dos focos puestos, haz que el foco 1 brille más que el foco 2." },
+          {
+            kind: "flag",
+            flag: "parallel",
+            prompt: "Conecta los dos focos en paralelo.",
+          },
+          {
+            kind: "flag",
+            flag: "parallel-open",
+            prompt: "En paralelo, quita el foco 2. ¿El foco 1 sigue encendido?",
+          },
+          {
+            kind: "flag",
+            flag: "series-open",
+            prompt:
+              "Ahora pasa a serie con el foco 2 quitado y mira qué le pasa al foco 1.",
+          },
+          {
+            kind: "flag",
+            flag: "series-r1-brighter",
+            prompt:
+              "En serie y con los dos focos puestos, haz que el foco 1 brille más que el foco 2.",
+          },
         ],
         circuitParts: [
-          { model: "bateria-9v", name: "Batería de 9 V", summary: "Mantiene el mismo voltaje en los dos tipos de conexión." },
-          { name: "Foco 1 y foco 2", summary: "Cada foco se comporta como una resistencia: mientras más potencia recibe, más brilla." },
-          { name: "Rama", summary: "Cada camino separado por donde puede ir la corriente. En serie hay una sola; en paralelo, una por foco." },
+          {
+            model: "bateria-9v",
+            name: "Batería de 9 V",
+            summary: "Mantiene el mismo voltaje en los dos tipos de conexión.",
+          },
+          {
+            name: "Foco 1 y foco 2",
+            summary:
+              "Cada foco se comporta como una resistencia: mientras más potencia recibe, más brilla.",
+          },
+          {
+            name: "Rama",
+            summary:
+              "Cada camino separado por donde puede ir la corriente. En serie hay una sola; en paralelo, una por foco.",
+          },
         ],
         sections: [
           {
@@ -357,19 +523,26 @@ export const modules: Module[] = [
             question: "En un circuito en serie, si quitas un foco, el otro…",
             options: ["Brilla más", "Se apaga", "Sigue igual"],
             answer: 1,
-            explanation: "En serie hay un solo camino. Si se corta en cualquier punto, deja de pasar corriente por todo el circuito.",
+            explanation:
+              "En serie hay un solo camino. Si se corta en cualquier punto, deja de pasar corriente por todo el circuito.",
           },
           {
             question: "Dos resistencias de 100 Ω en serie equivalen a…",
             options: ["50 Ω", "100 Ω", "200 Ω"],
             answer: 2,
-            explanation: "En serie las resistencias se suman: 100 Ω + 100 Ω = 200 Ω. En paralelo, esas mismas dos darían 50 Ω.",
+            explanation:
+              "En serie las resistencias se suman: 100 Ω + 100 Ω = 200 Ω. En paralelo, esas mismas dos darían 50 Ω.",
           },
           {
             question: "En paralelo, cada foco recibe…",
-            options: ["El voltaje completo de la batería", "La mitad del voltaje", "Un voltaje distinto según su resistencia"],
+            options: [
+              "El voltaje completo de la batería",
+              "La mitad del voltaje",
+              "Un voltaje distinto según su resistencia",
+            ],
             answer: 0,
-            explanation: "Cada rama va conectada directamente a la batería, así que todas reciben el mismo voltaje.",
+            explanation:
+              "Cada rama va conectada directamente a la batería, así que todas reciben el mismo voltaje.",
           },
         ],
       },
@@ -383,21 +556,57 @@ export const modules: Module[] = [
         intro:
           "Toda pieza por la que pasa corriente convierte parte de la energía en calor. La potencia nos dice cuánta. Aquí vas a calentar una resistencia, y hasta quemarla, sin ningún riesgo.",
         widget: "power",
-        widgetHint: "Sube el voltaje o baja los ohmios y mira cómo cambia el color. Luego prueba con una resistencia más grande.",
+        widgetHint:
+          "Sube el voltaje o baja los ohmios y mira cómo cambia el color. Luego prueba con una resistencia más grande.",
         highlights: [
-          { icon: "bolt", text: "P = V × I: la potencia se mide en vatios (W)" },
-          { icon: "flame", text: "En una resistencia, toda la potencia se vuelve calor" },
-          { icon: "resistor", text: "Cada pieza tiene una potencia máxima que aguanta" },
+          {
+            icon: "bolt",
+            text: "P = V × I: la potencia se mide en vatios (W)",
+          },
+          {
+            icon: "flame",
+            text: "En una resistencia, toda la potencia se vuelve calor",
+          },
+          {
+            icon: "resistor",
+            text: "Cada pieza tiene una potencia máxima que aguanta",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "warm", prompt: "Haz que la resistencia disipe entre 0,1 y 0,25 W." },
-          { kind: "flag", flag: "overload", prompt: "Ahora sobrecárgala: pásate de su potencia máxima." },
-          { kind: "flag", flag: "big-safe", prompt: "Disipa más de 0,5 W sin sobrecargarla. Vas a necesitar una resistencia más grande." },
+          {
+            kind: "flag",
+            flag: "warm",
+            prompt: "Haz que la resistencia disipe entre 0,1 y 0,25 W.",
+          },
+          {
+            kind: "flag",
+            flag: "overload",
+            prompt: "Ahora sobrecárgala: pásate de su potencia máxima.",
+          },
+          {
+            kind: "flag",
+            flag: "big-safe",
+            prompt:
+              "Disipa más de 0,5 W sin sobrecargarla. Vas a necesitar una resistencia más grande.",
+          },
         ],
         circuitParts: [
-          { name: "Batería", summary: "En el simulador va de 0 a 12 V. Más voltaje empuja más corriente." },
-          { model: "resistencia", name: "Resistencia", summary: "Convierte la energía eléctrica en calor. Su valor en ohmios decide cuánta corriente pasa." },
-          { name: "Potencia máxima", summary: "Lo que la resistencia puede disipar sin dañarse: 1/4 W, 1/2 W, 1 W o 2 W. A más potencia, más grande es." },
+          {
+            name: "Batería",
+            summary:
+              "En el simulador va de 0 a 12 V. Más voltaje empuja más corriente.",
+          },
+          {
+            model: "resistencia",
+            name: "Resistencia",
+            summary:
+              "Convierte la energía eléctrica en calor. Su valor en ohmios decide cuánta corriente pasa.",
+          },
+          {
+            name: "Potencia máxima",
+            summary:
+              "Lo que la resistencia puede disipar sin dañarse: 1/4 W, 1/2 W, 1 W o 2 W. A más potencia, más grande es.",
+          },
         ],
         sections: [
           {
@@ -427,19 +636,23 @@ export const modules: Module[] = [
             question: "¿Cómo se calcula la potencia?",
             options: ["P = V × I", "P = V ÷ I", "P = V + I"],
             answer: 0,
-            explanation: "La potencia es el voltaje multiplicado por la corriente. V ÷ I es la resistencia.",
+            explanation:
+              "La potencia es el voltaje multiplicado por la corriente. V ÷ I es la resistencia.",
           },
           {
-            question: "Una pieza trabaja con 5 V y por ella pasan 0,5 A. ¿Cuánta potencia usa?",
+            question:
+              "Una pieza trabaja con 5 V y por ella pasan 0,5 A. ¿Cuánta potencia usa?",
             options: ["2,5 W", "10 W", "5,5 W"],
             answer: 0,
             explanation: "5 V × 0,5 A = 2,5 W.",
           },
           {
-            question: "Si a la misma resistencia le duplicas el voltaje, la potencia…",
+            question:
+              "Si a la misma resistencia le duplicas el voltaje, la potencia…",
             options: ["Se duplica", "Se multiplica por cuatro", "No cambia"],
             answer: 1,
-            explanation: "Al duplicar el voltaje también se duplica la corriente, y 2 × 2 = 4.",
+            explanation:
+              "Al duplicar el voltaje también se duplica la corriente, y 2 × 2 = 4.",
           },
         ],
       },
@@ -447,6 +660,7 @@ export const modules: Module[] = [
   },
   {
     id: "componentes",
+    level: "basico",
     title: "Componentes",
     lessons: [
       {
@@ -459,21 +673,56 @@ export const modules: Module[] = [
         intro:
           "Las resistencias son tan pequeñas que no cabe un número impreso. Por eso llevan bandas de colores que dicen cuántos ohmios tienen. En esta lección aprendes a leerlas.",
         widget: "resistor",
-        widgetHint: "Elige una banda y cámbiale el color. Mira cómo cambia el valor de la resistencia.",
+        widgetHint:
+          "Elige una banda y cámbiale el color. Mira cómo cambia el valor de la resistencia.",
         highlights: [
-          { icon: "resistor", text: "Dos cifras, un multiplicador y una tolerancia" },
+          {
+            icon: "resistor",
+            text: "Dos cifras, un multiplicador y una tolerancia",
+          },
           { icon: "book", text: "Diez colores, del negro (0) al blanco (9)" },
-          { icon: "bolt", text: "Dorado significa ±5 %: el valor real varía un poco" },
+          {
+            icon: "bolt",
+            text: "Dorado significa ±5 %: el valor real varía un poco",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "r-220", prompt: "Arma una resistencia de 220 Ω: rojo, rojo, marrón.", hint: "Cambia los colores de las bandas." },
-          { kind: "flag", flag: "r-10000", prompt: "Ahora arma una de 10 kΩ (10 000 Ω).", hint: "Cambia los colores de las bandas." },
-          { kind: "flag", flag: "r-4700-1", prompt: "Arma una de 4,7 kΩ con tolerancia del 1 %.", hint: "Cambia los colores de las bandas." },
+          {
+            kind: "flag",
+            flag: "r-220",
+            prompt: "Arma una resistencia de 220 Ω: rojo, rojo, marrón.",
+            hint: "Cambia los colores de las bandas.",
+          },
+          {
+            kind: "flag",
+            flag: "r-10000",
+            prompt: "Ahora arma una de 10 kΩ (10 000 Ω).",
+            hint: "Cambia los colores de las bandas.",
+          },
+          {
+            kind: "flag",
+            flag: "r-4700-1",
+            prompt: "Arma una de 4,7 kΩ con tolerancia del 1 %.",
+            hint: "Cambia los colores de las bandas.",
+          },
         ],
         circuitParts: [
-          { model: "resistencia", name: "Bandas 1 y 2", summary: "Las dos primeras cifras del valor. Rojo y rojo son 2 y 2: veintidós." },
-          { name: "Banda 3: multiplicador", summary: "Cuántos ceros se agregan. Marrón agrega uno: 22 pasa a ser 220 Ω." },
-          { name: "Banda 4: tolerancia", summary: "Cuánto puede alejarse el valor real del marcado. Va separada de las otras tres." },
+          {
+            model: "resistencia",
+            name: "Bandas 1 y 2",
+            summary:
+              "Las dos primeras cifras del valor. Rojo y rojo son 2 y 2: veintidós.",
+          },
+          {
+            name: "Banda 3: multiplicador",
+            summary:
+              "Cuántos ceros se agregan. Marrón agrega uno: 22 pasa a ser 220 Ω.",
+          },
+          {
+            name: "Banda 4: tolerancia",
+            summary:
+              "Cuánto puede alejarse el valor real del marcado. Va separada de las otras tres.",
+          },
         ],
         sections: [
           {
@@ -502,19 +751,30 @@ export const modules: Module[] = [
             question: "¿Qué valor tiene una resistencia marrón, negro, rojo?",
             options: ["102 Ω", "1000 Ω (1 kΩ)", "100 Ω"],
             answer: 1,
-            explanation: "Marrón es 1, negro es 0 y rojo agrega dos ceros: 1000 Ω.",
+            explanation:
+              "Marrón es 1, negro es 0 y rojo agrega dos ceros: 1000 Ω.",
           },
           {
             question: "¿Qué indica la banda dorada?",
-            options: ["Que la resistencia es de oro", "Una tolerancia de ±5 %", "Que soporta más potencia"],
+            options: [
+              "Que la resistencia es de oro",
+              "Una tolerancia de ±5 %",
+              "Que soporta más potencia",
+            ],
             answer: 1,
-            explanation: "La última banda es la tolerancia. Dorado significa que el valor real puede variar hasta un 5 %.",
+            explanation:
+              "La última banda es la tolerancia. Dorado significa que el valor real puede variar hasta un 5 %.",
           },
           {
             question: "¿Qué colores tiene una resistencia de 470 Ω?",
-            options: ["Amarillo, violeta, marrón", "Amarillo, violeta, negro", "Verde, azul, marrón"],
+            options: [
+              "Amarillo, violeta, marrón",
+              "Amarillo, violeta, negro",
+              "Verde, azul, marrón",
+            ],
             answer: 0,
-            explanation: "Amarillo es 4, violeta es 7 y marrón agrega un cero: 470 Ω.",
+            explanation:
+              "Amarillo es 4, violeta es 7 y marrón agrega un cero: 470 Ω.",
           },
         ],
       },
@@ -528,21 +788,57 @@ export const modules: Module[] = [
         intro:
           "Un condensador guarda un poco de energía eléctrica y la devuelve cuando hace falta. Aquí vas a cargar y descargar uno, y a ver por qué no lo hace de golpe.",
         widget: "capacitor",
-        widgetHint: "Pulsa Cargar y mira la curva. Luego cambia la resistencia o el condensador y repite.",
+        widgetHint:
+          "Pulsa Cargar y mira la curva. Luego cambia la resistencia o el condensador y repite.",
         highlights: [
-          { icon: "bolt", text: "Se carga rápido al inicio y cada vez más lento" },
-          { icon: "resistor", text: "τ = R × C: el tiempo que tarda en llegar al 63 %" },
-          { icon: "chip", text: "En la placa madre, suavizan el voltaje del procesador" },
+          {
+            icon: "bolt",
+            text: "Se carga rápido al inicio y cada vez más lento",
+          },
+          {
+            icon: "resistor",
+            text: "τ = R × C: el tiempo que tarda en llegar al 63 %",
+          },
+          {
+            icon: "chip",
+            text: "En la placa madre, suavizan el voltaje del procesador",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "charged", prompt: "Carga el condensador hasta que llegue a 9 V." },
-          { kind: "flag", flag: "discharged", prompt: "Ahora descárgalo por completo." },
-          { kind: "flag", flag: "tau-1", prompt: "Combina resistencia y condensador para que τ sea exactamente 1 segundo." },
+          {
+            kind: "flag",
+            flag: "charged",
+            prompt: "Carga el condensador hasta que llegue a 9 V.",
+          },
+          {
+            kind: "flag",
+            flag: "discharged",
+            prompt: "Ahora descárgalo por completo.",
+          },
+          {
+            kind: "flag",
+            flag: "tau-1",
+            prompt:
+              "Combina resistencia y condensador para que τ sea exactamente 1 segundo.",
+          },
         ],
         circuitParts: [
-          { model: "condensador", name: "Condensador", summary: "Dos placas de metal separadas por un aislante. Su capacidad se mide en faradios (F); lo normal son microfaradios (µF)." },
-          { name: "Resistencia", summary: "Limita la corriente de carga. Mientras más grande, más lento se llena el condensador." },
-          { name: "Interruptor", summary: "En Cargar conecta la batería. En Descargar la quita y deja que el condensador se vacíe por la resistencia." },
+          {
+            model: "condensador",
+            name: "Condensador",
+            summary:
+              "Dos placas de metal separadas por un aislante. Su capacidad se mide en faradios (F); lo normal son microfaradios (µF).",
+          },
+          {
+            name: "Resistencia",
+            summary:
+              "Limita la corriente de carga. Mientras más grande, más lento se llena el condensador.",
+          },
+          {
+            name: "Interruptor",
+            summary:
+              "En Cargar conecta la batería. En Descargar la quita y deja que el condensador se vacíe por la resistencia.",
+          },
         ],
         sections: [
           {
@@ -570,21 +866,28 @@ export const modules: Module[] = [
         quiz: [
           {
             question: "¿Qué hace un condensador?",
-            options: ["Guarda energía y la devuelve", "Frena la corriente", "Convierte corriente en luz"],
+            options: [
+              "Guarda energía y la devuelve",
+              "Frena la corriente",
+              "Convierte corriente en luz",
+            ],
             answer: 0,
-            explanation: "Almacena carga eléctrica entre sus placas y la entrega cuando el circuito la necesita.",
+            explanation:
+              "Almacena carga eléctrica entre sus placas y la entrega cuando el circuito la necesita.",
           },
           {
             question: "Si aumentas la resistencia, el condensador se carga…",
             options: ["Más rápido", "Más lento", "Igual"],
             answer: 1,
-            explanation: "τ = R × C. Más resistencia significa menos corriente y, por tanto, más tiempo.",
+            explanation:
+              "τ = R × C. Más resistencia significa menos corriente y, por tanto, más tiempo.",
           },
           {
             question: "Después de un tiempo τ, ¿cuánta carga tiene?",
             options: ["El 100 %", "Alrededor del 63 %", "El 10 %"],
             answer: 1,
-            explanation: "En una constante de tiempo llega al 63 %. Hacen falta unas cinco para considerarlo lleno.",
+            explanation:
+              "En una constante de tiempo llega al 63 %. Hacen falta unas cinco para considerarlo lleno.",
           },
         ],
       },
@@ -598,21 +901,54 @@ export const modules: Module[] = [
         intro:
           "Un diodo deja pasar la corriente en un solo sentido. Un LED es un diodo que, además, emite luz. Aquí vas a darle la vuelta a uno y a ver qué voltaje necesita cada color.",
         widget: "diode",
-        widgetHint: "Dale la vuelta al diodo, cambia de tipo y sube el voltaje para ver cuándo empieza a conducir.",
+        widgetHint:
+          "Dale la vuelta al diodo, cambia de tipo y sube el voltaje para ver cuándo empieza a conducir.",
         highlights: [
           { icon: "trace", text: "La corriente solo pasa de ánodo a cátodo" },
           { icon: "bolt", text: "Un diodo de silicio se queda con unos 0,7 V" },
-          { icon: "led", text: "Cada color de LED necesita un voltaje distinto" },
+          {
+            icon: "led",
+            text: "Cada color de LED necesita un voltaje distinto",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "reverse", prompt: "Dale la vuelta al diodo con al menos 3 V y comprueba que la corriente se corta." },
-          { kind: "flag", flag: "rojo-on", prompt: "Ponlo al derecho y enciende un LED rojo." },
-          { kind: "flag", flag: "azul-on", prompt: "Enciende un LED azul. Vas a necesitar más voltaje que con el rojo." },
+          {
+            kind: "flag",
+            flag: "reverse",
+            prompt:
+              "Dale la vuelta al diodo con al menos 3 V y comprueba que la corriente se corta.",
+          },
+          {
+            kind: "flag",
+            flag: "rojo-on",
+            prompt: "Ponlo al derecho y enciende un LED rojo.",
+          },
+          {
+            kind: "flag",
+            flag: "azul-on",
+            prompt:
+              "Enciende un LED azul. Vas a necesitar más voltaje que con el rojo.",
+          },
         ],
         circuitParts: [
-          { model: "diodo", name: "Diodo", summary: "Tiene dos patas: ánodo (+) y cátodo (−). En el símbolo, la flecha apunta hacia donde puede ir la corriente." },
-          { model: "led", name: "LED", summary: "Diodo que emite luz. La pata larga es el ánodo; el lado plano de la cápsula marca el cátodo." },
-          { model: "resistencia", name: "Resistencia de 330 Ω", summary: "Limita la corriente para que el diodo no se queme, como viste en la ley de Ohm." },
+          {
+            model: "diodo",
+            name: "Diodo",
+            summary:
+              "Tiene dos patas: ánodo (+) y cátodo (−). En el símbolo, la flecha apunta hacia donde puede ir la corriente.",
+          },
+          {
+            model: "led",
+            name: "LED",
+            summary:
+              "Diodo que emite luz. La pata larga es el ánodo; el lado plano de la cápsula marca el cátodo.",
+          },
+          {
+            model: "resistencia",
+            name: "Resistencia de 330 Ω",
+            summary:
+              "Limita la corriente para que el diodo no se queme, como viste en la ley de Ohm.",
+          },
         ],
         sections: [
           {
@@ -640,21 +976,28 @@ export const modules: Module[] = [
         quiz: [
           {
             question: "¿Qué pasa si conectas un diodo al revés?",
-            options: ["Conduce el doble", "No deja pasar corriente", "Se convierte en resistencia"],
+            options: [
+              "Conduce el doble",
+              "No deja pasar corriente",
+              "Se convierte en resistencia",
+            ],
             answer: 1,
-            explanation: "El diodo solo conduce de ánodo a cátodo. En sentido contrario bloquea.",
+            explanation:
+              "El diodo solo conduce de ánodo a cátodo. En sentido contrario bloquea.",
           },
           {
             question: "¿Qué pata de un LED es el positivo (ánodo)?",
             options: ["La más larga", "La más corta", "Cualquiera"],
             answer: 0,
-            explanation: "La pata larga es el ánodo. El cátodo es la corta y coincide con el lado plano de la cápsula.",
+            explanation:
+              "La pata larga es el ánodo. El cátodo es la corta y coincide con el lado plano de la cápsula.",
           },
           {
             question: "Con 2,5 V, ¿qué LED puede encender?",
             options: ["El azul (3 V)", "El rojo (1,8 V)", "Ninguno"],
             answer: 1,
-            explanation: "El rojo necesita unos 1,8 V, así que 2,5 V alcanzan. El azul necesita unos 3 V.",
+            explanation:
+              "El rojo necesita unos 1,8 V, así que 2,5 V alcanzan. El azul necesita unos 3 V.",
           },
         ],
       },
@@ -668,22 +1011,57 @@ export const modules: Module[] = [
         intro:
           "Un transistor es un interruptor que se acciona con electricidad en lugar de con el dedo. Con una señal pequeña controla una corriente grande. Es la pieza con la que se construyen todos los chips.",
         widget: "transistor",
-        widgetHint: "Sube la señal de control poco a poco y mira cuánta corriente llega al foco.",
+        widgetHint:
+          "Sube la señal de control poco a poco y mira cuánta corriente llega al foco.",
         highlights: [
           { icon: "chip", text: "Tres patas: base, colector y emisor" },
           { icon: "bolt", text: "Una corriente pequeña controla una grande" },
-          { icon: "led", text: "Un procesador tiene miles de millones de transistores" },
+          {
+            icon: "led",
+            text: "Un procesador tiene miles de millones de transistores",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "saturated", prompt: "Sube la señal hasta encender el foco al máximo." },
-          { kind: "flag", flag: "half", prompt: "Déjalo a medias: entre 80 y 120 mA por el foco." },
-          { kind: "flag", flag: "cutoff-with-signal", prompt: "Encuentra una señal mayor que cero que todavía no encienda el foco." },
+          {
+            kind: "flag",
+            flag: "saturated",
+            prompt: "Sube la señal hasta encender el foco al máximo.",
+          },
+          {
+            kind: "flag",
+            flag: "half",
+            prompt: "Déjalo a medias: entre 80 y 120 mA por el foco.",
+          },
+          {
+            kind: "flag",
+            flag: "cutoff-with-signal",
+            prompt:
+              "Encuentra una señal mayor que cero que todavía no encienda el foco.",
+          },
         ],
         circuitParts: [
-          { model: "transistor", name: "Base (B)", summary: "La entrada de control. Necesita unos 0,7 V para empezar a abrir el transistor." },
-          { name: "Colector (C) y emisor (E)", summary: "El camino de la corriente grande. Se abre o se cierra según lo que diga la base." },
-          { name: "Resistencia de base", summary: "Limita la corriente que entra por la base, para proteger el transistor y la señal que lo controla." },
-          { model: "motor", name: "Foco", summary: "La carga: pide hasta 200 mA, diez veces más de lo que puede dar un pin de Arduino." },
+          {
+            model: "transistor",
+            name: "Base (B)",
+            summary:
+              "La entrada de control. Necesita unos 0,7 V para empezar a abrir el transistor.",
+          },
+          {
+            name: "Colector (C) y emisor (E)",
+            summary:
+              "El camino de la corriente grande. Se abre o se cierra según lo que diga la base.",
+          },
+          {
+            name: "Resistencia de base",
+            summary:
+              "Limita la corriente que entra por la base, para proteger el transistor y la señal que lo controla.",
+          },
+          {
+            model: "motor",
+            name: "Foco",
+            summary:
+              "La carga: pide hasta 200 mA, diez veces más de lo que puede dar un pin de Arduino.",
+          },
         ],
         sections: [
           {
@@ -712,23 +1090,31 @@ export const modules: Module[] = [
             question: "¿Qué pata controla al transistor?",
             options: ["El colector", "La base", "El emisor"],
             answer: 1,
-            explanation: "Una pequeña corriente en la base decide cuánta corriente pasa del colector al emisor.",
+            explanation:
+              "Una pequeña corriente en la base decide cuánta corriente pasa del colector al emisor.",
           },
           {
-            question: "¿Por qué se usa un transistor para mover un motor con Arduino?",
+            question:
+              "¿Por qué se usa un transistor para mover un motor con Arduino?",
             options: [
               "Porque el pin no puede dar tanta corriente",
               "Porque el motor necesita más resistencia",
               "Para que el motor gire al revés",
             ],
             answer: 0,
-            explanation: "El pin controla la base con muy poca corriente y el transistor maneja la corriente grande del motor.",
+            explanation:
+              "El pin controla la base con muy poca corriente y el transistor maneja la corriente grande del motor.",
           },
           {
             question: "Un transistor en saturación se comporta como…",
-            options: ["Un interruptor cerrado", "Un interruptor abierto", "Una batería"],
+            options: [
+              "Un interruptor cerrado",
+              "Un interruptor abierto",
+              "Una batería",
+            ],
             answer: 0,
-            explanation: "En saturación deja pasar toda la corriente que la carga pida, como un interruptor cerrado.",
+            explanation:
+              "En saturación deja pasar toda la corriente que la carga pida, como un interruptor cerrado.",
           },
         ],
       },
@@ -736,6 +1122,7 @@ export const modules: Module[] = [
   },
   {
     id: "digital",
+    level: "intermedio",
     title: "Lo digital",
     lessons: [
       {
@@ -748,22 +1135,59 @@ export const modules: Module[] = [
         intro:
           "Dentro de un chip no importa el voltaje exacto: solo si es bajo o alto, 0 o 1. Con muchos ceros y unos se escribe cualquier número, texto o imagen.",
         widget: "bits",
-        widgetHint: "Mueve el voltaje para ver cuándo se lee 0 o 1. Luego toca los bits para formar números.",
+        widgetHint:
+          "Mueve el voltaje para ver cuándo se lee 0 o 1. Luego toca los bits para formar números.",
         highlights: [
           { icon: "bolt", text: "Bajo es 0, alto es 1: solo dos estados" },
-          { icon: "chip", text: "Un bit es un 0 o un 1; ocho bits forman un byte" },
-          { icon: "book", text: "Con 4 bits se cuentan 16 valores: del 0 al 15" },
+          {
+            icon: "chip",
+            text: "Un bit es un 0 o un 1; ocho bits forman un byte",
+          },
+          {
+            icon: "book",
+            text: "Con 4 bits se cuentan 16 valores: del 0 al 15",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "high", prompt: "Sube el voltaje hasta que el chip lea un 1." },
-          { kind: "flag", flag: "undefined", prompt: "Ahora déjalo en la zona indefinida, donde no es ni 0 ni 1." },
-          { kind: "flag", flag: "n-5", prompt: "Escribe el número 5 con los cuatro bits.", hint: "Toca los bits para encenderlos." },
-          { kind: "flag", flag: "n-10", prompt: "Escribe el número 10.", hint: "Toca los bits para encenderlos." },
+          {
+            kind: "flag",
+            flag: "high",
+            prompt: "Sube el voltaje hasta que el chip lea un 1.",
+          },
+          {
+            kind: "flag",
+            flag: "undefined",
+            prompt:
+              "Ahora déjalo en la zona indefinida, donde no es ni 0 ni 1.",
+          },
+          {
+            kind: "flag",
+            flag: "n-5",
+            prompt: "Escribe el número 5 con los cuatro bits.",
+            hint: "Toca los bits para encenderlos.",
+          },
+          {
+            kind: "flag",
+            flag: "n-10",
+            prompt: "Escribe el número 10.",
+            hint: "Toca los bits para encenderlos.",
+          },
         ],
         circuitParts: [
-          { name: "Nivel bajo (0)", summary: "En un sistema de 5 V, cualquier voltaje por debajo de 1,5 V se lee como 0." },
-          { name: "Nivel alto (1)", summary: "Cualquier voltaje por encima de 3 V se lee como 1." },
-          { name: "Bit", summary: "La unidad mínima de información: un solo 0 o 1. Cada bit vale el doble que el de su derecha." },
+          {
+            name: "Nivel bajo (0)",
+            summary:
+              "En un sistema de 5 V, cualquier voltaje por debajo de 1,5 V se lee como 0.",
+          },
+          {
+            name: "Nivel alto (1)",
+            summary: "Cualquier voltaje por encima de 3 V se lee como 1.",
+          },
+          {
+            name: "Bit",
+            summary:
+              "La unidad mínima de información: un solo 0 o 1. Cada bit vale el doble que el de su derecha.",
+          },
         ],
         sections: [
           {
@@ -809,7 +1233,8 @@ export const modules: Module[] = [
               "Porque viajan más lento",
             ],
             answer: 1,
-            explanation: "Una pequeña variación no cambia la lectura: 4,6 V sigue siendo un 1.",
+            explanation:
+              "Una pequeña variación no cambia la lectura: 4,6 V sigue siendo un 1.",
           },
         ],
       },
@@ -823,23 +1248,58 @@ export const modules: Module[] = [
         intro:
           "Una compuerta lógica toma uno o dos bits y entrega otro, según una regla simple. Combinando millones de ellas, un chip puede sumar, comparar y decidir.",
         widget: "gates",
-        widgetHint: "Elige una compuerta y cambia las entradas A y B. La tabla muestra todas las combinaciones.",
+        widgetHint:
+          "Elige una compuerta y cambia las entradas A y B. La tabla muestra todas las combinaciones.",
         highlights: [
           { icon: "chip", text: "Y: las dos entradas deben ser 1" },
           { icon: "trace", text: "O: basta con que una sea 1" },
           { icon: "bolt", text: "NO: invierte la entrada" },
         ],
         challenges: [
-          { kind: "flag", flag: "and-on", prompt: "Con la compuerta Y, consigue un 1 en la salida." },
-          { kind: "flag", flag: "or-single", prompt: "Con la compuerta O, enciende la salida usando una sola entrada." },
-          { kind: "flag", flag: "not-on", prompt: "Con la compuerta NO, consigue un 1 en la salida." },
-          { kind: "flag", flag: "xor-both", prompt: "Con XOR, pon las dos entradas en 1 y mira qué pasa con la salida." },
+          {
+            kind: "flag",
+            flag: "and-on",
+            prompt: "Con la compuerta Y, consigue un 1 en la salida.",
+          },
+          {
+            kind: "flag",
+            flag: "or-single",
+            prompt:
+              "Con la compuerta O, enciende la salida usando una sola entrada.",
+          },
+          {
+            kind: "flag",
+            flag: "not-on",
+            prompt: "Con la compuerta NO, consigue un 1 en la salida.",
+          },
+          {
+            kind: "flag",
+            flag: "xor-both",
+            prompt:
+              "Con XOR, pon las dos entradas en 1 y mira qué pasa con la salida.",
+          },
         ],
         circuitParts: [
-          { model: "chip-logico", name: "Y (AND)", summary: "Salida 1 solo si todas las entradas son 1. Como dos interruptores en serie." },
-          { name: "O (OR)", summary: "Salida 1 si al menos una entrada es 1. Como dos interruptores en paralelo." },
-          { name: "NO (NOT)", summary: "Una sola entrada. La salida es siempre lo contrario." },
-          { name: "O exclusiva (XOR)", summary: "Salida 1 cuando las entradas son distintas. Es la base de los circuitos que suman." },
+          {
+            model: "chip-logico",
+            name: "Y (AND)",
+            summary:
+              "Salida 1 solo si todas las entradas son 1. Como dos interruptores en serie.",
+          },
+          {
+            name: "O (OR)",
+            summary:
+              "Salida 1 si al menos una entrada es 1. Como dos interruptores en paralelo.",
+          },
+          {
+            name: "NO (NOT)",
+            summary: "Una sola entrada. La salida es siempre lo contrario.",
+          },
+          {
+            name: "O exclusiva (XOR)",
+            summary:
+              "Salida 1 cuando las entradas son distintas. Es la base de los circuitos que suman.",
+          },
         ],
         sections: [
           {
@@ -867,15 +1327,21 @@ export const modules: Module[] = [
         quiz: [
           {
             question: "En una compuerta Y, la salida es 1 cuando…",
-            options: ["Alguna entrada es 1", "Todas las entradas son 1", "Ninguna entrada es 1"],
+            options: [
+              "Alguna entrada es 1",
+              "Todas las entradas son 1",
+              "Ninguna entrada es 1",
+            ],
             answer: 1,
-            explanation: "La Y necesita que las dos entradas sean 1 al mismo tiempo.",
+            explanation:
+              "La Y necesita que las dos entradas sean 1 al mismo tiempo.",
           },
           {
             question: "Si a una compuerta NO le entra un 1, sale…",
             options: ["1", "0", "Depende"],
             answer: 1,
-            explanation: "La NO siempre invierte: 1 se vuelve 0 y 0 se vuelve 1.",
+            explanation:
+              "La NO siempre invierte: 1 se vuelve 0 y 0 se vuelve 1.",
           },
           {
             question: "¿Qué diferencia a la XOR de la O?",
@@ -885,7 +1351,8 @@ export const modules: Module[] = [
               "No hay diferencia",
             ],
             answer: 0,
-            explanation: "La O da 1 con las dos entradas en 1. La XOR solo da 1 si son distintas.",
+            explanation:
+              "La O da 1 con las dos entradas en 1. La XOR solo da 1 si son distintas.",
           },
         ],
       },
@@ -899,21 +1366,48 @@ export const modules: Module[] = [
         intro:
           "Un microcontrolador junta procesador, memoria y conexiones en un solo chip barato. No sirve para navegar por internet, pero es perfecto para repetir una tarea: leer, decidir y actuar.",
         widget: "mcu",
-        widgetHint: "Cambia la temperatura y el límite del programa. Mira cómo el chip repite sus tres pasos.",
+        widgetHint:
+          "Cambia la temperatura y el límite del programa. Mira cómo el chip repite sus tres pasos.",
         highlights: [
           { icon: "chip", text: "Procesador, memoria y pines en un solo chip" },
           { icon: "trace", text: "Entradas para sentir, salidas para actuar" },
           { icon: "book", text: "Un programa que se repite sin parar" },
         ],
         challenges: [
-          { kind: "flag", flag: "fan-on", prompt: "Sube la temperatura hasta que el ventilador arranque." },
-          { kind: "flag", flag: "off-above-30", prompt: "Consigue que el ventilador esté apagado con más de 30 °C. Tendrás que cambiar el programa." },
-          { kind: "flag", flag: "limit-35-on", prompt: "Pon el límite en 35 °C o más y haz que arranque igual." },
+          {
+            kind: "flag",
+            flag: "fan-on",
+            prompt: "Sube la temperatura hasta que el ventilador arranque.",
+          },
+          {
+            kind: "flag",
+            flag: "off-above-30",
+            prompt:
+              "Consigue que el ventilador esté apagado con más de 30 °C. Tendrás que cambiar el programa.",
+          },
+          {
+            kind: "flag",
+            flag: "limit-35-on",
+            prompt: "Pon el límite en 35 °C o más y haz que arranque igual.",
+          },
         ],
         circuitParts: [
-          { name: "Entrada", summary: "Un sensor, un botón, una perilla: todo lo que le da información al chip." },
-          { model: "microcontrolador", name: "Programa", summary: "Las instrucciones guardadas en la memoria del chip. Decide qué hacer con lo que lee." },
-          { name: "Salida", summary: "Un LED, un motor, un zumbador: todo lo que el chip puede encender o mover." },
+          {
+            name: "Entrada",
+            summary:
+              "Un sensor, un botón, una perilla: todo lo que le da información al chip.",
+          },
+          {
+            model: "microcontrolador",
+            name: "Programa",
+            summary:
+              "Las instrucciones guardadas en la memoria del chip. Decide qué hacer con lo que lee.",
+          },
+          {
+            name: "Salida",
+            summary:
+              "Un LED, un motor, un zumbador: todo lo que el chip puede encender o mover.",
+          },
         ],
         sections: [
           {
@@ -941,25 +1435,34 @@ export const modules: Module[] = [
         quiz: [
           {
             question: "¿Qué tiene un microcontrolador dentro de un solo chip?",
-            options: ["Solo un procesador", "Procesador, memoria y pines de entrada y salida", "Solo memoria"],
+            options: [
+              "Solo un procesador",
+              "Procesador, memoria y pines de entrada y salida",
+              "Solo memoria",
+            ],
             answer: 1,
-            explanation: "Esa es su gracia: todo lo necesario para funcionar está en un único chip.",
+            explanation:
+              "Esa es su gracia: todo lo necesario para funcionar está en un único chip.",
           },
           {
-            question: "¿Qué hace normalmente el programa de un microcontrolador?",
+            question:
+              "¿Qué hace normalmente el programa de un microcontrolador?",
             options: [
               "Se ejecuta una vez y se apaga",
               "Repite sin parar: leer, decidir, actuar",
               "Espera a que lo conecten a internet",
             ],
             answer: 1,
-            explanation: "El programa corre en un bucle infinito mientras el chip tenga energía.",
+            explanation:
+              "El programa corre en un bucle infinito mientras el chip tenga energía.",
           },
           {
-            question: "Si quieres que el ventilador arranque a otra temperatura, cambias…",
+            question:
+              "Si quieres que el ventilador arranque a otra temperatura, cambias…",
             options: ["El ventilador", "El sensor", "Un número en el programa"],
             answer: 2,
-            explanation: "El comportamiento vive en el programa. El circuito queda igual.",
+            explanation:
+              "El comportamiento vive en el programa. El circuito queda igual.",
           },
         ],
       },
@@ -967,6 +1470,7 @@ export const modules: Module[] = [
   },
   {
     id: "arduino",
+    level: "intermedio",
     title: "Arduino",
     lessons: [
       {
@@ -979,23 +1483,66 @@ export const modules: Module[] = [
         intro:
           "El Arduino Uno es una placa pequeña con un microcontrolador y todo lo necesario para usarlo: energía, USB y pines listos para conectar piezas. Recórrela como hiciste con la placa madre.",
         widget: "uno",
-        widgetHint: "Toca los puntos turquesa de la placa para ver qué es cada zona.",
+        widgetHint:
+          "Toca los puntos turquesa de la placa para ver qué es cada zona.",
         highlights: [
           { icon: "chip", text: "Un microcontrolador ATmega328P a 16 MHz" },
           { icon: "trace", text: "14 pines digitales y 6 entradas analógicas" },
-          { icon: "bolt", text: "Funciona con 5 V, por USB o con fuente externa" },
+          {
+            icon: "bolt",
+            text: "Funciona con 5 V, por USB o con fuente externa",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "uno-usb", prompt: "¿Por dónde se le envían los programas desde la computadora?", hint: "Toca la zona en la placa." },
-          { kind: "flag", flag: "uno-mcu", prompt: "Toca el chip que guarda y ejecuta tu programa.", hint: "Toca la zona en la placa." },
-          { kind: "flag", flag: "uno-analog", prompt: "¿Dónde conectarías un sensor que entrega voltajes intermedios?", hint: "Toca la zona en la placa." },
-          { kind: "flag", flag: "uno-led", prompt: "Encuentra el LED que ya viene conectado al pin 13.", hint: "Toca la zona en la placa." },
+          {
+            kind: "flag",
+            flag: "uno-usb",
+            prompt:
+              "¿Por dónde se le envían los programas desde la computadora?",
+            hint: "Toca la zona en la placa.",
+          },
+          {
+            kind: "flag",
+            flag: "uno-mcu",
+            prompt: "Toca el chip que guarda y ejecuta tu programa.",
+            hint: "Toca la zona en la placa.",
+          },
+          {
+            kind: "flag",
+            flag: "uno-analog",
+            prompt:
+              "¿Dónde conectarías un sensor que entrega voltajes intermedios?",
+            hint: "Toca la zona en la placa.",
+          },
+          {
+            kind: "flag",
+            flag: "uno-led",
+            prompt: "Encuentra el LED que ya viene conectado al pin 13.",
+            hint: "Toca la zona en la placa.",
+          },
         ],
         circuitParts: [
-          { model: "microcontrolador", name: "Microcontrolador", summary: "ATmega328P: el chip largo de 28 patas. Guarda tu programa aunque desconectes la placa." },
-          { model: "arduino-uno", name: "Pines digitales", summary: "Del 0 al 13. Leen o escriben 0 V o 5 V. Los marcados con ~ pueden hacer PWM." },
-          { name: "Entradas analógicas", summary: "De A0 a A5. Miden voltajes entre 0 y 5 V." },
-          { name: "Energía", summary: "USB o conector de 7 a 12 V. Los pines 5 V y GND alimentan tu circuito." },
+          {
+            model: "microcontrolador",
+            name: "Microcontrolador",
+            summary:
+              "ATmega328P: el chip largo de 28 patas. Guarda tu programa aunque desconectes la placa.",
+          },
+          {
+            model: "arduino-uno",
+            name: "Pines digitales",
+            summary:
+              "Del 0 al 13. Leen o escriben 0 V o 5 V. Los marcados con ~ pueden hacer PWM.",
+          },
+          {
+            name: "Entradas analógicas",
+            summary: "De A0 a A5. Miden voltajes entre 0 y 5 V.",
+          },
+          {
+            name: "Energía",
+            summary:
+              "USB o conector de 7 a 12 V. Los pines 5 V y GND alimentan tu circuito.",
+          },
         ],
         sections: [
           {
@@ -1023,21 +1570,36 @@ export const modules: Module[] = [
         quiz: [
           {
             question: "¿Cuál es el cerebro del Arduino Uno?",
-            options: ["El puerto USB", "El microcontrolador ATmega328P", "El cristal de 16 MHz"],
+            options: [
+              "El puerto USB",
+              "El microcontrolador ATmega328P",
+              "El cristal de 16 MHz",
+            ],
             answer: 1,
-            explanation: "El microcontrolador guarda y ejecuta el programa. El cristal solo le marca el ritmo.",
+            explanation:
+              "El microcontrolador guarda y ejecuta el programa. El cristal solo le marca el ritmo.",
           },
           {
             question: "¿Para qué sirven los pines A0 a A5?",
-            options: ["Para medir voltajes entre 0 y 5 V", "Para alimentar motores", "Para conectar el USB"],
+            options: [
+              "Para medir voltajes entre 0 y 5 V",
+              "Para alimentar motores",
+              "Para conectar el USB",
+            ],
             answer: 0,
-            explanation: "Son entradas analógicas: convierten un voltaje en un número de 0 a 1023.",
+            explanation:
+              "Son entradas analógicas: convierten un voltaje en un número de 0 a 1023.",
           },
           {
             question: "¿Qué es GND?",
-            options: ["Un pin de 5 V", "El punto de 0 V al que vuelve la corriente", "El botón de reinicio"],
+            options: [
+              "Un pin de 5 V",
+              "El punto de 0 V al que vuelve la corriente",
+              "El botón de reinicio",
+            ],
             answer: 1,
-            explanation: "GND (tierra) es la referencia de 0 V. Todo circuito necesita volver a él para cerrarse.",
+            explanation:
+              "GND (tierra) es la referencia de 0 V. Todo circuito necesita volver a él para cerrarse.",
           },
         ],
       },
@@ -1052,21 +1614,55 @@ export const modules: Module[] = [
         intro:
           "El primer programa de casi todo el mundo en Arduino hace parpadear un LED. Son diez líneas, pero tienen todo: preparar un pin, escribir en él y esperar.",
         widget: "blink",
-        widgetHint: "Cambia los tiempos y mira cómo cambian el código, el LED y la señal.",
+        widgetHint:
+          "Cambia los tiempos y mira cómo cambian el código, el LED y la señal.",
         highlights: [
-          { icon: "book", text: "setup() se ejecuta una vez; loop() se repite siempre" },
-          { icon: "led", text: "digitalWrite pone un pin en HIGH (5 V) o LOW (0 V)" },
+          {
+            icon: "book",
+            text: "setup() se ejecuta una vez; loop() se repite siempre",
+          },
+          {
+            icon: "led",
+            text: "digitalWrite pone un pin en HIGH (5 V) o LOW (0 V)",
+          },
           { icon: "bolt", text: "delay(1000) espera un segundo" },
         ],
         challenges: [
-          { kind: "flag", flag: "fast", prompt: "Haz que parpadee rápido: 200 ms o menos, tanto encendido como apagado." },
-          { kind: "flag", flag: "beacon", prompt: "Imita un faro: un destello corto (200 ms o menos) y una pausa larga (1000 ms o más)." },
-          { kind: "flag", flag: "one-hz", prompt: "Consigue un parpadeo por segundo, con el mismo tiempo encendido que apagado." },
+          {
+            kind: "flag",
+            flag: "fast",
+            prompt:
+              "Haz que parpadee rápido: 200 ms o menos, tanto encendido como apagado.",
+          },
+          {
+            kind: "flag",
+            flag: "beacon",
+            prompt:
+              "Imita un faro: un destello corto (200 ms o menos) y una pausa larga (1000 ms o más).",
+          },
+          {
+            kind: "flag",
+            flag: "one-hz",
+            prompt:
+              "Consigue un parpadeo por segundo, con el mismo tiempo encendido que apagado.",
+          },
         ],
         circuitParts: [
-          { model: "arduino-uno", name: "pinMode(13, OUTPUT)", summary: "Le dice al chip que el pin 13 se usará como salida. Se hace una sola vez, en setup()." },
-          { name: "digitalWrite(13, HIGH)", summary: "Pone el pin 13 en 5 V. Con LOW lo pone en 0 V." },
-          { name: "delay(ms)", summary: "Detiene el programa la cantidad de milisegundos indicada. 1000 ms son un segundo." },
+          {
+            model: "arduino-uno",
+            name: "pinMode(13, OUTPUT)",
+            summary:
+              "Le dice al chip que el pin 13 se usará como salida. Se hace una sola vez, en setup().",
+          },
+          {
+            name: "digitalWrite(13, HIGH)",
+            summary: "Pone el pin 13 en 5 V. Con LOW lo pone en 0 V.",
+          },
+          {
+            name: "delay(ms)",
+            summary:
+              "Detiene el programa la cantidad de milisegundos indicada. 1000 ms son un segundo.",
+          },
         ],
         sections: [
           {
@@ -1096,17 +1692,23 @@ export const modules: Module[] = [
             question: "¿Cuántas veces se ejecuta setup()?",
             options: ["Una sola vez, al encender", "Sin parar", "Cada segundo"],
             answer: 0,
-            explanation: "setup() corre una vez al arrancar. Lo que se repite es loop().",
+            explanation:
+              "setup() corre una vez al arrancar. Lo que se repite es loop().",
           },
           {
             question: "¿Cuánto espera delay(500)?",
             options: ["500 segundos", "Medio segundo", "5 segundos"],
             answer: 1,
-            explanation: "delay cuenta en milisegundos: 500 ms son medio segundo.",
+            explanation:
+              "delay cuenta en milisegundos: 500 ms son medio segundo.",
           },
           {
             question: "¿Qué hace digitalWrite(13, LOW)?",
-            options: ["Pone el pin 13 en 0 V", "Pone el pin 13 en 5 V", "Lee el pin 13"],
+            options: [
+              "Pone el pin 13 en 0 V",
+              "Pone el pin 13 en 5 V",
+              "Lee el pin 13",
+            ],
             answer: 0,
             explanation: "LOW es 0 V: el LED conectado al pin se apaga.",
           },
@@ -1123,21 +1725,61 @@ export const modules: Module[] = [
         intro:
           "Hasta ahora el Arduino solo hablaba. Con un botón aprende a escuchar: lee si un pin está en 0 o en 1 y decide qué hacer.",
         widget: "button",
-        widgetHint: "Mantén pulsado el botón y mira el LED. Luego cambia de programa sin tocar el circuito.",
+        widgetHint:
+          "Mantén pulsado el botón y mira el LED. Luego cambia de programa sin tocar el circuito.",
         highlights: [
-          { icon: "trace", text: "digitalRead lee si un pin está en HIGH o LOW" },
-          { icon: "resistor", text: "Una resistencia a GND evita lecturas al azar" },
-          { icon: "book", text: "if … else: el programa elige entre dos caminos" },
+          {
+            icon: "trace",
+            text: "digitalRead lee si un pin está en HIGH o LOW",
+          },
+          {
+            icon: "resistor",
+            text: "Una resistencia a GND evita lecturas al azar",
+          },
+          {
+            icon: "book",
+            text: "if … else: el programa elige entre dos caminos",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "direct-on", prompt: "En modo Directo, enciende el LED manteniendo el botón pulsado.", hint: "Usa el botón del simulador." },
-          { kind: "flag", flag: "inverted-off", prompt: "Cambia al programa Invertido y apaga el LED con el botón.", hint: "Usa el botón del simulador." },
-          { kind: "flag", flag: "latched-on", prompt: "Con el programa Interruptor, deja el LED encendido sin tener el dedo en el botón.", hint: "Usa el botón del simulador." },
+          {
+            kind: "flag",
+            flag: "direct-on",
+            prompt:
+              "En modo Directo, enciende el LED manteniendo el botón pulsado.",
+            hint: "Usa el botón del simulador.",
+          },
+          {
+            kind: "flag",
+            flag: "inverted-off",
+            prompt: "Cambia al programa Invertido y apaga el LED con el botón.",
+            hint: "Usa el botón del simulador.",
+          },
+          {
+            kind: "flag",
+            flag: "latched-on",
+            prompt:
+              "Con el programa Interruptor, deja el LED encendido sin tener el dedo en el botón.",
+            hint: "Usa el botón del simulador.",
+          },
         ],
         circuitParts: [
-          { model: "pulsador", name: "Botón", summary: "Al pulsarlo une sus dos contactos y deja pasar los 5 V hacia el pin 2." },
-          { name: "Resistencia de 10 kΩ a GND", summary: "Mantiene el pin en 0 V mientras el botón está suelto. Se le llama resistencia pull-down." },
-          { name: "digitalRead(2)", summary: "Devuelve HIGH si el pin 2 está en 5 V y LOW si está en 0 V." },
+          {
+            model: "pulsador",
+            name: "Botón",
+            summary:
+              "Al pulsarlo une sus dos contactos y deja pasar los 5 V hacia el pin 2.",
+          },
+          {
+            name: "Resistencia de 10 kΩ a GND",
+            summary:
+              "Mantiene el pin en 0 V mientras el botón está suelto. Se le llama resistencia pull-down.",
+          },
+          {
+            name: "digitalRead(2)",
+            summary:
+              "Devuelve HIGH si el pin 2 está en 5 V y LOW si está en 0 V.",
+          },
         ],
         sections: [
           {
@@ -1167,7 +1809,8 @@ export const modules: Module[] = [
             question: "¿Qué instrucción lee el estado de un botón?",
             options: ["digitalWrite", "digitalRead", "delay"],
             answer: 1,
-            explanation: "digitalRead(pin) devuelve HIGH o LOW según el voltaje del pin.",
+            explanation:
+              "digitalRead(pin) devuelve HIGH o LOW según el voltaje del pin.",
           },
           {
             question: "¿Para qué sirve la resistencia de 10 kΩ a GND?",
@@ -1177,13 +1820,16 @@ export const modules: Module[] = [
               "Para proteger el USB",
             ],
             answer: 0,
-            explanation: "Sin ella, el pin quedaría al aire y leería valores al azar.",
+            explanation:
+              "Sin ella, el pin quedaría al aire y leería valores al azar.",
           },
           {
-            question: "Para cambiar del modo Directo al Invertido, hay que cambiar…",
+            question:
+              "Para cambiar del modo Directo al Invertido, hay que cambiar…",
             options: ["El botón", "Los cables", "Solo el programa"],
             answer: 2,
-            explanation: "El circuito es el mismo. El comportamiento lo decide el código.",
+            explanation:
+              "El circuito es el mismo. El comportamiento lo decide el código.",
           },
         ],
       },
@@ -1198,21 +1844,56 @@ export const modules: Module[] = [
         intro:
           "El mundo real no es solo 0 o 1: la luz, la temperatura o el giro de una perilla cambian poco a poco. Las entradas analógicas le permiten al Arduino medir esos valores intermedios.",
         widget: "sensor",
-        widgetHint: "Gira la perilla y mira cómo el voltaje se convierte en un número. Luego cambia de programa.",
+        widgetHint:
+          "Gira la perilla y mira cómo el voltaje se convierte en un número. Luego cambia de programa.",
         highlights: [
-          { icon: "bolt", text: "analogRead convierte de 0 a 5 V en un número de 0 a 1023" },
-          { icon: "resistor", text: "Una perilla es una resistencia que cambia al girar" },
-          { icon: "book", text: "Comparar con un umbral convierte una medida en una decisión" },
+          {
+            icon: "bolt",
+            text: "analogRead convierte de 0 a 5 V en un número de 0 a 1023",
+          },
+          {
+            icon: "resistor",
+            text: "Una perilla es una resistencia que cambia al girar",
+          },
+          {
+            icon: "book",
+            text: "Comparar con un umbral convierte una medida en una decisión",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "half", prompt: "Deja la lectura cerca de la mitad: entre 480 y 540." },
-          { kind: "flag", flag: "max", prompt: "Llega a la lectura máxima: 1023." },
-          { kind: "flag", flag: "alarm-on", prompt: "Cambia al programa Alarma y haz que se dispare." },
+          {
+            kind: "flag",
+            flag: "half",
+            prompt: "Deja la lectura cerca de la mitad: entre 480 y 540.",
+          },
+          {
+            kind: "flag",
+            flag: "max",
+            prompt: "Llega a la lectura máxima: 1023.",
+          },
+          {
+            kind: "flag",
+            flag: "alarm-on",
+            prompt: "Cambia al programa Alarma y haz que se dispare.",
+          },
         ],
         circuitParts: [
-          { model: "potenciometro", name: "Potenciómetro", summary: "Una perilla con tres patas: 5 V, GND y una del medio que entrega un voltaje entre ambos según el giro." },
-          { name: "analogRead(A0)", summary: "Mide el voltaje del pin A0 y devuelve un número de 0 (0 V) a 1023 (5 V)." },
-          { name: "Umbral", summary: "Un número con el que el programa compara la lectura para decidir: por encima hace una cosa, por debajo otra." },
+          {
+            model: "potenciometro",
+            name: "Potenciómetro",
+            summary:
+              "Una perilla con tres patas: 5 V, GND y una del medio que entrega un voltaje entre ambos según el giro.",
+          },
+          {
+            name: "analogRead(A0)",
+            summary:
+              "Mide el voltaje del pin A0 y devuelve un número de 0 (0 V) a 1023 (5 V).",
+          },
+          {
+            name: "Umbral",
+            summary:
+              "Un número con el que el programa compara la lectura para decidir: por encima hace una cosa, por debajo otra.",
+          },
         ],
         sections: [
           {
@@ -1248,21 +1929,24 @@ export const modules: Module[] = [
             question: "Si el pin A0 recibe 2,5 V, la lectura será de unos…",
             options: ["512", "250", "1023"],
             answer: 0,
-            explanation: "2,5 V es la mitad de 5 V, así que la lectura es la mitad de 1023.",
+            explanation:
+              "2,5 V es la mitad de 5 V, así que la lectura es la mitad de 1023.",
           },
           {
             question: "¿Qué pin usarías para leer un sensor de luz?",
             options: ["Uno analógico, como A0", "El pin 13", "El pin GND"],
             answer: 0,
-            explanation: "El sensor entrega un voltaje intermedio, y eso solo lo miden las entradas analógicas.",
+            explanation:
+              "El sensor entrega un voltaje intermedio, y eso solo lo miden las entradas analógicas.",
           },
         ],
       },
     ],
   },
   {
-    id: "intermedio",
-    title: "Nivel intermedio",
+    id: "control",
+    level: "intermedio",
+    title: "Control y proyectos",
     lessons: [
       {
         slug: "regula-con-pwm",
@@ -1274,21 +1958,53 @@ export const modules: Module[] = [
         intro:
           "Un pin digital solo sabe dar 0 V o 5 V. Entonces, ¿cómo se baja el brillo de un LED o la velocidad de un motor? Encendiendo y apagando muy rápido. Eso es PWM.",
         widget: "pwm",
-        widgetHint: "Mueve el porcentaje y mira la señal. Luego cambia el LED por un motor.",
+        widgetHint:
+          "Mueve el porcentaje y mira la señal. Luego cambia el LED por un motor.",
         highlights: [
-          { icon: "bolt", text: "PWM: encender y apagar cientos de veces por segundo" },
-          { icon: "led", text: "El porcentaje de tiempo encendido decide el brillo" },
+          {
+            icon: "bolt",
+            text: "PWM: encender y apagar cientos de veces por segundo",
+          },
+          {
+            icon: "led",
+            text: "El porcentaje de tiempo encendido decide el brillo",
+          },
           { icon: "book", text: "analogWrite acepta valores de 0 a 255" },
         ],
         challenges: [
-          { kind: "flag", flag: "half", prompt: "Deja la señal encendida exactamente la mitad del tiempo." },
-          { kind: "flag", flag: "dim", prompt: "Consigue un brillo tenue: entre 5 % y 20 %." },
-          { kind: "flag", flag: "motor-full", prompt: "Cambia al motor y ponlo a toda velocidad." },
+          {
+            kind: "flag",
+            flag: "half",
+            prompt: "Deja la señal encendida exactamente la mitad del tiempo.",
+          },
+          {
+            kind: "flag",
+            flag: "dim",
+            prompt: "Consigue un brillo tenue: entre 5 % y 20 %.",
+          },
+          {
+            kind: "flag",
+            flag: "motor-full",
+            prompt: "Cambia al motor y ponlo a toda velocidad.",
+          },
         ],
         circuitParts: [
-          { model: "motor", name: "Ciclo de trabajo", summary: "El porcentaje del tiempo que la señal está en 5 V. 25 % significa encendida un cuarto del tiempo." },
-          { name: "analogWrite(pin, valor)", summary: "Genera la señal PWM. El valor va de 0 (siempre apagado) a 255 (siempre encendido)." },
-          { name: "Pines con ~", summary: "En el Uno, solo los pines 3, 5, 6, 9, 10 y 11 pueden hacer PWM." },
+          {
+            model: "motor",
+            name: "Ciclo de trabajo",
+            summary:
+              "El porcentaje del tiempo que la señal está en 5 V. 25 % significa encendida un cuarto del tiempo.",
+          },
+          {
+            name: "analogWrite(pin, valor)",
+            summary:
+              "Genera la señal PWM. El valor va de 0 (siempre apagado) a 255 (siempre encendido).",
+          },
+          {
+            name: "Pines con ~",
+            summary:
+              "En el Uno, solo los pines 3, 5, 6, 9, 10 y 11 pueden hacer PWM.",
+          },
         ],
         sections: [
           {
@@ -1322,19 +2038,23 @@ export const modules: Module[] = [
               "Cambia la resistencia del LED",
             ],
             answer: 1,
-            explanation: "El pin solo da 0 V o 5 V. Lo que cambia es cuánto tiempo pasa en cada uno.",
+            explanation:
+              "El pin solo da 0 V o 5 V. Lo que cambia es cuánto tiempo pasa en cada uno.",
           },
           {
-            question: "¿Qué valor de analogWrite da aproximadamente la mitad del brillo?",
+            question:
+              "¿Qué valor de analogWrite da aproximadamente la mitad del brillo?",
             options: ["50", "127", "512"],
             answer: 1,
-            explanation: "El rango va de 0 a 255, así que la mitad es alrededor de 127.",
+            explanation:
+              "El rango va de 0 a 255, así que la mitad es alrededor de 127.",
           },
           {
             question: "¿Qué pines del Arduino Uno pueden hacer PWM?",
             options: ["Todos", "Los marcados con ~", "Solo los analógicos"],
             answer: 1,
-            explanation: "Son los pines 3, 5, 6, 9, 10 y 11, señalados con el símbolo ~ en la placa.",
+            explanation:
+              "Son los pines 3, 5, 6, 9, 10 y 11, señalados con el símbolo ~ en la placa.",
           },
         ],
       },
@@ -1348,21 +2068,62 @@ export const modules: Module[] = [
         intro:
           "Para cerrar el curso, un proyecto completo: un semáforo con botón para peatones. Tiene salidas, una entrada, tiempos y un programa que debe estar atento mientras espera.",
         widget: "traffic",
-        widgetHint: "Mira un ciclo completo, cambia los tiempos y pulsa el botón del peatón mientras está en verde.",
+        widgetHint:
+          "Mira un ciclo completo, cambia los tiempos y pulsa el botón del peatón mientras está en verde.",
         highlights: [
-          { icon: "led", text: "Tres LEDs como salidas y un botón como entrada" },
-          { icon: "book", text: "Una secuencia de estados: verde, amarillo, rojo" },
-          { icon: "bolt", text: "millis() permite esperar sin dejar de escuchar" },
+          {
+            icon: "led",
+            text: "Tres LEDs como salidas y un botón como entrada",
+          },
+          {
+            icon: "book",
+            text: "Una secuencia de estados: verde, amarillo, rojo",
+          },
+          {
+            icon: "bolt",
+            text: "millis() permite esperar sin dejar de escuchar",
+          },
         ],
         challenges: [
-          { kind: "flag", flag: "cycle", prompt: "Observa un ciclo completo hasta que vuelva a ponerse en verde.", hint: "Espera y observa el semáforo." },
-          { kind: "flag", flag: "ped-request", prompt: "Pide paso: pulsa el botón del peatón mientras está en verde.", hint: "Usa el botón del peatón." },
-          { kind: "flag", flag: "red-longer", prompt: "Dale prioridad a los peatones: haz que el rojo dure más que el verde." },
+          {
+            kind: "flag",
+            flag: "cycle",
+            prompt:
+              "Observa un ciclo completo hasta que vuelva a ponerse en verde.",
+            hint: "Espera y observa el semáforo.",
+          },
+          {
+            kind: "flag",
+            flag: "ped-request",
+            prompt:
+              "Pide paso: pulsa el botón del peatón mientras está en verde.",
+            hint: "Usa el botón del peatón.",
+          },
+          {
+            kind: "flag",
+            flag: "red-longer",
+            prompt:
+              "Dale prioridad a los peatones: haz que el rojo dure más que el verde.",
+          },
         ],
         circuitParts: [
-          { model: "led", name: "Tres LEDs", summary: "Rojo, amarillo y verde, cada uno en un pin digital con su resistencia de 220 Ω." },
-          { model: "pulsador", name: "Botón del peatón", summary: "En un pin de entrada con su resistencia a GND, igual que en la lección del botón." },
-          { name: "Estado", summary: "Una variable que recuerda en qué luz está el semáforo. El programa pasa de un estado al siguiente." },
+          {
+            model: "led",
+            name: "Tres LEDs",
+            summary:
+              "Rojo, amarillo y verde, cada uno en un pin digital con su resistencia de 220 Ω.",
+          },
+          {
+            model: "pulsador",
+            name: "Botón del peatón",
+            summary:
+              "En un pin de entrada con su resistencia a GND, igual que en la lección del botón.",
+          },
+          {
+            name: "Estado",
+            summary:
+              "Una variable que recuerda en qué luz está el semáforo. El programa pasa de un estado al siguiente.",
+          },
         ],
         sections: [
           {
@@ -1396,7 +2157,8 @@ export const modules: Module[] = [
               "Porque solo funciona con LEDs rojos",
             ],
             answer: 1,
-            explanation: "delay() detiene todo. Con millis() el programa puede esperar y seguir atento a las entradas.",
+            explanation:
+              "delay() detiene todo. Con millis() el programa puede esperar y seguir atento a las entradas.",
           },
           {
             question: "¿Qué devuelve millis()?",
@@ -1416,25 +2178,125 @@ export const modules: Module[] = [
               "Un sensor de temperatura",
             ],
             answer: 1,
-            explanation: "El programa siempre está en un estado y tiene reglas claras para pasar al siguiente.",
+            explanation:
+              "El programa siempre está en un estado y tiene reglas claras para pasar al siguiente.",
           },
         ],
       },
     ],
   },
+  {
+    id: "sensores",
+    level: "avanzado",
+    title: "Sensores del mundo real",
+    lessons: [
+      {
+        slug: "temperatura-y-humedad",
+        title: "Temperatura y humedad",
+        subtitle: "El sensor DHT11",
+        ready: false,
+        thumb: "sensor",
+        image: "/aprende/models/microcontrolador.webp",
+      },
+      {
+        slug: "humedad-del-suelo",
+        title: "Humedad del suelo",
+        subtitle: "¿Tiene sed la planta?",
+        ready: false,
+        thumb: "sensor",
+        image: "/aprende/models/potenciometro.webp",
+      },
+      {
+        slug: "luz-y-distancia",
+        title: "Luz y distancia",
+        subtitle: "Ver sin ojos",
+        ready: false,
+        thumb: "sensor",
+        image: "/aprende/models/led.webp",
+      },
+    ],
+  },
+  {
+    id: "actuadores",
+    level: "avanzado",
+    title: "Mover y avisar",
+    lessons: [
+      {
+        slug: "reles-y-bombas",
+        title: "Relés y bombas",
+        subtitle: "Mandar sobre cosas grandes",
+        ready: false,
+        thumb: "transistor",
+        image: "/aprende/models/transistor.webp",
+      },
+      {
+        slug: "motores-y-servos",
+        title: "Motores y servos",
+        subtitle: "Girar y abrir",
+        ready: false,
+        thumb: "pwm",
+        image: "/aprende/models/motor.webp",
+      },
+      {
+        slug: "sonidos-y-pantallas",
+        title: "Sonidos y pantallas",
+        subtitle: "Zumbador y pantalla LCD",
+        ready: false,
+        thumb: "signal",
+        image: "/aprende/models/chip-logico.webp",
+      },
+    ],
+  },
+  {
+    id: "energia-datos",
+    level: "avanzado",
+    title: "Energía y datos",
+    lessons: [
+      {
+        slug: "energia-solar",
+        title: "Energía solar y baterías",
+        subtitle: "Electrónica lejos del enchufe",
+        ready: false,
+        thumb: "energy",
+        image: "/aprende/models/bateria-9v.webp",
+      },
+      {
+        slug: "guardar-datos",
+        title: "Guardar y enviar datos",
+        subtitle: "Que el Arduino lleve la cuenta",
+        ready: false,
+        thumb: "mcu",
+        image: "/aprende/models/arduino-uno.webp",
+      },
+    ],
+  },
 ];
 
-export const lessons: (Lesson & { number: number; moduleTitle: string })[] = modules.flatMap(
-  (module) => module.lessons.map((lesson) => ({ ...lesson, moduleTitle: module.title })),
-).map((lesson, index) => ({ ...lesson, number: index + 1 }));
+export const lessons: (Lesson & {
+  number: number;
+  moduleTitle: string;
+  level: LevelId;
+})[] = modules
+  .flatMap((module) =>
+    module.lessons.map((lesson) => ({
+      ...lesson,
+      moduleTitle: module.title,
+      level: module.level,
+    })),
+  )
+  .map((lesson, index) => ({ ...lesson, number: index + 1 }));
 
 export function getLesson(slug: string) {
   return lessons.find((lesson) => lesson.slug === slug);
 }
 
+// Las lecciones que ya se pueden cursar; las demás aparecen como "próximamente".
+export const readyLessons = lessons.filter((lesson) => lesson.ready);
+
 export function getNextLesson(slug: string) {
-  const index = lessons.findIndex((lesson) => lesson.slug === slug);
-  return index >= 0 ? lessons[index + 1] : undefined;
+  const index = readyLessons.findIndex((lesson) => lesson.slug === slug);
+  return index >= 0 ? readyLessons[index + 1] : undefined;
 }
 
-export const lessonNumberLabel = (number: number) => number.toString().padStart(2, "0");
+export const lessonNumberLabel = (number: number) =>
+  number.toString().padStart(2, "0");

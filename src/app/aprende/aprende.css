@@ -217,8 +217,16 @@
   border-radius: 22px;
   background-color: #f3ead8;
   background-image:
-    repeating-linear-gradient(30deg, transparent 0 27px, var(--ap-grid) 27px 28px),
-    repeating-linear-gradient(150deg, transparent 0 27px, var(--ap-grid) 27px 28px);
+    repeating-linear-gradient(
+      30deg,
+      transparent 0 27px,
+      var(--ap-grid) 27px 28px
+    ),
+    repeating-linear-gradient(
+      150deg,
+      transparent 0 27px,
+      var(--ap-grid) 27px 28px
+    );
   overflow: hidden;
 }
 
@@ -321,7 +329,9 @@
 .ap-hotspot.is-selected .ap-hotspot-dot {
   background: var(--ap-teal);
   border-color: #fff;
-  box-shadow: 0 0 0 3px var(--ap-teal), 0 1px 6px rgba(31, 43, 61, 0.3);
+  box-shadow:
+    0 0 0 3px var(--ap-teal),
+    0 1px 6px rgba(31, 43, 61, 0.3);
 }
 
 .ap-hotspot.is-dimmed .ap-hotspot-dot {
@@ -492,7 +502,6 @@
   background: var(--ap-line-strong);
 }
 
-
 .ap-button {
   display: inline-flex;
   align-items: center;
@@ -509,7 +518,9 @@
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: transform 140ms ease, background 140ms ease;
+  transition:
+    transform 140ms ease,
+    background 140ms ease;
 }
 
 .ap-button:hover:not(:disabled) {
@@ -786,7 +797,6 @@ button.ap-lesson-row:hover {
   background: var(--ap-teal);
 }
 
-
 /* Quiz */
 
 .ap-quiz {
@@ -845,7 +855,9 @@ button.ap-lesson-row:hover {
   background: var(--ap-card-strong);
   text-align: left;
   font-size: 1rem;
-  transition: border-color 140ms ease, background 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
 }
 
 .ap-option:hover {
@@ -1074,7 +1086,9 @@ button.ap-lesson-row:hover {
   height: 100%;
   border-radius: 999px;
   background: var(--ap-teal);
-  transition: width 200ms ease, background 200ms ease;
+  transition:
+    width 200ms ease,
+    background 200ms ease;
 }
 
 .ap-meter-fill.is-warn {
@@ -1598,7 +1612,9 @@ button.ap-lesson-row:hover {
   color: inherit;
   text-decoration: none;
   scroll-snap-align: start;
-  transition: transform 140ms ease, border-color 140ms ease;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease;
 }
 
 .ap-strip-card:hover {
@@ -2106,8 +2122,16 @@ button.ap-lesson-row:hover {
   height: min(46dvh, 420px);
   background-color: #f3ead8;
   background-image:
-    repeating-linear-gradient(30deg, transparent 0 27px, var(--ap-grid) 27px 28px),
-    repeating-linear-gradient(150deg, transparent 0 27px, var(--ap-grid) 27px 28px);
+    repeating-linear-gradient(
+      30deg,
+      transparent 0 27px,
+      var(--ap-grid) 27px 28px
+    ),
+    repeating-linear-gradient(
+      150deg,
+      transparent 0 27px,
+      var(--ap-grid) 27px 28px
+    );
   touch-action: none;
   cursor: grab;
 }
@@ -2452,7 +2476,9 @@ button.ap-lesson-row:hover {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  transition: transform 60ms ease, box-shadow 60ms ease;
+  transition:
+    transform 60ms ease,
+    box-shadow 60ms ease;
 }
 
 .ap-root .ap-press.is-down,
@@ -3005,5 +3031,611 @@ button.ap-lesson-row:hover {
 
   .ap-top .ap-status {
     margin-left: 18px;
+  }
+}
+
+/* ── Portada del curso ─────────────────────────────────────────────── */
+
+.ap-root {
+  --ap-violet: #6a57a5;
+  --ap-violet-soft: #e6e0f1;
+  --ap-orange-soft: #f8e2d3;
+}
+
+.ap-home {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  background-image:
+    linear-gradient(var(--ap-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ap-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+}
+
+.ap-home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ap-home-top .ap-brand {
+  min-width: 0;
+}
+
+.ap-hero {
+  display: grid;
+  gap: 20px;
+  margin-top: 22px;
+  padding: clamp(20px, 4vw, 44px);
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 24px;
+  background: var(--ap-card);
+  box-shadow: var(--ap-shadow);
+}
+
+.ap-hero .ap-display {
+  max-width: 16ch;
+}
+
+.ap-hero .ap-lede {
+  margin: 14px 0 0;
+  max-width: 54ch;
+  font-size: 1.08rem;
+  color: var(--ap-ink-soft);
+}
+
+.ap-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ap-hero-actions .ap-button {
+  text-transform: uppercase;
+}
+
+.ap-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ap-muted);
+}
+
+.ap-hero-stats b {
+  font-size: 1.25rem;
+  color: var(--ap-ink);
+}
+
+.ap-hero-art {
+  position: relative;
+  min-height: 220px;
+}
+
+.ap-hero-board {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.ap-hero-chip {
+  position: absolute;
+  width: 26%;
+  max-width: 130px;
+  filter: drop-shadow(0 10px 10px rgba(31, 43, 61, 0.22));
+  animation: ap-float 6s ease-in-out infinite;
+}
+
+.ap-hero-chip.is-a {
+  left: 0;
+  bottom: 0;
+}
+
+.ap-hero-chip.is-b {
+  right: 4%;
+  top: 0;
+  width: 18%;
+  animation-delay: -2s;
+}
+
+.ap-hero-chip.is-c {
+  right: 0;
+  bottom: 4%;
+  width: 20%;
+  animation-delay: -4s;
+}
+
+@keyframes ap-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-hero-chip {
+    animation: none;
+  }
+}
+
+@media (min-width: 860px) {
+  .ap-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.ap-home-section {
+  margin-top: 44px;
+  scroll-margin-top: 20px;
+}
+
+.ap-home-head p {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  color: var(--ap-ink-soft);
+}
+
+.ap-home-title {
+  margin: 0;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Niveles */
+
+.ap-levels {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.ap-level {
+  --level: var(--ap-teal);
+  --level-soft: var(--ap-teal-soft);
+  padding: 20px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-top: 6px solid var(--level);
+  border-radius: 20px;
+  background: var(--ap-card);
+  box-shadow: var(--ap-shadow-sm);
+}
+
+.ap-level.is-intermedio,
+.ap-project.is-intermedio,
+.ap-group-level.is-intermedio {
+  --level: var(--ap-orange);
+  --level-soft: var(--ap-orange-soft);
+}
+
+.ap-level.is-avanzado,
+.ap-project.is-avanzado,
+.ap-group-level.is-avanzado {
+  --level: var(--ap-violet);
+  --level-soft: var(--ap-violet-soft);
+}
+
+.ap-level-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ap-level-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--level);
+  color: #fff;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.ap-level-title {
+  margin: 0;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.ap-level-tagline {
+  margin: 2px 0 0;
+  color: var(--ap-muted);
+}
+
+.ap-level-count {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--level-soft);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ap-level-desc {
+  margin: 12px 0 0;
+  max-width: 70ch;
+  color: var(--ap-ink-soft);
+}
+
+.ap-level-track {
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--ap-line);
+  overflow: hidden;
+}
+
+.ap-level-track div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--level);
+  transition: width 400ms ease;
+}
+
+.ap-level-module {
+  margin-top: 18px;
+}
+
+.ap-level-module-title {
+  margin: 0 0 8px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ap-muted);
+}
+
+.ap-lesson-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 68px;
+  padding: 8px 12px 8px 8px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 14px;
+  background: var(--ap-card-strong);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+a.ap-lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--level);
+}
+
+.ap-lesson-card img {
+  flex: none;
+  width: 58px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.ap-lesson-card-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.2;
+}
+
+.ap-lesson-card-text b {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.ap-lesson-card-text span {
+  font-size: 0.84rem;
+  color: var(--ap-muted);
+}
+
+.ap-lesson-card-state {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--level-soft);
+  color: var(--ap-ink);
+}
+
+.ap-lesson-card.is-done .ap-lesson-card-state {
+  background: var(--level);
+  color: #fff;
+}
+
+.ap-lesson-card.is-locked {
+  border-style: dashed;
+  background: transparent;
+}
+
+.ap-lesson-card.is-locked img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.ap-lesson-card.is-locked .ap-lesson-card-state {
+  background: transparent;
+  color: var(--ap-muted);
+}
+
+/* Proyectos */
+
+.ap-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ap-root .ap-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 999px;
+  background: var(--ap-card);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ap-root .ap-filter button.is-active {
+  border-color: var(--ap-ink);
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+}
+
+.ap-filter button span {
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.ap-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-project {
+  --level: var(--ap-teal);
+  --level-soft: var(--ap-teal-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 18px;
+  background: var(--ap-card);
+  box-shadow: var(--ap-shadow-sm);
+}
+
+.ap-project-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ap-project-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--level-soft);
+  color: var(--level);
+}
+
+.ap-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ap-tag {
+  padding: 3px 9px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 999px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ap-ink-soft);
+  white-space: nowrap;
+}
+
+.ap-tag.is-level {
+  border-color: var(--level);
+  background: var(--level);
+  color: #fff;
+}
+
+.ap-project-title {
+  margin: 4px 0 0;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.ap-project-hook {
+  margin: 0;
+  font-weight: 500;
+}
+
+.ap-project-build {
+  margin: 0;
+  color: var(--ap-ink-soft);
+  font-size: 0.95rem;
+}
+
+.ap-project-more {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.92rem;
+}
+
+.ap-project-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ap-teal-strong);
+}
+
+.ap-project-more p {
+  margin: 2px 0 0;
+}
+
+.ap-project-more .ap-eyebrow {
+  margin-top: 10px;
+  font-size: 0.72rem;
+}
+
+.ap-project > .ap-button {
+  align-self: flex-start;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.ap-project-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ap-muted);
+}
+
+.ap-safety {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--ap-amber);
+  border-radius: 10px;
+  background: var(--ap-card);
+  color: var(--ap-ink-soft);
+}
+
+.ap-home-foot {
+  margin-top: 40px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.ap-home-foot span {
+  font-weight: 500;
+  color: var(--ap-muted);
+}
+
+/* Separador de nivel en la lista de lecciones */
+
+.ap-group-level {
+  --level: var(--ap-teal);
+  display: inline-block;
+  margin: 6px 0 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--level);
+  color: #fff;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .ap-home-top .ap-brand-title {
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ap-home-top .ap-brand-tagline {
+    display: none;
+  }
+
+  .ap-home-top .ap-brand-text {
+    padding-left: 10px;
+  }
+
+  /* Los proyectos pasan a una fila que se desliza con el dedo. */
+  .ap-projects {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 300px);
+    margin-inline: -16px;
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+  }
+
+  .ap-project {
+    scroll-snap-align: start;
+  }
+
+  .ap-level {
+    padding: 16px;
+  }
+
+  .ap-level-head {
+    flex-wrap: wrap;
   }
 }
