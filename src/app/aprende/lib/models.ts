@@ -552,6 +552,7 @@ export const models: Model3D[] = [
     id: "multimetro",
     name: "Multímetro",
     group: "sensores",
+    view: "top",
     summary:
       "El medidor del taller: mide voltaje, resistencia y si un cable está entero.",
     notes: [
@@ -573,6 +574,7 @@ export const models: Model3D[] = [
     id: "ldr",
     name: "Sensor de luz (LDR)",
     group: "sensores",
+    view: "top",
     summary:
       "Una resistencia que cambia con la luz: mucha luz, poca resistencia.",
     notes: [

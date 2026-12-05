@@ -42,16 +42,11 @@ Todas las piezas sueltas salen de una sola biblioteca:
 .blender-venv/bin/python tools/blender/build_library.py public/aprende/models led motor   # solo algunas
 ```
 
-La RAM tiene su propio script, anterior a la biblioteca:
-
-```bash
-.blender-venv/bin/python tools/blender/build_ram.py public/aprende/models/ram.glb
-.blender-venv/bin/python tools/blender/thumbnail.py public/aprende/models/ram.glb
-```
+`thumbnail.py <archivo.glb> [front|top]` vuelve a renderizar la miniatura de un `.glb` ya generado.
 
 ### Añadir una pieza
 
-1. Escribir su función en `parts.py` con `@part("mi-pieza")` (o `view="top"` si es plana).
+1. Escribir su función en el `parts_<familia>.py` que toque, con `@part("mi-pieza")` (o `view="top"` si es plana).
 2. Generarla con `build_library.py public/aprende/models mi-pieza`.
 3. Registrarla en `src/app/aprende/lib/models.ts` con nombre, grupo y notas. Con eso ya aparece
    en la galería de Piezas.
