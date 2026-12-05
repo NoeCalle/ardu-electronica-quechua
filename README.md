@@ -21,5 +21,24 @@ Quechua, con apoyo en español.
 - Usar un sensor (por ejemplo, un potenciómetro).
 - Armar los componentes sobre la placa paso a paso, de forma interactiva.
 
+## Cómo correrlo
+
+```bash
+npm install
+npm run dev
+```
+
+Abre http://localhost:3000 (te lleva a `/aprende`).
+
+## Dónde está cada cosa
+
+- `src/app/aprende/` — páginas, lecciones y componentes del curso.
+- `public/aprende/` — imágenes de la placa, modelos 3D (`.glb`) y miniaturas.
+- `tools/blender/` — scripts de Blender que generan los modelos y renders
+  (ver `tools/blender/README.md`).
+
+El código del curso nació en el sitio de Quipu Labs (rama `claude/aprende-electronica`)
+y aquí conserva su historial.
+
 ## Autor
 Noe Calle · [Quipu Labs](https://quipulabs.io)
