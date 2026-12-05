@@ -63,11 +63,13 @@ const lesson: Lesson = {
         "El cerebro. Lee la temperatura cada 2 segundos, decide si enciende el foco y lleva la cuenta de los días.",
     },
     {
+      model: "dht22",
       name: "Sensor DHT22",
       summary:
         "Mide la temperatura y la humedad dentro de la caja. Se equivoca medio grado como máximo, y aun así se calibra con un termómetro clínico.",
     },
     {
+      model: "foco",
       name: "Foco de 12 V",
       summary:
         "El calentador. Un foco de auto o de moto, de los que se calientan. Tiene su propia fuente de 12 V.",

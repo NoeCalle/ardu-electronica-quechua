@@ -614,6 +614,27 @@ export const models: Model3D[] = [
     ],
   },
   {
+    id: "dht22",
+    name: "Sensor DHT22",
+    group: "sensores",
+    summary:
+      "El hermano mayor del DHT11: blanco, más grande y mucho más preciso.",
+    notes: [
+      {
+        title: "Medio grado",
+        text: "Se equivoca medio grado como máximo. Por eso sirve para una incubadora.",
+      },
+      {
+        title: "Bajo cero",
+        text: "Mide de −40 a 80 °C: sirve para vigilar las heladas.",
+      },
+      {
+        title: "Se conecta igual",
+        text: "5 V, datos y GND, como el DHT11. En el programa solo cambia DHT11 por DHT22.",
+      },
+    ],
+  },
+  {
     id: "sensor-suelo",
     name: "Sensor de humedad del suelo",
     group: "sensores",
@@ -754,6 +775,48 @@ export const models: Model3D[] = [
       {
         title: "Camas de cultivo",
         text: "Aquí crecen lechugas, acelgas o tomates aunque afuera hiele.",
+      },
+    ],
+  },
+  {
+    id: "foco",
+    name: "Foco de filamento",
+    group: "componentes",
+    summary:
+      "Un foquito de linterna: un alambre finito brilla de tanto calentarse.",
+    notes: [
+      {
+        title: "Filamento",
+        text: "El alambre en espiral. Cuando pasa la corriente se pone al rojo y alumbra.",
+      },
+      {
+        title: "Rosca y punta",
+        text: "Son sus dos contactos: la corriente entra por uno y sale por el otro.",
+      },
+      {
+        title: "Da calor",
+        text: "Casi toda la energía se le va en calor. Un LED alumbra igual y gasta mucho menos.",
+      },
+    ],
+  },
+  {
+    id: "semaforo",
+    name: "Semáforo de maqueta",
+    group: "sensores",
+    summary:
+      "Tres luces, roja, amarilla y verde, para armar un cruce de juguete con LED.",
+    notes: [
+      {
+        title: "Tres luces",
+        text: "Rojo arriba, amarillo al medio y verde abajo, como en la calle.",
+      },
+      {
+        title: "Viseras",
+        text: "Le dan sombra a cada luz para que se vea bien aunque haya sol.",
+      },
+      {
+        title: "Por dentro",
+        text: "Cada luz es un LED con su resistencia. El Arduino los prende por turnos.",
       },
     ],
   },

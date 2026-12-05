@@ -542,6 +542,7 @@ export const modules: Module[] = [
             summary: "Mantiene el mismo voltaje en los dos tipos de conexión.",
           },
           {
+            model: "foco",
             name: "Foco 1 y foco 2",
             summary:
               "Cada foco se comporta como una resistencia: mientras más potencia recibe, más brilla.",
@@ -1114,7 +1115,7 @@ export const modules: Module[] = [
               "Limita la corriente que entra por la base, para proteger el transistor y la señal que lo controla.",
           },
           {
-            model: "motor",
+            model: "foco",
             name: "Foco",
             summary:
               "La carga: pide hasta 200 mA, diez veces más de lo que puede dar un pin de Arduino.",

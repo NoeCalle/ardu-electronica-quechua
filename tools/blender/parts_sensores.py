@@ -325,6 +325,45 @@ def dht11():
         mark(label, (x, -0.82, 5.6), 1.5, silk, rot=(90, 0, 0))
 
 
+@part("dht22")
+def dht22():
+    """DHT22 (AM2302) en módulo: el hermano mayor del DHT11, blanco y más grande."""
+    m = M()
+    pcb = mat("dht22-pcb", "#1d2330", 0.5)
+    white = mat("dht22", "#eeeee8", 0.5)
+    silk = mat("dht-serigrafia", "#e8e8e2", 0.6)
+    # Plaquita de 18 × 32 mm; el sensor sobresale por arriba con su oreja para el tornillo.
+    box((0, 0, 16), (18, 1.6, 32), pcb, bevel=0.25)
+
+    # Sensor: caja blanca de 15,1 × 25 × 7,7 mm con rejilla de 4 × 6 ventanas y una oreja arriba.
+    depth = 7.7
+    y_face = -0.8 - depth
+    z0, h = 14.0, 25.0  # base y alto de la caja
+    body = box((0, -0.8 - depth / 2, z0 + h / 2), (15.1, depth, h), white, bevel=0.4)
+    ear = box((0, -0.8 - 1.0, z0 + h + 3.2), (8.4, 2.0, 7.0), white, bevel=0.5)
+    cut(ear, cyl((0, -1.8, z0 + h + 3.6), 1.6, 4, white, axis="y", verts=24))
+    holes = []
+    for col in range(4):
+        for row in range(6):
+            holes.append(box((-4.65 + col * 3.1, y_face, z0 + 3.6 + row * 3.3), (2.1, 2.4, 2.3), white))
+    cut(body, join(holes))
+    box((0, y_face + 0.9, z0 + h / 2 + 0.6), (13.2, 0.2, 20.5), m["black"])  # el fondo oscuro tras la rejilla
+    # Escalón por donde salen las 4 patas, soldadas a la plaquita.
+    box((0, -0.8 - 0.8, z0 - 0.6), (15.1, 1.6, 1.2), white, bevel=0.2)
+    for x in (-3.81, -1.27, 1.27, 3.81):
+        wire([(x, -1.4, z0 - 1.0), (x, -1.4, z0 - 2.6), (x, 1.4, z0 - 2.6)], 0.25, m["metal"], square=True)
+        cyl((x, 0.9, z0 - 2.6), 0.7, 0.3, m["metal"], axis="y", verts=12)
+
+    # Resistencia de 10 kΩ y condensador de montaje superficial, y los 3 pines acodados.
+    boxes([((-4.6, -1.1, 8.4), (2.0, 0.6, 1.2))], m["black"])
+    boxes([((-5.5, -1.1, 8.4), (0.4, 0.66, 1.3)), ((-3.7, -1.1, 8.4), (0.4, 0.66, 1.3))], m["metal"])
+    boxes([((4.6, -1.1, 8.4), (2.0, 0.6, 1.2))], mat("smd-cap", "#b58a5a", 0.5))
+    boxes([((5.5, -1.1, 8.4), (0.4, 0.66, 1.3)), ((3.7, -1.1, 8.4), (0.4, 0.66, 1.3))], m["metal"])
+    right_angle_header((-2.54, 0, 2.54), m["gold"], -0.8, 2.6, 9.5, m["black"])
+    for x, label in ((-4.2, "+"), (0, "OUT"), (4.2, "−")):
+        mark(label, (x, -0.82, 5.6), 1.5, silk, rot=(90, 0, 0))
+
+
 @part("sensor-suelo")
 def soil_sensor():
     m = M()

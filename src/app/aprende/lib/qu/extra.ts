@@ -136,6 +136,42 @@ const dict: Record<string, string> = {
   "Camas de cultivo": "Tarpuna camakuna",
   "Aquí crecen lechugas, acelgas o tomates aunque afuera hiele.":
     "Kaypim lechuga, acelga utaq tomate wiñan, hawapi qasaptinpas.",
+  "Sensor DHT22": "DHT22 sensor",
+  "El hermano mayor del DHT11: blanco, más grande y mucho más preciso.":
+    "DHT11-pa kuraq wawqin: yuraq, aswan hatun, aswan allintataq tupun.",
+  "Medio grado": "Kuskan grado",
+  "Se equivoca medio grado como máximo. Por eso sirve para una incubadora.":
+    "Kuskan gradollatam pantan. Chayraykum incubadorapaq allin.",
+  "Bajo cero": "0 °C-manta uray",
+  "Mide de −40 a 80 °C: sirve para vigilar las heladas.":
+    "−40 °C-manta 80 °C-kamam tupun: qasakunata qawapanapaq allin.",
+  "Se conecta igual": "Kikillantam tinkikun",
+  "5 V, datos y GND, como el DHT11. En el programa solo cambia DHT11 por DHT22.":
+    "5 V, willakuy, GND, DHT11 hina. Programapiqa DHT11-llatam DHT22-man tikranki.",
+  "Foco de filamento": "Filamentoyuq foco",
+  "Un foquito de linterna: un alambre finito brilla de tanto calentarse.":
+    "Linternapa uchuy foconmi: ñañu alambrem achka quñikuspa kanchan.",
+  Filamento: "Filamento",
+  "El alambre en espiral. Cuando pasa la corriente se pone al rojo y alumbra.":
+    "Muyu-muyu alambre. Corriente pasaptinmi pukayaspa kanchan.",
+  "Rosca y punta": "Rosca, puntapas",
+  "Son sus dos contactos: la corriente entra por uno y sale por el otro.":
+    "Iskay contactonmi: corrienteqa hukninta yaykun, hukninta lluqsin.",
+  "Da calor": "Quñita qun",
+  "Casi toda la energía se le va en calor. Un LED alumbra igual y gasta mucho menos.":
+    "Yaqa lliw kallpanmi quñipi tukukun. LED-qa kikillantam kanchan, aswan pisitataq gastan.",
+  "Semáforo de maqueta": "Maquetapa semaforon",
+  "Tres luces, roja, amarilla y verde, para armar un cruce de juguete con LED.":
+    "Kimsa kanchay, puka, qillu, qumirpas, LED-kunawan pukllana ñan tupanakuyta ruranapaq.",
+  "Tres luces": "Kimsa kanchay",
+  "Rojo arriba, amarillo al medio y verde abajo, como en la calle.":
+    "Puka hanaqpi, qillu chawpipi, qumirñataq urapi, callepi hina.",
+  Viseras: "Viserakuna",
+  "Le dan sombra a cada luz para que se vea bien aunque haya sol.":
+    "Sapa kanchaytam llantuchin, inti kaptinpas allinta rikukunanpaq.",
+  "Por dentro": "Ukunpi",
+  "Cada luz es un LED con su resistencia. El Arduino los prende por turnos.":
+    "Sapa kanchaymi resistencianwan LED. Arduinom turnollapi hapichin.",
 };
 
 export default dict;

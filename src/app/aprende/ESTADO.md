@@ -1,7 +1,8 @@
 # Estado del curso «Aprende electrónica»
 
-Nota de traspaso para continuar el trabajo en otra conversación. Rama: `claude/aprende-electronica`.
-Todavía no hay pull request (se abrirá cuando lo pida el autor del proyecto).
+Nota de traspaso para continuar el trabajo en otra conversación. El curso vive en su propio repositorio,
+`NoeCalle/ardu-electronica-quechua` (rama `main`). La rama `claude/aprende-electronica` de `quipulabs`
+quedó como copia antigua: ya no se trabaja ahí.
 
 ## Qué hay
 
@@ -9,7 +10,7 @@ Todavía no hay pull request (se abrirá cuando lo pida el autor del proyecto).
   piezas, retos, preguntas y un simulador (`components/*-simulator.tsx`, registrados en
   `components/workspace.tsx`).
 - 16 de esas lecciones son proyectos (`proyecto-*`), enlazados desde las tarjetas de `lib/projects.ts`.
-- Biblioteca de 37 piezas en 3D (`public/aprende/models/`, catálogo en `lib/models.ts`), generadas con
+- Biblioteca de 38 piezas en 3D (`public/aprende/models/`, catálogo en `lib/models.ts`), generadas con
   Blender desde `tools/blender/` (ver su README).
 - Todo el curso en español y en quechua chanka (Ayacucho): diccionarios en `lib/qu/`, reglas y
   términos en `lib/qu/GLOSARIO.md`.
@@ -33,11 +34,8 @@ Todavía no hay pull request (se abrirá cuando lo pida el autor del proyecto).
    proyectos.
 2. **Probar en un celular real.** Solo se simuló el tamaño de pantalla.
 3. **Probar los programas de Arduino en una placa real.** Ninguno se ha compilado ni cargado.
-4. **Vista previa del sitio:** falta decidir entre activar en Netlify la vista de la rama o abrir un
-   pull request en borrador.
-5. **Modelo 3D del DHT22.** La incubadora lo usa, pero en la biblioteca solo está el DHT11; en esa
-   lección la pieza aparece sin imagen. Tampoco están en el catálogo `foco` ni `semaforo`.
-6. **Retos de los 16 proyectos:** no hay prueba automática de que cada uno se pueda resolver.
+4. **Vista previa del sitio:** falta decidir cómo publicarlo desde el repositorio propio.
+5. **Retos de los 16 proyectos:** no hay prueba automática de que cada uno se pueda resolver.
 
 ## Límites conocidos
 
