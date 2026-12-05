@@ -46,6 +46,22 @@ import LessonThumb from "./lesson-thumb";
 import OhmSimulator, { INITIAL_READING, OhmReading } from "./ohm-simulator";
 import PartViewer from "./part-viewer";
 import PowerSimulator from "./power-simulator";
+import PotatoSimulator from "./potato-simulator";
+import PlantalertSimulator from "./plantalert-simulator";
+import NightlightSimulator from "./nightlight-simulator";
+import DiceSimulator from "./dice-simulator";
+import ReflexSimulator from "./reflex-simulator";
+import PianoSimulator from "./piano-simulator";
+import FrostSimulator from "./frost-simulator";
+import CounterSimulator from "./counter-simulator";
+import IrrigationSimulator from "./irrigation-simulator";
+import TroughSimulator from "./trough-simulator";
+import CoopSimulator from "./coop-simulator";
+import IncubatorSimulator from "./incubator-simulator";
+import WeatherSimulator from "./weather-simulator";
+import TankSimulator from "./tank-simulator";
+import RoverSimulator from "./rover-simulator";
+import LampSimulator from "./lamp-simulator";
 import ProtoboardSimulator from "./protoboard-simulator";
 import MultimeterSimulator from "./multimeter-simulator";
 import DividerSimulator from "./divider-simulator";
@@ -340,6 +356,22 @@ const FLAG_SIMULATORS: Partial<Record<Widget, ComponentType<SimProps>>> = {
   sensor: SensorSimulator,
   pwm: PwmSimulator,
   traffic: TrafficSimulator,
+  potato: PotatoSimulator,
+  plantalert: PlantalertSimulator,
+  nightlight: NightlightSimulator,
+  dice: DiceSimulator,
+  reflex: ReflexSimulator,
+  piano: PianoSimulator,
+  frost: FrostSimulator,
+  counter: CounterSimulator,
+  irrigation: IrrigationSimulator,
+  trough: TroughSimulator,
+  coop: CoopSimulator,
+  incubator: IncubatorSimulator,
+  weather: WeatherSimulator,
+  tank: TankSimulator,
+  rover: RoverSimulator,
+  lamp: LampSimulator,
   protoboard: ProtoboardSimulator,
   multimeter: MultimeterSimulator,
   divider: DividerSimulator,

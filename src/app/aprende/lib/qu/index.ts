@@ -13,12 +13,28 @@ import cur4 from "./cur-4";
 import data from "./data";
 import extra from "./extra";
 import home from "./home";
+import proy1 from "./proy-1";
+import proy2 from "./proy-2";
+import proy3 from "./proy-3";
+import proy4 from "./proy-4";
+import proy5 from "./proy-5";
+import proy6 from "./proy-6";
+import proy7 from "./proy-7";
+import proy8 from "./proy-8";
 import simsA from "./sims-a";
 import simsB from "./sims-b";
 import simsC from "./sims-c";
 import ui from "./ui";
 
 const qu: Record<string, string> = {
+  ...proy1,
+  ...proy2,
+  ...proy3,
+  ...proy4,
+  ...proy5,
+  ...proy6,
+  ...proy7,
+  ...proy8,
   ...adv1,
   ...adv2,
   ...adv3,

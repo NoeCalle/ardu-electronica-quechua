@@ -48,6 +48,7 @@ export const projects: Project[] = [
   // ── Básico: sin programar ──
   {
     id: "pila-de-papas",
+    lesson: "proyecto-pila-de-papas",
     level: "basico",
     theme: "sierra",
     icon: "papa",
@@ -59,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     id: "maceta-que-avisa",
+    lesson: "proyecto-maceta-que-avisa",
     level: "basico",
     theme: "sierra",
     icon: "brote",
@@ -71,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     id: "luz-de-noche",
+    lesson: "proyecto-luz-de-noche",
     level: "basico",
     theme: "casa",
     icon: "luna",
@@ -95,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     id: "dado-electronico",
+    lesson: "proyecto-dado-electronico",
     level: "intermedio",
     theme: "juego",
     icon: "dado",
@@ -107,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     id: "juego-de-reflejos",
+    lesson: "proyecto-juego-de-reflejos",
     level: "intermedio",
     theme: "juego",
     icon: "rayo",
@@ -119,6 +124,7 @@ export const projects: Project[] = [
   },
   {
     id: "piano-de-papas",
+    lesson: "proyecto-piano-de-papas",
     level: "intermedio",
     theme: "juego",
     icon: "nota",
@@ -131,6 +137,7 @@ export const projects: Project[] = [
   },
   {
     id: "alarma-de-helada",
+    lesson: "proyecto-alarma-de-helada",
     level: "intermedio",
     theme: "sierra",
     icon: "copo",
@@ -143,6 +150,7 @@ export const projects: Project[] = [
   },
   {
     id: "contador-de-alpacas",
+    lesson: "proyecto-contador-de-alpacas",
     level: "intermedio",
     theme: "sierra",
     icon: "alpaca",
@@ -175,6 +183,7 @@ export const projects: Project[] = [
   },
   {
     id: "riego-automatico",
+    lesson: "proyecto-riego-automatico",
     level: "avanzado",
     theme: "sierra",
     icon: "gota",
@@ -193,6 +202,7 @@ export const projects: Project[] = [
   },
   {
     id: "bebedero-automatico",
+    lesson: "proyecto-bebedero-automatico",
     level: "avanzado",
     theme: "sierra",
     icon: "bebedero",
@@ -204,6 +214,7 @@ export const projects: Project[] = [
   },
   {
     id: "puerta-del-gallinero",
+    lesson: "proyecto-puerta-del-gallinero",
     level: "avanzado",
     theme: "sierra",
     icon: "puerta",
@@ -215,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     id: "incubadora",
+    lesson: "proyecto-incubadora",
     level: "avanzado",
     theme: "sierra",
     icon: "huevo",
@@ -232,6 +244,7 @@ export const projects: Project[] = [
   },
   {
     id: "estacion-del-clima",
+    lesson: "proyecto-estacion-del-clima",
     level: "avanzado",
     theme: "sierra",
     icon: "nube",
@@ -250,6 +263,7 @@ export const projects: Project[] = [
   },
   {
     id: "vigia-del-reservorio",
+    lesson: "proyecto-vigia-del-reservorio",
     level: "avanzado",
     theme: "sierra",
     icon: "olas",
@@ -262,6 +276,7 @@ export const projects: Project[] = [
   },
   {
     id: "carrito-esquiva",
+    lesson: "proyecto-carrito-esquiva",
     level: "avanzado",
     theme: "juego",
     icon: "carrito",
@@ -280,6 +295,7 @@ export const projects: Project[] = [
   },
   {
     id: "lampara-solar",
+    lesson: "proyecto-lampara-solar",
     level: "avanzado",
     theme: "casa",
     icon: "sol",

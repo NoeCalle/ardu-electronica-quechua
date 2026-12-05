@@ -1,3 +1,19 @@
+import proyectoPilaDePapas from "./lessons/proyecto-pila-de-papas";
+import proyectoMacetaQueAvisa from "./lessons/proyecto-maceta-que-avisa";
+import proyectoLuzDeNoche from "./lessons/proyecto-luz-de-noche";
+import proyectoDadoElectronico from "./lessons/proyecto-dado-electronico";
+import proyectoJuegoDeReflejos from "./lessons/proyecto-juego-de-reflejos";
+import proyectoPianoDePapas from "./lessons/proyecto-piano-de-papas";
+import proyectoAlarmaDeHelada from "./lessons/proyecto-alarma-de-helada";
+import proyectoContadorDeAlpacas from "./lessons/proyecto-contador-de-alpacas";
+import proyectoRiegoAutomatico from "./lessons/proyecto-riego-automatico";
+import proyectoBebederoAutomatico from "./lessons/proyecto-bebedero-automatico";
+import proyectoPuertaDelGallinero from "./lessons/proyecto-puerta-del-gallinero";
+import proyectoIncubadora from "./lessons/proyecto-incubadora";
+import proyectoEstacionDelClima from "./lessons/proyecto-estacion-del-clima";
+import proyectoVigiaDelReservorio from "./lessons/proyecto-vigia-del-reservorio";
+import proyectoCarritoEsquiva from "./lessons/proyecto-carrito-esquiva";
+import proyectoLamparaSolar from "./lessons/proyecto-lampara-solar";
 import divisorDeVoltaje from "./lessons/divisor-de-voltaje";
 import elMultimetro from "./lessons/el-multimetro";
 import energiaSolar from "./lessons/energia-solar";
@@ -1168,6 +1184,12 @@ export const modules: Module[] = [
     lessons: [laProtoboard, elMultimetro, divisorDeVoltaje],
   },
   {
+    id: "proyectos-basico",
+    level: "basico",
+    title: "Primeros proyectos",
+    lessons: [proyectoPilaDePapas, proyectoMacetaQueAvisa, proyectoLuzDeNoche],
+  },
+  {
     id: "digital",
     level: "intermedio",
     title: "Lo digital",
@@ -2233,6 +2255,18 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: "proyectos-arduino",
+    level: "intermedio",
+    title: "Proyectos con Arduino",
+    lessons: [
+      proyectoDadoElectronico,
+      proyectoJuegoDeReflejos,
+      proyectoPianoDePapas,
+      proyectoAlarmaDeHelada,
+      proyectoContadorDeAlpacas,
+    ],
+  },
+  {
     id: "sensores",
     level: "avanzado",
     title: "Sensores del mundo real",
@@ -2254,7 +2288,21 @@ export const modules: Module[] = [
     id: "proyectos-sierra",
     level: "avanzado",
     title: "Proyectos de la sierra",
-    lessons: [proyectoFitotoldo],
+    lessons: [
+      proyectoFitotoldo,
+      proyectoRiegoAutomatico,
+      proyectoBebederoAutomatico,
+      proyectoPuertaDelGallinero,
+      proyectoIncubadora,
+      proyectoEstacionDelClima,
+      proyectoVigiaDelReservorio,
+    ],
+  },
+  {
+    id: "proyectos-mas",
+    level: "avanzado",
+    title: "Más proyectos",
+    lessons: [proyectoCarritoEsquiva, proyectoLamparaSolar],
   },
 ];
 
