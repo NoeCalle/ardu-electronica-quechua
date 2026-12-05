@@ -624,7 +624,6 @@ def ultrasonic():
         cyl((x, -6.8, 10), 8, 12, m["metal"], axis="y", verts=48)
         cyl((x, -12.85, 10), 6.6, 0.1, m["black"], axis="y", verts=48)
     box((0, -2.2, 17.2), (10, 3.4, 3.4), m["metal"], bevel=1)
-    text("HC-SR04", (0, -0.85, 2.6), 2.6, m["white"], rot=(90, 0, 0))
     for i in range(4):
         box((-3.81 + i * 2.54, 1.6, -3), (0.64, 0.64, 9), m["gold"])
 
@@ -687,7 +686,7 @@ def greenhouse():
     green = mat("hoja", "#3f9a4f", 0.7)
     for i in range(7):
         for y in (-22, 0, 22):
-            sphere((-48 + i * 16, y, 10), 4.4, green, scale=(1, 1, 0.8))
+            sphere((-48 + i * 16, y, 10), 4.4, green, scale=(1, 1, 0.8), segments=12)
     for x in (-58, -29, 0, 29, 58):
         arc = [(x, 40 * math.cos(math.pi * k / 16), 6 + 40 * math.sin(math.pi * k / 16)) for k in range(17)]
         wire(arc, 0.9, mat("palo", "#8a6a45", 0.8))

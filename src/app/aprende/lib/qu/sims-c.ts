@@ -88,7 +88,7 @@ const dict: Record<string, string> = {
   "Programa del semáforo": "Semaforopa programan",
   Verde: "Qumir",
   Rojo: "Puka",
-  "Botón del peatón": "Puriqpa botonnin",
+  "Botón del peatón": "Chakipi puriqpa botonnin",
   "Pedido recibido": "Mañakuy chaskisqa",
   "Púlsalo para pedir paso": "Chimpayta mañakunaykipaq ñitiy",
   "Solo actúa en verde": "Qumirpillam llamkan",
