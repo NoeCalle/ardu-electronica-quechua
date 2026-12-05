@@ -4,7 +4,18 @@ import Link from "next/link";
 import { ComponentType, ReactNode, useEffect, useRef, useState } from "react";
 import { parts } from "../lib/board";
 import { MODEL_GROUPS, getModel, modelThumb, models } from "../lib/models";
-import { Challenge, HighlightIcon, Widget, getLesson, getNextLesson, lessonNumberLabel, lessons, levels, modules, readyLessons } from "../lib/curriculum";
+import {
+  Challenge,
+  HighlightIcon,
+  Widget,
+  getLesson,
+  getNextLesson,
+  lessonNumberLabel,
+  lessons,
+  levels,
+  modules,
+  readyLessons,
+} from "../lib/curriculum";
 import { useLang } from "../lib/i18n";
 import { useClock, useProgress } from "../lib/progress";
 import {
@@ -35,6 +46,18 @@ import LessonThumb from "./lesson-thumb";
 import OhmSimulator, { INITIAL_READING, OhmReading } from "./ohm-simulator";
 import PartViewer from "./part-viewer";
 import PowerSimulator from "./power-simulator";
+import ProtoboardSimulator from "./protoboard-simulator";
+import MultimeterSimulator from "./multimeter-simulator";
+import DividerSimulator from "./divider-simulator";
+import DhtSimulator from "./dht-simulator";
+import SoilSimulator from "./soil-simulator";
+import DistanceSimulator from "./distance-simulator";
+import RelaySimulator from "./relay-simulator";
+import ServoSimulator from "./servo-simulator";
+import BuzzerSimulator from "./buzzer-simulator";
+import SolarSimulator from "./solar-simulator";
+import LoggerSimulator from "./logger-simulator";
+import GreenhouseSimulator from "./greenhouse-simulator";
 import SeriesSimulator from "./series-simulator";
 import BlinkSimulator from "./blink-simulator";
 import ButtonSimulator from "./button-simulator";
@@ -78,14 +101,25 @@ const highlightIcons: Record<HighlightIcon, ReactNode> = {
   trace: <TraceIcon />,
 };
 
-const dateFormat = new Intl.DateTimeFormat("es-PE", { day: "2-digit", month: "short", year: "numeric" });
-const timeFormat = new Intl.DateTimeFormat("es-PE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+const dateFormat = new Intl.DateTimeFormat("es-PE", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+});
+const timeFormat = new Intl.DateTimeFormat("es-PE", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
 
 function Clock() {
   const now = useClock();
   return (
     <div className="ap-clock" aria-hidden>
-      <span>{now ? dateFormat.format(now).replace(/\./g, "") : "-- --- ----"}</span>
+      <span>
+        {now ? dateFormat.format(now).replace(/\./g, "") : "-- --- ----"}
+      </span>
       <span>{now ? timeFormat.format(now) : "--:--:--"}</span>
     </div>
   );
@@ -94,7 +128,9 @@ function Clock() {
 function ProgressCard({ moduleTitle }: { moduleTitle: string }) {
   const { completed } = useProgress();
   const { t } = useLang();
-  const done = readyLessons.filter((lesson) => completed.includes(lesson.slug)).length;
+  const done = readyLessons.filter((lesson) =>
+    completed.includes(lesson.slug),
+  ).length;
 
   return (
     <div className="ap-progress-card">
@@ -110,7 +146,12 @@ function ProgressCard({ moduleTitle }: { moduleTitle: string }) {
             aria-valuenow={done}
             aria-label={t("Lecciones completadas")}
           >
-            <div className="ap-progress-fill" style={{ width: `max(12px, ${(done / readyLessons.length) * 100}%)` }} />
+            <div
+              className="ap-progress-fill"
+              style={{
+                width: `max(12px, ${(done / readyLessons.length) * 100}%)`,
+              }}
+            />
           </div>
           <span className="ap-progress-count">
             {done}/{readyLessons.length}
@@ -121,7 +162,13 @@ function ProgressCard({ moduleTitle }: { moduleTitle: string }) {
   );
 }
 
-function LessonList({ current, onNavigate }: { current: string; onNavigate?: () => void }) {
+function LessonList({
+  current,
+  onNavigate,
+}: {
+  current: string;
+  onNavigate?: () => void;
+}) {
   const { completed } = useProgress();
   const { t, loc } = useLang();
   return (
@@ -129,10 +176,16 @@ function LessonList({ current, onNavigate }: { current: string; onNavigate?: () 
       {loc(modules).map((module, moduleIndex) => (
         <div key={module.id}>
           {modules[moduleIndex - 1]?.level !== module.level && (
-            <p className={`ap-group-level is-${module.level}`}>{t("Nivel {nombre}", { nombre: loc(levels).find((level) => level.id === module.level)!.title })}</p>
+            <p className={`ap-group-level is-${module.level}`}>
+              {t("Nivel {nombre}", {
+                nombre: loc(levels).find((level) => level.id === module.level)!
+                  .title,
+              })}
+            </p>
           )}
           <p className="ap-group-title">
-            <span>{t("Módulo {n}", { n: moduleIndex + 1 })}</span> {module.title}
+            <span>{t("Módulo {n}", { n: moduleIndex + 1 })}</span>{" "}
+            {module.title}
           </p>
           <ol className="ap-lesson-list">
             {module.lessons.map((lesson) => {
@@ -141,8 +194,14 @@ function LessonList({ current, onNavigate }: { current: string; onNavigate?: () 
               const className = `ap-lesson-row${done ? " is-done" : ""}${lesson.slug === current ? " is-current" : ""}${lesson.ready ? "" : " is-locked"}`;
               return (
                 <li key={lesson.slug}>
-                  <Link href={`/aprende/leccion/${lesson.slug}`} className={className} onClick={onNavigate}>
-                    <span className={`ap-lesson-badge${done ? " is-done" : ""}`}>
+                  <Link
+                    href={`/aprende/leccion/${lesson.slug}`}
+                    className={className}
+                    onClick={onNavigate}
+                  >
+                    <span
+                      className={`ap-lesson-badge${done ? " is-done" : ""}`}
+                    >
                       {done ? (
                         <CheckIcon width={18} height={18} />
                       ) : lesson.ready ? (
@@ -153,7 +212,11 @@ function LessonList({ current, onNavigate }: { current: string; onNavigate?: () 
                     </span>
                     <span className="ap-lesson-text">
                       <span className="ap-lesson-title">{lesson.title}</span>
-                      <span className="ap-lesson-sub">{lesson.ready ? lesson.subtitle : `${lesson.subtitle} · ${t("próximamente")}`}</span>
+                      <span className="ap-lesson-sub">
+                        {lesson.ready
+                          ? lesson.subtitle
+                          : `${lesson.subtitle} · ${t("próximamente")}`}
+                      </span>
                     </span>
                   </Link>
                 </li>
@@ -166,7 +229,17 @@ function LessonList({ current, onNavigate }: { current: string; onNavigate?: () 
   );
 }
 
-function SheetFrame({ title, meta, onClose, children }: { title: string; meta?: string; onClose: () => void; children: ReactNode }) {
+function SheetFrame({
+  title,
+  meta,
+  onClose,
+  children,
+}: {
+  title: string;
+  meta?: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
   const { t } = useLang();
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -176,12 +249,27 @@ function SheetFrame({ title, meta, onClose, children }: { title: string; meta?: 
 
   return (
     <div className="ap-sheet-layer">
-      <button type="button" className="ap-sheet-scrim" aria-label={t("Cerrar")} onClick={onClose} />
-      <section className="ap-sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <button
+        type="button"
+        className="ap-sheet-scrim"
+        aria-label={t("Cerrar")}
+        onClick={onClose}
+      />
+      <section
+        className="ap-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
         <header className="ap-sheet-head">
           <h2>{title}</h2>
           {meta && <span className="ap-sheet-meta">{meta}</span>}
-          <button type="button" className="ap-icon-button" onClick={onClose} aria-label={t("Cerrar")}>
+          <button
+            type="button"
+            className="ap-icon-button"
+            onClick={onClose}
+            aria-label={t("Cerrar")}
+          >
             <CloseIcon />
           </button>
         </header>
@@ -194,7 +282,12 @@ function SheetFrame({ title, meta, onClose, children }: { title: string; meta?: 
 // Trazos de circuito decorativos detrás del espacio de trabajo (solo en pantallas grandes).
 function CircuitBackdrop() {
   return (
-    <svg className="ap-backdrop" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <svg
+      className="ap-backdrop"
+      viewBox="0 0 1600 1000"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+    >
       <g className="ap-backdrop-lines">
         <path d="M120 150h620l40-40h260" />
         <path d="M100 210v120M100 210h40" />
@@ -247,18 +340,43 @@ const FLAG_SIMULATORS: Partial<Record<Widget, ComponentType<SimProps>>> = {
   sensor: SensorSimulator,
   pwm: PwmSimulator,
   traffic: TrafficSimulator,
+  protoboard: ProtoboardSimulator,
+  multimeter: MultimeterSimulator,
+  divider: DividerSimulator,
+  dht: DhtSimulator,
+  soil: SoilSimulator,
+  distance: DistanceSimulator,
+  relay: RelaySimulator,
+  servo: ServoSimulator,
+  buzzer: BuzzerSimulator,
+  solar: SolarSimulator,
+  logger: LoggerSimulator,
+  greenhouse: GreenhouseSimulator,
 };
 
-function isSolved(challenge: Challenge, selected: string | null, reading: OhmReading, flags: string[]) {
+function isSolved(
+  challenge: Challenge,
+  selected: string | null,
+  reading: OhmReading,
+  flags: string[],
+) {
   if (challenge.kind === "part") return selected === challenge.target;
   if (challenge.kind === "flag") return flags.includes(challenge.flag);
   if (challenge.kind === "burn") return reading.burnt;
   if (reading.burnt) return false;
   if (challenge.max === 0) return reading.milliamps === 0;
-  return reading.milliamps >= challenge.min && reading.milliamps <= challenge.max;
+  return (
+    reading.milliamps >= challenge.min && reading.milliamps <= challenge.max
+  );
 }
 
-export default function Workspace({ slug, initialPart = null }: { slug: string; initialPart?: string | null }) {
+export default function Workspace({
+  slug,
+  initialPart = null,
+}: {
+  slug: string;
+  initialPart?: string | null;
+}) {
   const { t, loc } = useLang();
   const lesson = loc(getLesson(slug)!);
   const next = loc(getNextLesson(slug));
@@ -274,16 +392,23 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
   const viewerModel = loc(getModel(viewerId));
   const [challengeIndex, setChallengeIndex] = useState(0);
   const [building, setBuilding] = useState(false);
-  const buildScene = lesson.assembly ? loc(assemblyScenes[lesson.assembly]) : undefined;
+  const buildScene = lesson.assembly
+    ? loc(assemblyScenes[lesson.assembly])
+    : undefined;
   const stripRef = useRef<HTMLDivElement>(null);
   const { completed, reset } = useProgress();
 
-  const doneCount = readyLessons.filter((item) => completed.includes(item.slug)).length;
+  const doneCount = readyLessons.filter((item) =>
+    completed.includes(item.slug),
+  ).length;
   const isBoard = lesson.widget === "board" || lesson.widget === "energy";
   const challenges = lesson.challenges ?? [];
   const challenge = challenges[challengeIndex];
-  const solved = challenge ? isSolved(challenge, selected, reading, flags) : false;
-  const allSolved = challengeIndex >= challenges.length && challenges.length > 0;
+  const solved = challenge
+    ? isSolved(challenge, selected, reading, flags)
+    : false;
+  const allSolved =
+    challengeIndex >= challenges.length && challenges.length > 0;
   const close = () => setSheet(null);
 
   const pickPart = (id: string) => {
@@ -291,19 +416,62 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
     close();
   };
 
-  const toggleSheet = (value: Exclude<Sheet, null>) => setSheet(sheet === value ? null : value);
+  const toggleSheet = (value: Exclude<Sheet, null>) =>
+    setSheet(sheet === value ? null : value);
 
-  const navItems: { key: string; label: string; icon: ReactNode; active: boolean; href?: string; onClick?: () => void }[] = [
-    { key: "home", label: t("Inicio"), icon: <HomeIcon />, active: false, href: "/aprende" },
-    { key: "lessons", label: t("Lecciones"), icon: <BookIcon />, active: sheet === "lessons", onClick: () => toggleSheet("lessons") },
-    { key: "parts", label: t("Piezas"), icon: <ChipIcon />, active: sheet === "parts", onClick: () => toggleSheet("parts") },
-    { key: "sim", label: t("Simular"), icon: <PlayIcon />, active: !sheet && slug === SIMULATOR_SLUG, href: `/aprende/leccion/${SIMULATOR_SLUG}` },
-    { key: "settings", label: t("Ajustes"), icon: <GearIcon />, active: sheet === "settings", onClick: () => toggleSheet("settings") },
+  const navItems: {
+    key: string;
+    label: string;
+    icon: ReactNode;
+    active: boolean;
+    href?: string;
+    onClick?: () => void;
+  }[] = [
+    {
+      key: "home",
+      label: t("Inicio"),
+      icon: <HomeIcon />,
+      active: false,
+      href: "/aprende",
+    },
+    {
+      key: "lessons",
+      label: t("Lecciones"),
+      icon: <BookIcon />,
+      active: sheet === "lessons",
+      onClick: () => toggleSheet("lessons"),
+    },
+    {
+      key: "parts",
+      label: t("Piezas"),
+      icon: <ChipIcon />,
+      active: sheet === "parts",
+      onClick: () => toggleSheet("parts"),
+    },
+    {
+      key: "sim",
+      label: t("Simular"),
+      icon: <PlayIcon />,
+      active: !sheet && slug === SIMULATOR_SLUG,
+      href: `/aprende/leccion/${SIMULATOR_SLUG}`,
+    },
+    {
+      key: "settings",
+      label: t("Ajustes"),
+      icon: <GearIcon />,
+      active: sheet === "settings",
+      onClick: () => toggleSheet("settings"),
+    },
   ];
 
   const renderNavItem = (item: (typeof navItems)[number], className: string) =>
     item.href ? (
-      <Link key={item.key} href={item.href} className={`${className}${item.active ? " is-active" : ""}`} aria-label={item.label}>
+      <Link
+        key={item.key}
+        href={item.href}
+        className={`${className}${item.active ? " is-active" : ""}`}
+        aria-label={item.label}
+      >
         {item.icon}
         <span>{item.label}</span>
       </Link>
@@ -321,14 +489,20 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
       </button>
     );
 
-  const FlagSimulator = lesson.widget ? FLAG_SIMULATORS[lesson.widget] : undefined;
+  const FlagSimulator = lesson.widget
+    ? FLAG_SIMULATORS[lesson.widget]
+    : undefined;
   let stage: ReactNode;
   if (!lesson.ready) {
     stage = (
       <div className="ap-stage ap-stage-soon">
         <LessonThumb thumb={lesson.thumb} image={lesson.image} />
         <p className="ap-eyebrow-strong">{t("Próximamente")}</p>
-        <p>{t("Esta lección todavía está en preparación. Mientras tanto, sigue con las que ya están disponibles.")}</p>
+        <p>
+          {t(
+            "Esta lección todavía está en preparación. Mientras tanto, sigue con las que ya están disponibles.",
+          )}
+        </p>
         <Link href="/aprende" className="ap-button">
           {t("Volver al inicio")}
         </Link>
@@ -350,13 +524,25 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
     );
   }
 
-  const mainLabel = isBoard ? t("Explorar la placa") : t("Probar en el simulador");
-  if (building && buildScene) stage = <Assembly scene={buildScene} doneLabel={mainLabel} onDone={() => setBuilding(false)} />;
+  const mainLabel = isBoard
+    ? t("Explorar la placa")
+    : t("Probar en el simulador");
+  if (building && buildScene)
+    stage = (
+      <Assembly
+        scene={buildScene}
+        doneLabel={mainLabel}
+        onDone={() => setBuilding(false)}
+      />
+    );
 
   const partList = isBoard
     ? [...boardParts].sort((a, b) => {
         if (lesson.widget !== "energy") return 0;
-        return Number(ENERGY_FOCUS.includes(b.id)) - Number(ENERGY_FOCUS.includes(a.id));
+        return (
+          Number(ENERGY_FOCUS.includes(b.id)) -
+          Number(ENERGY_FOCUS.includes(a.id))
+        );
       })
     : [];
 
@@ -374,18 +560,26 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
         >
           {railOpen ? <ChevronLeftIcon /> : <ChevronRightIcon />}
         </button>
-        <nav className="ap-rail-nav">{navItems.map((item) => renderNavItem(item, "ap-rail-item"))}</nav>
+        <nav className="ap-rail-nav">
+          {navItems.map((item) => renderNavItem(item, "ap-rail-item"))}
+        </nav>
         <p className="ap-rail-credit">
           <span>{t("Diseñado por")}</span> Quipu Labs
         </p>
       </aside>
 
       <header className="ap-top">
-        <Link href="/aprende" className="ap-brand" aria-label={t("Aprende electrónica, inicio")}>
+        <Link
+          href="/aprende"
+          className="ap-brand"
+          aria-label={t("Aprende electrónica, inicio")}
+        >
           <BrandMark />
           <span className="ap-brand-text">
             <span className="ap-brand-title">{t("Aprende electrónica")}</span>
-            <span className="ap-brand-tagline">{t("Explora · Entiende · Construye")}</span>
+            <span className="ap-brand-tagline">
+              {t("Explora · Entiende · Construye")}
+            </span>
           </span>
         </Link>
         <LangSwitch className="ap-lang-top" />
@@ -399,7 +593,11 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
 
       <aside className="ap-panel" aria-label={t("Contenido de la lección")}>
         <section className="ap-panel-card">
-          <div className="ap-tabs" role="tablist" aria-label={t("Secciones de la lección")}>
+          <div
+            className="ap-tabs"
+            role="tablist"
+            aria-label={t("Secciones de la lección")}
+          >
             {TABS.map((item) => (
               <button
                 key={item.id}
@@ -416,28 +614,50 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
             ))}
           </div>
 
-          <div className="ap-tabpanel" id="ap-tabpanel" role="tabpanel" aria-labelledby={`ap-tab-${tab}`}>
+          <div
+            className="ap-tabpanel"
+            id="ap-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`ap-tab-${tab}`}
+          >
             {tab === "resumen" && (
               <>
                 <p className="ap-eyebrow">
-                  {t("Lección {n}", { n: lessonNumberLabel(lesson.number) })} · {lesson.moduleTitle}
+                  {t("Lección {n}", { n: lessonNumberLabel(lesson.number) })} ·{" "}
+                  {lesson.moduleTitle}
                 </p>
                 <h1 className="ap-panel-title">{lesson.title}</h1>
-                <p className="ap-panel-text">{lesson.intro ?? `${lesson.subtitle}. ${t("Esta lección está en preparación.")}`}</p>
+                <p className="ap-panel-text">
+                  {lesson.intro ??
+                    `${lesson.subtitle}. ${t("Esta lección está en preparación.")}`}
+                </p>
                 {lesson.highlights && (
                   <ul className="ap-highlights">
                     {lesson.highlights.map((item) => (
                       <li key={item.text}>
-                        <span className="ap-highlight-icon">{highlightIcons[item.icon]}</span>
+                        <span className="ap-highlight-icon">
+                          {highlightIcons[item.icon]}
+                        </span>
                         {item.text}
                       </li>
                     ))}
                   </ul>
                 )}
-                {lesson.widgetHint && <p className="ap-hint">{lesson.widgetHint}</p>}
+                {lesson.widgetHint && (
+                  <p className="ap-hint">{lesson.widgetHint}</p>
+                )}
                 {buildScene && buildScene.pieces.length > 0 && (
-                  <button type="button" className={`ap-button ap-button-small ap-build-toggle${building ? " ap-button-ghost" : ""}`} onClick={() => setBuilding(!building)}>
-                    <CubeIcon width={18} height={18} /> {building ? mainLabel : isBoard ? t("Armar la placa pieza por pieza") : t("Armar el circuito pieza por pieza")}
+                  <button
+                    type="button"
+                    className={`ap-button ap-button-small ap-build-toggle${building ? " ap-button-ghost" : ""}`}
+                    onClick={() => setBuilding(!building)}
+                  >
+                    <CubeIcon width={18} height={18} />{" "}
+                    {building
+                      ? mainLabel
+                      : isBoard
+                        ? t("Armar la placa pieza por pieza")
+                        : t("Armar el circuito pieza por pieza")}
                   </button>
                 )}
               </>
@@ -456,7 +676,9 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                   </section>
                 ))
               ) : (
-                <p className="ap-panel-text">{t("La teoría de esta lección llegará pronto.")}</p>
+                <p className="ap-panel-text">
+                  {t("La teoría de esta lección llegará pronto.")}
+                </p>
               ))}
 
             {tab === "piezas" && (
@@ -490,14 +712,25 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                         <span className="ap-lesson-sub">{part.summary}</span>
                       </span>
                       {part.model && (
-                        <button type="button" className="ap-button ap-button-ghost ap-button-small ap-row-3d" onClick={() => setViewerId(part.model!)} aria-label={t("Ver en 3D: {nombre}", { nombre: part.name })}>
+                        <button
+                          type="button"
+                          className="ap-button ap-button-ghost ap-button-small ap-row-3d"
+                          onClick={() => setViewerId(part.model!)}
+                          aria-label={t("Ver en 3D: {nombre}", {
+                            nombre: part.name,
+                          })}
+                        >
                           <CubeIcon width={16} height={16} /> 3D
                         </button>
                       )}
                     </div>
                   </li>
                 ))}
-                {!isBoard && !lesson.circuitParts && <p className="ap-panel-text">{t("Las piezas de esta lección llegarán pronto.")}</p>}
+                {!isBoard && !lesson.circuitParts && (
+                  <p className="ap-panel-text">
+                    {t("Las piezas de esta lección llegarán pronto.")}
+                  </p>
+                )}
               </ul>
             )}
 
@@ -506,10 +739,18 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                 <LessonQuiz
                   slug={lesson.slug}
                   questions={lesson.quiz}
-                  next={next && { slug: next.slug, title: next.title, ready: next.ready }}
+                  next={
+                    next && {
+                      slug: next.slug,
+                      title: next.title,
+                      ready: next.ready,
+                    }
+                  }
                 />
               ) : (
-                <p className="ap-panel-text">{t("Todavía no hay preguntas para esta lección.")}</p>
+                <p className="ap-panel-text">
+                  {t("Todavía no hay preguntas para esta lección.")}
+                </p>
               ))}
           </div>
         </section>
@@ -519,7 +760,8 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
             <h2 id="ap-try-title">{t("Pruébalo tú")}</h2>
             {challenges.length > 0 && (
               <span className="ap-try-count">
-                {Math.min(challengeIndex + 1, challenges.length)}/{challenges.length}
+                {Math.min(challengeIndex + 1, challenges.length)}/
+                {challenges.length}
               </span>
             )}
             <button
@@ -537,13 +779,22 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
           </header>
 
           {challenges.length === 0 ? (
-            <p className="ap-try-text">{t("Los retos de esta lección llegarán pronto.")}</p>
+            <p className="ap-try-text">
+              {t("Los retos de esta lección llegarán pronto.")}
+            </p>
           ) : allSolved ? (
             <div className="ap-try-body">
               <p className="ap-try-text">
-                <b>{t("¡Retos completados!")}</b> {t("Ahora ve a la pestaña Comprueba y responde las preguntas para cerrar la lección.")}
+                <b>{t("¡Retos completados!")}</b>{" "}
+                {t(
+                  "Ahora ve a la pestaña Comprueba y responde las preguntas para cerrar la lección.",
+                )}
               </p>
-              <button type="button" className="ap-button ap-button-small" onClick={() => setTab("comprueba")}>
+              <button
+                type="button"
+                className="ap-button ap-button-small"
+                onClick={() => setTab("comprueba")}
+              >
                 {t("Ir a Comprueba")}
               </button>
             </div>
@@ -551,7 +802,16 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
             <div className="ap-try-body">
               <div className="ap-dots" aria-hidden>
                 {challenges.map((_, i) => (
-                  <span key={i} className={i < challengeIndex || (i === challengeIndex && solved) ? "is-done" : i === challengeIndex ? "is-current" : ""} />
+                  <span
+                    key={i}
+                    className={
+                      i < challengeIndex || (i === challengeIndex && solved)
+                        ? "is-done"
+                        : i === challengeIndex
+                          ? "is-current"
+                          : ""
+                    }
+                  />
                 ))}
               </div>
               <p className="ap-try-prompt">
@@ -571,14 +831,17 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                       if (challenge.kind === "part") setSelected(null);
                     }}
                   >
-                    {challengeIndex + 1 < challenges.length ? t("Siguiente reto") : t("Terminar")}
+                    {challengeIndex + 1 < challenges.length
+                      ? t("Siguiente reto")
+                      : t("Terminar")}
                   </button>
                 </div>
               ) : (
                 <p className="ap-try-waiting">
                   {challenge.kind === "part"
                     ? t("Toca la pieza en la placa.")
-                    : (challenge.kind === "flag" && challenge.hint) || t("Mueve los controles del simulador.")}
+                    : (challenge.kind === "flag" && challenge.hint) ||
+                      t("Mueve los controles del simulador.")}
                 </p>
               )}
             </div>
@@ -595,7 +858,9 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
             type="button"
             className="ap-strip-arrow is-prev"
             aria-label={t("Lecciones anteriores")}
-            onClick={() => stripRef.current?.scrollBy({ left: -320, behavior: "smooth" })}
+            onClick={() =>
+              stripRef.current?.scrollBy({ left: -320, behavior: "smooth" })
+            }
           >
             <ChevronLeftIcon width={18} height={18} />
           </button>
@@ -614,7 +879,13 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                     {item.number}. {item.title}
                   </span>
                   <span className="ap-strip-state">
-                    {done ? <CheckIcon width={18} height={18} /> : item.ready ? <ChevronRightIcon width={18} height={18} /> : <LockIcon width={16} height={16} />}
+                    {done ? (
+                      <CheckIcon width={18} height={18} />
+                    ) : item.ready ? (
+                      <ChevronRightIcon width={18} height={18} />
+                    ) : (
+                      <LockIcon width={16} height={16} />
+                    )}
                   </span>
                 </Link>
               );
@@ -624,7 +895,9 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
             type="button"
             className="ap-strip-arrow is-next"
             aria-label={t("Más lecciones")}
-            onClick={() => stripRef.current?.scrollBy({ left: 320, behavior: "smooth" })}
+            onClick={() =>
+              stripRef.current?.scrollBy({ left: 320, behavior: "smooth" })
+            }
           >
             <ChevronRightIcon width={18} height={18} />
           </button>
@@ -635,16 +908,29 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
         {navItems.map((item) => renderNavItem(item, "ap-nav-item"))}
       </nav>
 
-      {viewerModel && <PartViewer model={viewerModel} onClose={() => setViewerId(null)} />}
+      {viewerModel && (
+        <PartViewer model={viewerModel} onClose={() => setViewerId(null)} />
+      )}
 
       {sheet === "lessons" && (
-        <SheetFrame title={t("Lecciones")} meta={t("{n}/{total} hechas", { n: doneCount, total: readyLessons.length })} onClose={close}>
+        <SheetFrame
+          title={t("Lecciones")}
+          meta={t("{n}/{total} hechas", {
+            n: doneCount,
+            total: readyLessons.length,
+          })}
+          onClose={close}
+        >
           <LessonList current={slug} onNavigate={close} />
         </SheetFrame>
       )}
 
       {sheet === "parts" && (
-        <SheetFrame title={t("Piezas")} meta={t("{n} en 3D", { n: models.length })} onClose={close}>
+        <SheetFrame
+          title={t("Piezas")}
+          meta={t("{n} en 3D", { n: models.length })}
+          onClose={close}
+        >
           {loc(MODEL_GROUPS).map((group) => (
             <section key={group.id} className="ap-library-group">
               <h3 className="ap-eyebrow-strong">{group.title} · 3D</h3>
@@ -661,14 +947,22 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
                       }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={modelThumb(model.id)} alt="" width={480} height={360} loading="lazy" />
+                      <img
+                        src={modelThumb(model.id)}
+                        alt=""
+                        width={480}
+                        height={360}
+                        loading="lazy"
+                      />
                       <span>{model.name}</span>
                     </button>
                   ))}
               </div>
             </section>
           ))}
-          <h3 className="ap-eyebrow-strong ap-library-title">{t("Ubícalas en la placa madre")}</h3>
+          <h3 className="ap-eyebrow-strong ap-library-title">
+            {t("Ubícalas en la placa madre")}
+          </h3>
           <ul className="ap-part-list">
             {boardParts.map((part) => {
               const content = (
@@ -685,11 +979,19 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
               return (
                 <li key={part.id}>
                   {isBoard ? (
-                    <button type="button" className="ap-lesson-row" onClick={() => pickPart(part.id)}>
+                    <button
+                      type="button"
+                      className="ap-lesson-row"
+                      onClick={() => pickPart(part.id)}
+                    >
                       {content}
                     </button>
                   ) : (
-                    <Link href={`/aprende/placa?pieza=${part.id}`} className="ap-lesson-row" onClick={close}>
+                    <Link
+                      href={`/aprende/placa?pieza=${part.id}`}
+                      className="ap-lesson-row"
+                      onClick={close}
+                    >
                       {content}
                     </Link>
                   )}
@@ -705,12 +1007,21 @@ export default function Workspace({ slug, initialPart = null }: { slug: string; 
           <div className="ap-settings">
             <p>{t("Idioma del curso: español o quechua chanka (Ayacucho).")}</p>
             <LangSwitch />
-            <p>{t("Tu progreso se guarda solo en este navegador. Si cambias de dispositivo, empezarás de cero.")}</p>
+            <p>
+              {t(
+                "Tu progreso se guarda solo en este navegador. Si cambias de dispositivo, empezarás de cero.",
+              )}
+            </p>
             <button
               type="button"
               className="ap-button ap-button-ghost"
               onClick={() => {
-                if (window.confirm(t("¿Borrar el progreso de todas las lecciones?"))) reset();
+                if (
+                  window.confirm(
+                    t("¿Borrar el progreso de todas las lecciones?"),
+                  )
+                )
+                  reset();
               }}
             >
               {t("Reiniciar progreso")}

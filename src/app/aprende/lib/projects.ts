@@ -156,6 +156,7 @@ export const projects: Project[] = [
   // ── Avanzado: sensores, motores y energía ──
   {
     id: "fitotoldo-inteligente",
+    lesson: "proyecto-fitotoldo",
     level: "avanzado",
     theme: "sierra",
     icon: "termometro",

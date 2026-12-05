@@ -10,11 +10,18 @@ const lesson: Lesson = {
   intro:
     "Un sensor mide lo que pasa ahora, pero no recuerda lo que pasó anoche. Si el Arduino anota cada medida, puedes saber a qué hora heló, cuánto calor hizo o cuándo conviene regar.",
   widget: "logger",
-  widgetHint: "Deja correr el día y mira el monitor serie. Luego cambia cada cuánto tiempo mide el programa.",
+  widgetHint:
+    "Deja correr el día y mira el monitor serie. Luego cambia cada cuánto tiempo mide el programa.",
   highlights: [
     { icon: "chip", text: "Serial.println envía cada medida a la computadora" },
-    { icon: "trace", text: "Medir cada cierto tiempo cuenta la historia del día" },
-    { icon: "book", text: "Mínimo, máximo y promedio resumen cientos de medidas" },
+    {
+      icon: "trace",
+      text: "Medir cada cierto tiempo cuenta la historia del día",
+    },
+    {
+      icon: "book",
+      text: "Mínimo, máximo y promedio resumen cientos de medidas",
+    },
   ],
   challenges: [
     {
@@ -26,7 +33,8 @@ const lesson: Lesson = {
     {
       kind: "flag",
       flag: "frost-caught",
-      prompt: "De madrugada hubo una helada corta, pero el registro no la muestra. Atrápala.",
+      prompt:
+        "De madrugada hubo una helada corta, pero el registro no la muestra. Atrápala.",
       hint: "Mide cada 10 minutos y espera a que pasen las 5:30.",
     },
     {
@@ -40,20 +48,24 @@ const lesson: Lesson = {
     {
       model: "arduino-uno",
       name: "Arduino Uno",
-      summary: "Toma las medidas y las envía a la computadora por el mismo cable USB con el que lo programas.",
+      summary:
+        "Toma las medidas y las envía a la computadora por el mismo cable USB con el que lo programas.",
     },
     {
       model: "dht11",
       name: "Sensor DHT11",
-      summary: "Mide la temperatura del aire. El programa le pide un valor cada cierto tiempo.",
+      summary:
+        "Mide la temperatura del aire. El programa le pide un valor cada cierto tiempo.",
     },
     {
       name: "Serial.println(t)",
-      summary: "Escribe el valor de t en una línea nueva. En la computadora lo ves en el monitor serie.",
+      summary:
+        "Escribe el valor de t en una línea nueva. En la computadora lo ves en el monitor serie.",
     },
     {
       name: "Intervalo",
-      summary: "El tiempo entre una medida y la siguiente. Corto da más detalle; largo ocupa menos memoria.",
+      summary:
+        "El tiempo entre una medida y la siguiente. Corto da más detalle; largo ocupa menos memoria.",
     },
   ],
   sections: [
@@ -82,12 +94,17 @@ const lesson: Lesson = {
   quiz: [
     {
       question: "¿Qué hace Serial.println(t)?",
-      options: ["Borra el valor de t", "Envía el valor de t a la computadora", "Apaga el sensor"],
+      options: [
+        "Borra el valor de t",
+        "Envía el valor de t a la computadora",
+        "Apaga el sensor",
+      ],
       answer: 1,
       explanation: "Escribe el valor en una línea nueva del monitor serie.",
     },
     {
-      question: "Una helada dura 20 minutos. ¿Con qué intervalo es seguro que queda registrada?",
+      question:
+        "Una helada dura 20 minutos. ¿Con qué intervalo es seguro que queda registrada?",
       options: ["Cada 10 minutos", "Cada hora", "Cada 3 horas"],
       answer: 0,
       explanation:
@@ -97,7 +114,8 @@ const lesson: Lesson = {
       question: "Tres medidas: 2 °C, 10 °C y 18 °C. ¿Cuál es el promedio?",
       options: ["10 °C", "18 °C", "30 °C"],
       answer: 0,
-      explanation: "Se suman (2 + 10 + 18 = 30) y el resultado se divide entre 3: da 10 °C.",
+      explanation:
+        "Se suman (2 + 10 + 18 = 30) y el resultado se divide entre 3: da 10 °C.",
     },
   ],
 };

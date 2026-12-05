@@ -428,7 +428,7 @@ export default function MultimeterSimulator({ onFlags }: SimProps) {
           {t("Punta negra")}
         </span>
       </div>
-      <div className="ap-sim-toggles">
+      <div className="ap-sim-toggles" style={{ flexWrap: "wrap" }}>
         <Segment
           label={t("Pila")}
           value={power ? "on" : "off"}

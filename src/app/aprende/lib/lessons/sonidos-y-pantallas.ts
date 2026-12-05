@@ -10,10 +10,17 @@ const lesson: Lesson = {
   intro:
     "Un LED avisa solo si lo estás mirando. Un sonido te despierta aunque duermas, y una pantalla te dice exactamente qué pasa. Con un zumbador y una pantalla LCD, tu Arduino aprende a avisar.",
   widget: "buzzer",
-  widgetHint: "Toca las teclas y mira cómo cambia la onda. Luego elige qué muestra la pantalla.",
+  widgetHint:
+    "Toca las teclas y mira cómo cambia la onda. Luego elige qué muestra la pantalla.",
   highlights: [
-    { icon: "bolt", text: "El sonido es una vibración: más vibraciones por segundo, nota más aguda" },
-    { icon: "chip", text: "tone(pin, frecuencia, duración) hace sonar una nota" },
+    {
+      icon: "bolt",
+      text: "El sonido es una vibración: más vibraciones por segundo, nota más aguda",
+    },
+    {
+      icon: "chip",
+      text: "tone(pin, frecuencia, duración) hace sonar una nota",
+    },
     { icon: "book", text: "La pantalla LCD muestra 2 filas de 16 letras" },
   ],
   challenges: [
@@ -46,15 +53,18 @@ const lesson: Lesson = {
     },
     {
       name: "tone(8, 440, 300)",
-      summary: "Hace vibrar el pin 8 a 440 Hz durante 300 milisegundos. Con noTone(8) el zumbador se calla antes.",
+      summary:
+        "Hace vibrar el pin 8 a 440 Hz durante 300 milisegundos. Con noTone(8) el zumbador se calla antes.",
     },
     {
       name: "Pantalla LCD 16×2",
-      summary: "Dos filas de 16 letras. lcd.setCursor elige dónde escribir y lcd.print escribe el texto o la medida.",
+      summary:
+        "Dos filas de 16 letras. lcd.setCursor elige dónde escribir y lcd.print escribe el texto o la medida.",
     },
     {
       name: "Frecuencia",
-      summary: "Cuántas veces vibra algo en un segundo. Se mide en hercios (Hz).",
+      summary:
+        "Cuántas veces vibra algo en un segundo. Se mide en hercios (Hz).",
     },
   ],
   sections: [
@@ -83,21 +93,32 @@ const lesson: Lesson = {
   quiz: [
     {
       question: "¿Qué cambia cuando una nota es más aguda?",
-      options: ["El pin entrega más voltaje", "El pin vibra más veces por segundo", "El zumbador gasta menos energía"],
+      options: [
+        "El pin entrega más voltaje",
+        "El pin vibra más veces por segundo",
+        "El zumbador gasta menos energía",
+      ],
       answer: 1,
-      explanation: "La nota depende de la frecuencia: más vibraciones por segundo, sonido más agudo. El voltaje sigue siendo 0 V o 5 V.",
+      explanation:
+        "La nota depende de la frecuencia: más vibraciones por segundo, sonido más agudo. El voltaje sigue siendo 0 V o 5 V.",
     },
     {
       question: "¿Qué hace tone(8, 262, 500)?",
-      options: ["Enciende 262 LEDs", "Hace sonar un Do en el pin 8 durante medio segundo", "Espera 500 segundos"],
+      options: [
+        "Enciende 262 LEDs",
+        "Hace sonar un Do en el pin 8 durante medio segundo",
+        "Espera 500 segundos",
+      ],
       answer: 1,
-      explanation: "El primer número es el pin, el segundo la frecuencia en Hz y el tercero la duración en milisegundos.",
+      explanation:
+        "El primer número es el pin, el segundo la frecuencia en Hz y el tercero la duración en milisegundos.",
     },
     {
       question: "¿Cuántas letras caben en una pantalla LCD de 16×2?",
       options: ["16", "18", "32"],
       answer: 2,
-      explanation: "Son 2 filas de 16 letras: 32 en total. Por eso los mensajes deben ser cortos.",
+      explanation:
+        "Son 2 filas de 16 letras: 32 en total. Por eso los mensajes deben ser cortos.",
     },
   ],
 };

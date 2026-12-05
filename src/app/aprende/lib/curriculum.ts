@@ -1,3 +1,16 @@
+import divisorDeVoltaje from "./lessons/divisor-de-voltaje";
+import elMultimetro from "./lessons/el-multimetro";
+import energiaSolar from "./lessons/energia-solar";
+import guardarDatos from "./lessons/guardar-datos";
+import humedadDelSuelo from "./lessons/humedad-del-suelo";
+import laProtoboard from "./lessons/la-protoboard";
+import luzYDistancia from "./lessons/luz-y-distancia";
+import motoresYServos from "./lessons/motores-y-servos";
+import proyectoFitotoldo from "./lessons/proyecto-fitotoldo";
+import relesYBombas from "./lessons/reles-y-bombas";
+import sonidosYPantallas from "./lessons/sonidos-y-pantallas";
+import temperaturaYHumedad from "./lessons/temperatura-y-humedad";
+
 export type Widget =
   | "board"
   | "energy"
@@ -1133,6 +1146,12 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: "taller",
+    level: "basico",
+    title: "Manos a la obra",
+    lessons: [laProtoboard, elMultimetro, divisorDeVoltaje],
+  },
+  {
     id: "digital",
     level: "intermedio",
     title: "Lo digital",
@@ -2201,86 +2220,25 @@ export const modules: Module[] = [
     id: "sensores",
     level: "avanzado",
     title: "Sensores del mundo real",
-    lessons: [
-      {
-        slug: "temperatura-y-humedad",
-        title: "Temperatura y humedad",
-        subtitle: "El sensor DHT11",
-        ready: false,
-        thumb: "sensor",
-        image: "/aprende/models/microcontrolador.webp",
-      },
-      {
-        slug: "humedad-del-suelo",
-        title: "Humedad del suelo",
-        subtitle: "¿Tiene sed la planta?",
-        ready: false,
-        thumb: "sensor",
-        image: "/aprende/models/potenciometro.webp",
-      },
-      {
-        slug: "luz-y-distancia",
-        title: "Luz y distancia",
-        subtitle: "Ver sin ojos",
-        ready: false,
-        thumb: "sensor",
-        image: "/aprende/models/led.webp",
-      },
-    ],
+    lessons: [temperaturaYHumedad, humedadDelSuelo, luzYDistancia],
   },
   {
     id: "actuadores",
     level: "avanzado",
     title: "Mover y avisar",
-    lessons: [
-      {
-        slug: "reles-y-bombas",
-        title: "Relés y bombas",
-        subtitle: "Mandar sobre cosas grandes",
-        ready: false,
-        thumb: "transistor",
-        image: "/aprende/models/transistor.webp",
-      },
-      {
-        slug: "motores-y-servos",
-        title: "Motores y servos",
-        subtitle: "Girar y abrir",
-        ready: false,
-        thumb: "pwm",
-        image: "/aprende/models/motor.webp",
-      },
-      {
-        slug: "sonidos-y-pantallas",
-        title: "Sonidos y pantallas",
-        subtitle: "Zumbador y pantalla LCD",
-        ready: false,
-        thumb: "signal",
-        image: "/aprende/models/chip-logico.webp",
-      },
-    ],
+    lessons: [relesYBombas, motoresYServos, sonidosYPantallas],
   },
   {
     id: "energia-datos",
     level: "avanzado",
     title: "Energía y datos",
-    lessons: [
-      {
-        slug: "energia-solar",
-        title: "Energía solar y baterías",
-        subtitle: "Electrónica lejos del enchufe",
-        ready: false,
-        thumb: "energy",
-        image: "/aprende/models/bateria-9v.webp",
-      },
-      {
-        slug: "guardar-datos",
-        title: "Guardar y enviar datos",
-        subtitle: "Que el Arduino lleve la cuenta",
-        ready: false,
-        thumb: "mcu",
-        image: "/aprende/models/arduino-uno.webp",
-      },
-    ],
+    lessons: [energiaSolar, guardarDatos],
+  },
+  {
+    id: "proyectos-sierra",
+    level: "avanzado",
+    title: "Proyectos de la sierra",
+    lessons: [proyectoFitotoldo],
   },
 ];
 
