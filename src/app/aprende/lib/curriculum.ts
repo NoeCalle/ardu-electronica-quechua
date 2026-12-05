@@ -41,7 +41,23 @@ export type Widget =
   | "buzzer"
   | "solar"
   | "logger"
-  | "greenhouse";
+  | "greenhouse"
+  | "potato"
+  | "plantalert"
+  | "nightlight"
+  | "dice"
+  | "reflex"
+  | "piano"
+  | "frost"
+  | "counter"
+  | "irrigation"
+  | "trough"
+  | "coop"
+  | "incubator"
+  | "weather"
+  | "tank"
+  | "rover"
+  | "lamp";
 
 export type QuizQuestion = {
   question: string;
