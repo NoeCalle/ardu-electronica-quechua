@@ -16,7 +16,19 @@ export type Widget =
   | "button"
   | "sensor"
   | "pwm"
-  | "traffic";
+  | "traffic"
+  | "protoboard"
+  | "multimeter"
+  | "divider"
+  | "dht"
+  | "soil"
+  | "distance"
+  | "relay"
+  | "servo"
+  | "buzzer"
+  | "solar"
+  | "logger"
+  | "greenhouse";
 
 export type QuizQuestion = {
   question: string;

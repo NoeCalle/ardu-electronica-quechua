@@ -554,3 +554,142 @@ def jumper(start, end, color, lift=14.0):
           (x1 * 0.2 + x2 * 0.8, y1 * 0.2 + y2 * 0.8, top + 2), (x2, y2, top - 3), (x2, y2, z2 + 5)], 0.75, plastic)
     for x, y, z in (start, end):
         cyl((x, y, z + 4), 1.15, 8, M()["black"], verts=12)
+
+
+# ───────────────────────── Taller, sensores y actuadores ─────────────────────────
+
+
+@part("protoboard", view="top")
+def protoboard():
+    breadboard()
+
+
+@part("multimetro")
+def multimeter():
+    m = M()
+    box((0, 0, 70), (72, 30, 140), mat("multimetro", "#e3b53a", 0.6), bevel=7)
+    box((0, -14.6, 70), (60, 2, 126), m["dark"], bevel=3)
+    box((0, -15.4, 110), (46, 1, 26), mat("lcd", "#b9c7a8", 0.4), bevel=1)
+    text("12.6", (0, -16, 110), 15, m["black"], rot=(90, 0, 0))
+    cyl((0, -15.5, 62), 19, 3, m["black"], axis="y", verts=48)
+    box((0, -17.6, 62), (5, 1.6, 32), m["mark"], bevel=0.8, rot=(0, 35, 0))
+    for x, color in ((-18, "#c8362b"), (0, "#17191d"), (18, "#c8362b")):
+        cyl((x, -15.6, 20), 5, 2.4, mat("borne" + color, color, 0.5), axis="y")
+        cyl((x, -16.9, 20), 2.2, 0.3, m["metal"], axis="y")
+
+
+@part("ldr")
+def ldr():
+    m = M()
+    cyl((0, 0, 14), 2.7, 2.0, mat("ldr", "#c9772f", 0.5), axis="y")
+    cyl((0, -1.03, 14), 2.25, 0.1, mat("cds", "#ecdcae", 0.5), axis="y")
+    zigzag = [(-1.5 if i % 2 == 0 else 1.5, -1.12, 15.4 - i * 0.56) for i in range(6)]
+    wire(zigzag, 0.13, mat("pista-ldr", "#8a3d1c", 0.6))
+    for x in (-1.4, 1.4):
+        wire([(x, 0, 11.6), (x, 0, 0)], 0.25, m["metal"])
+
+
+@part("dht11")
+def dht11():
+    m = M()
+    box((0, 1.6, 15), (16, 1.6, 30), mat("dht-pcb", "#1c3f7a", 0.55), bevel=0.2)
+    box((0, -2.2, 19.5), (12.5, 6, 15.5), mat("dht", "#4a9be0", 0.5), bevel=0.5)
+    grid = []
+    for i in range(4):
+        for j in range(5):
+            grid.append(plane((-3.6 + i * 2.4, -5.22, 14.5 + j * 2.5), (1.5, 1.5), m["dark"], normal="-y"))
+    join(grid)
+    box((0, -0.2, 3.4), (8, 2.5, 2.5), m["black"])
+    for x in (-2.54, 0, 2.54):
+        box((x, -0.2, -1.5), (0.64, 0.64, 8), m["gold"])
+
+
+@part("sensor-suelo")
+def soil_sensor():
+    m = M()
+    black = mat("suelo-pcb", "#1b1d22", 0.55)
+    box((0, 0, 52), (23, 1.6, 16), black, bevel=0.3)
+    for x in (-8, 8):
+        box((x, 0, 24), (7, 1.6, 42), black, bevel=0.3)
+        box((x, -0.85, 22), (4.6, 0.1, 40), m["gold"])
+    box((0, -2.2, 55), (8, 3, 5), m["white"], bevel=0.3)
+    text("H2O", (0, -0.9, 48.5), 3.2, m["mark"], rot=(90, 0, 0))
+
+
+@part("ultrasonido")
+def ultrasonic():
+    m = M()
+    box((0, 0, 10), (45, 1.6, 20), mat("hc-pcb", "#2a5ea8", 0.5), bevel=0.3)
+    for x in (-13, 13):
+        cyl((x, -6.8, 10), 8, 12, m["metal"], axis="y", verts=48)
+        cyl((x, -12.85, 10), 6.6, 0.1, m["black"], axis="y", verts=48)
+    box((0, -2.2, 17.2), (10, 3.4, 3.4), m["metal"], bevel=1)
+    text("HC-SR04", (0, -0.85, 2.6), 2.6, m["white"], rot=(90, 0, 0))
+    for i in range(4):
+        box((-3.81 + i * 2.54, 1.6, -3), (0.64, 0.64, 9), m["gold"])
+
+
+@part("rele", view="top")
+def relay():
+    m = M()
+    box((0, 0, 0.8), (50, 26, 1.6), mat("rele-pcb", "#1d4f91", 0.55), bevel=0.4)
+    box((2, 0, 9.35), (19, 15.5, 15.5), mat("rele", "#3b8ae0", 0.45), bevel=0.6)
+    text("RELE 5V", (2, 0, 17.12), 2.6, m["white"])
+    box((-18.5, 0, 6.6), (8, 15, 10), mat("bornera", "#3fa35b", 0.5), bevel=0.4)
+    for y in (-5, 0, 5):
+        cyl((-18.5, y, 11.65), 1.6, 0.3, m["metal"], verts=16)
+    box((21, 0, 2.85), (2.5, 7.6, 2.5), m["black"])
+    for y in (-2.54, 0, 2.54):
+        box((21, y, 6), (0.64, 0.64, 7), m["gold"])
+    box((13.5, 9.5, 2.0), (2.2, 1.3, 0.8), mat("led-rele", "#e24a3b", 0.4, emission=1.5))
+
+
+@part("servo")
+def servo():
+    m = M()
+    blue = mat("servo", "#2f6fd0", 0.5)
+    box((0, 0, 11.25), (22.5, 12, 22.5), blue, bevel=0.6)
+    box((0, 0, 17), (32.5, 12, 2.4), blue, bevel=0.4)
+    cyl((-5.5, 0, 24.5), 5.9, 4, blue)
+    cyl((-5.5, 0, 27.6), 2.3, 3.2, m["white"])
+    box((2, 0, 29.8), (21, 5, 1.6), m["white"], bevel=0.7)
+    for i, color in enumerate(("#7a4a21", "#c8362b", "#e39a2b")):
+        y = (i - 1) * 1.25
+        wire([(11.25, y, 4), (17, y, 2.5), (30, y, 0.7)], 0.55, mat("cable-servo" + color, color, 0.6))
+
+
+@part("zumbador")
+def buzzer():
+    m = M()
+    cyl((0, 0, 10.75), 6, 9.5, m["black"], bevel=0.5)
+    cyl((0, 0, 15.52), 1.2, 0.05, mat("hueco", "#050608", 0.9), verts=24)
+    text("+", (-3.6, 0, 15.5), 3, m["mark"])
+    for x in (-3.8, 3.8):
+        wire([(x, 0, 6.2), (x, 0, 0)], 0.3, m["metal"])
+
+
+@part("panel-solar", view="top")
+def solar_panel():
+    m = M()
+    box((0, 0, 1.5), (110, 70, 3), m["metal"], bevel=0.5)
+    box((0, 0, 3.02), (104, 64, 0.2), mat("celda", "#16305e", 0.25))
+    for i in range(1, 6):
+        plane((-52 + i * 104 / 6, 0, 3.14), (0.6, 64), m["mark"])
+    for j in range(1, 4):
+        plane((0, -32 + j * 64 / 4, 3.14), (104, 0.6), m["mark"])
+
+
+@part("fitotoldo")
+def greenhouse():
+    m = M()
+    box((0, 0, 3), (124, 84, 6), mat("adobe", "#b98a5e", 0.9), bevel=0.5)
+    box((0, 0, 6.1), (116, 76, 0.6), mat("tierra", "#5b3d27", 0.95))
+    green = mat("hoja", "#3f9a4f", 0.7)
+    for i in range(7):
+        for y in (-22, 0, 22):
+            sphere((-48 + i * 16, y, 10), 4.4, green, scale=(1, 1, 0.8))
+    for x in (-58, -29, 0, 29, 58):
+        arc = [(x, 40 * math.cos(math.pi * k / 16), 6 + 40 * math.sin(math.pi * k / 16)) for k in range(17)]
+        wire(arc, 0.9, mat("palo", "#8a6a45", 0.8))
+    cover = cyl((0, 0, 6), 40.6, 118, mat("plastico", "#eef6f1", 0.3, alpha=0.3), axis="x", verts=48)
+    cut(cover, box((0, 0, -34), (130, 90, 80), m["white"]))
