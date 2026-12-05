@@ -235,7 +235,7 @@ export const projects: Project[] = [
     build: "Una caja que mantiene 37,5 °C y voltea los huevos sola.",
     parts: [
       "Arduino Uno",
-      "Sensor DHT11",
+      "Sensor DHT22",
       "Foco de 12 V",
       "Relé",
       "Servomotor",

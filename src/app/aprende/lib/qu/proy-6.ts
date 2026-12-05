@@ -178,8 +178,6 @@ const dict: Record<string, string> = {
     "21 punchawta purichiy, hinaspa hayka chiwchi paqarisqanta qaway. Cajata, bandata, tikrayta, sensorpa ajustentapas tikray, hinaspa huktawan pruebay.",
   "Un foco de 12 V da el calor y un relé lo enciende y lo apaga":
     "12 V-niyuq focom quñita qun, huk releñataq hapichin wañuchin",
-  "El DHT11 se equivoca: hay que compararlo con un termómetro bueno":
-    "DHT11-qa pantanmi: allin termometrowanmi tupachina",
   "Un servo inclina la bandeja para voltear los huevos":
     "Huk servom bandejata tiksuchin, runtukunata tikrananpaq",
   "Mira el fallo: deja la caja de cartón y espera la primera noche. ¿Qué hace el foco y qué pasa con la temperatura?":
@@ -188,20 +186,16 @@ const dict: Record<string, string> = {
     "Ama imatapas tikraychu. Cuarto chiriyaptinmi foco hapisqalla qipan, chaywanpas termometroqa uraykunmi.",
   "Calibra el sensor: mueve el ajuste hasta que el número que usa el programa sea igual al del termómetro bueno, y deja pasar un día.":
     "Sensorta calibray: ajusteta kuyuchiy, programapa llamkachisqan yupay allin termometropa yupayninwan kikin kanankama; hinaspa huk punchaw pasananta saqiy.",
-  "Mira los números debajo del dibujo: el DHT11 marca 1,5 °C de más. El ajuste tiene que restar eso mismo.":
-    "Dibujopa uranpi yupaykunata qaway: DHT11-qa 1,5 °C-ta yapasqatam rikuchin. Ajustem chay kikinta qichunan.",
+  "Mira los números debajo del dibujo: el DHT22 marca 0,5 °C de más. El ajuste tiene que restar eso mismo.":
+    "Dibujopa uranpi yupaykunata qaway: DHT22-qa 0,5 °C-ta yapasqatam rikuchin. Ajustem chay kikinta qichunan.",
   "Llega al final del día 8, con su noche fría, sin que la caja salga nunca de 36,5 a 38,5 °C.":
     "8 kaq punchawpa tukuyninman chayay, chiri tutantinta, caja mana haykapipas 36,5 °C-manta 38,5 °C-kama kaqmanta lluqsiptin.",
-  "Hacen falta las tres cosas: caja de tecnopor, banda de 0,5 °C y el sensor ajustado.":
-    "Kimsantinmi munakun: tecnopor caja, 0,5 °C-niyuq banda, ajustasqa sensorpas.",
   "Logra que nazcan 10 o más de los 12 pollitos.":
     "12 chiwchimanta 10 utaq aswan paqarinanta ruway.",
   "Además del calor parejo, voltea los huevos solo hasta el día 18.":
     "Kikin quñimanta hawapas, runtukunata 18 kaq punchawkamalla tikray.",
   "El cerebro. Lee la temperatura cada 2 segundos, decide si enciende el foco y lleva la cuenta de los días.":
     "Ñutqu. Sapa 2 segundomanta temperaturata qawan, focota hapichinanta akllan, punchawkunatapas yupan.",
-  "Mide la temperatura y la humedad dentro de la caja. Puede errar hasta 2 °C: por eso se corrige con un termómetro mejor.":
-    "Cajapa ukunpi temperaturata humedadtapas tupun. 2 °C-kamam pantanman: chayraykum aswan allin termometrowan allichakun.",
   "El calentador. Un foco de auto o de moto, de los que se calientan. Tiene su propia fuente de 12 V.":
     "Quñichiq. Autopa utaq motopa focon, quñiq kaqkunamanta. Kikinpa 12 V fuenteyuqmi.",
   "El interruptor que maneja el Arduino. Enciende y apaga el foco sin que los 12 V toquen la placa.":
@@ -223,8 +217,8 @@ const dict: Record<string, string> = {
     "Tikray: punchawpi 3 kutitapas. Runtu mana kuyuspa qipaptinqa, embrion runtupa qaranman ratakun. Ichaqa 18 kaq punchawmantaqa manañam tikranachu: chiwchim paqarinanpaq allichakun.",
   "Aire: el embrión respira a través de la cáscara. La caja necesita unos huequitos arriba y abajo, del ancho de un lápiz.":
     "Wayra: embrionqa runtupa qarantam saman. Cajaqa hawapi urapipas uchuy uchkuchakunatam munan, lapiz yaykunallanpaq hina.",
-  "Un Arduino Uno, un sensor DHT11, un módulo relé, un servomotor, un foco de 12 V de auto o de moto con su portafoco, una protoboard y cables. Para la energía: el USB para el Arduino, 4 pilas AA para el servo y una fuente de 12 V para el foco.":
-    "Huk Arduino Uno, huk DHT11 sensor, huk rele modulo, huk servomotor, autopa utaq motopa 12 V-niyuq focon portafoconpiwan, huk protoboard, cablekuna. Kallpapaq: Arduinopaq USB, servopaq 4 AA pila, focopaqñataq 12 V fuente.",
+  "Un Arduino Uno, un sensor DHT22, un módulo relé, un servomotor, un foco de 12 V de auto o de moto con su portafoco, una protoboard y cables. Para la energía: el USB para el Arduino, 4 pilas AA para el servo y una fuente de 12 V para el foco.":
+    "Huk Arduino Uno, huk DHT22 sensor, huk rele modulo, huk servomotor, autopa utaq motopa 12 V-niyuq focon portafoconpiwan, huk protoboard, cablekuna. Kallpapaq: Arduinopaq USB, servopaq 4 AA pila, focopaqñataq 12 V fuente.",
   "El foco tiene que ser de los antiguos, de filamento, que se calientan. Uno de 10 a 21 watts alcanza para una caja chica. Un foco LED casi no calienta y no sirve.":
     "Focoqa ñawpa kaqkunamantam kanan, filamentoyuq, quñiq. 10 W-manta 21 W-kama kaqmi uchuy cajapaq aypan. LED focoqa yaqa mana quñichinchu, manam allinchu.",
   "La fuente de 12 V puede ser una batería de moto o un adaptador de 12 V y 2 amperios. El adaptador lo enchufa una persona adulta. Tú solo trabajas del lado de 12 V. Nunca uses un foco de casa de 220 V: ese voltaje mata.":
@@ -233,8 +227,6 @@ const dict: Record<string, string> = {
     "Caja: tecnopormanta, challwata utaq heladota apanapaq kaqkuna hina. Mana kaptinqa, carton caja, ukunta tecnoporwan, ichuwan utaq uwiha millwawan qatasqa, mawka frazadawan pistusqa. Chaymantapas yakupaq huk plato, focota muyurichinapaq malla utaq lata, huk allin termometropas.",
   "El termómetro bueno puede ser uno clínico, de los que se usan para la fiebre: mide justo entre 35 y 42 °C y se equivoca muy poco.":
     "Allin termometroqa clinico kaqpas kanmanmi, fiebrepaq llamkachisqanku: 35 °C-manta 42 °C-kamam tupun, ancha pisillatataq pantan.",
-  "1. Sin conectar ninguna energía, lleva el DHT11 a la protoboard: la pata de energía a 5 V, la de tierra a GND y la de datos al pin 2, como en Temperatura y humedad.":
-    "1. Ima kallpatapas manaraq tinkispa, DHT11-ta protoboardman apay: kallpa chakinta 5 V-man, tierra chakinta GND-man, datos chakintañataq 2 pinman, Temperatura, humedad yachanapi hina.",
   "2. Conecta el módulo relé: VCC a 5 V, GND a GND e IN al pin 7, como en Relés y bombas.":
     "2. Rele modulota tinkiy: VCC 5 V-man, GND GND-man, IN 7 pinman, Relekuna, bombakuna yachanapi hina.",
   "3. Arma el lado del foco, que es un circuito aparte. El módulo relé tiene tres bornes con tornillo. El positivo de la fuente de 12 V va al borne del medio, marcado COM. Del borne NO sale un cable al foco. El otro contacto del foco vuelve al negativo de la fuente. Los 12 V nunca tocan el Arduino.":
@@ -245,19 +237,14 @@ const dict: Record<string, string> = {
     "5. Portafocota huk latapa utaq tablapa hawanpi takyachiy, cajapa huk lawninpi, pirqankunamanta 10 cm-manta aswan karupi. Mallawan muyurichiy. Focoqa rupachinmi: cartonqa rawranmanmi, tecnoporñataq chullun.",
   "6. Haz la bandeja con cartón grueso o malla, apoyada en un eje al centro: un palito o un alambre que cruza la caja. Otro alambre une el brazo del servo con un borde de la bandeja. Cuando el servo gira, la bandeja se inclina.":
     "6. Bandejata rakta cartonmanta utaq mallamanta ruway, chawpinpi huk ejepa hawanpi tiyaqta: cajata chimpaq kaspicha utaq alambre. Huk alambreñataq servopa marqanta bandejapa huk patanwan tinkin. Servo muyuptinmi bandeja tiksukun.",
-  "7. Pon el DHT11 a la altura de los huevos, lejos del foco, y el termómetro bueno a su lado. Coloca el plato de agua abajo y haz los huequitos de aire.":
-    "7. DHT11-ta runtukunapa sayayninpi churay, focomanta karupi, allin termometrotañataq waqtanpi. Yakuyuq platota urapi churay, wayrapaq uchkuchakunatapas ruway.",
+  "7. Pon el DHT22 a la altura de los huevos, lejos del foco, y el termómetro bueno a su lado. Coloca el plato de agua abajo y haz los huequitos de aire.":
+    "7. DHT22-ta runtukunapa sayayninpi churay, focomanta karupi, allin termometrotañataq waqtanpi. Yakuyuq platota urapi churay, wayrapaq uchkuchakunatapas ruway.",
   "8. Pide a una persona adulta que revise las conexiones del foco y de la fuente antes de encender.":
     "8. Manaraq hapichichkaspa, kuraq runata mañakuy focopa fuentepa tinkisqankunata qawapananpaq.",
-  "El DHT11 se equivoca, y hay que decirlo": "DHT11-qa pantanmi, chaytam nina",
   "En Temperatura y humedad viste que el DHT11 puede errar unos 2 grados. Para saber si hace frío en la chacra, eso no importa. Para un huevo es demasiado: si el sensor marca 37,5 °C, adentro puede haber 35,5 o 39,5 °C.":
     "Temperatura, humedad yachanapim qawarqanki DHT11 yaqa 2 gradopi pantayta atisqanta. Chakrapi chiri kasqanta yachanapaqqa, chayqa manam imananchu. Runtupaqqa ancha achkam: sensor 37,5 °C-ta rikuchiptin, ukupiqa 35,5 °C utaq 39,5 °C kanman.",
   "Además, muchos DHT11 solo cuentan de grado en grado: 37, 38, y nada en medio. Así no se puede cuidar medio grado.":
     "Chaymantapas, achka DHT11-qa gradomanta gradollamanmi yupan: 37, 38, chawpinpiqa manam imapas. Chaynaqa kuskan gradota manam cuidayta atikunchu.",
-  "Primer remedio: comparar. Pon el termómetro bueno junto al sensor, espera media hora y anota la diferencia. Si el DHT11 marca 39 y el termómetro 37,5, tu sensor marca 1,5 de más. Esa corrección se escribe en el programa: AJUSTE = -1.5.":
-    "Ñawpaq hampi: tupachiy. Allin termometrota sensorpa waqtanpi churay, kuskan horata suyay, hinaspa hayka hukniraq kasqanta qillqay. DHT11 39-ta, termometroñataq 37,5-ta rikuchiptinqa, sensorniykiqa 1,5-ta yapasqatam rikuchin. Chay allichaymi programapi qillqakun: AJUSTE = -1.5.",
-  "Segundo remedio, el mejor: cambiar de sensor. El DS18B20 se equivoca medio grado como máximo y nota cambios muy pequeños. El DHT22 también es mejor que el DHT11, y además mide la humedad. Cuestan un poco más y se conectan casi igual.":
-    "Iskay kaq hampi, aswan allin: sensorta tikray. DS18B20-qa kuskan gradollapim pantan, ancha uchuy tikraykunatapas musyan. DHT22-pas DHT11-manta aswan allinmi, humedadtapas tupuntaqmi. Aslla aswan chaniyuqmi kanku, yaqa kikillantataq tinkikunku.",
   "Y aun con un buen sensor, mira el termómetro bueno todos los días. Quienes crían con incubadoras de fábrica también lo hacen.":
     "Allin sensorwanpas, sapa punchaw allin termometrota qaway. Fabricapi ruwasqa runtu uqllanawan uywaqkunapas chaynatam ruwanku.",
   "Banda estrecha y caja abrigada": "Kichki banda, allin pistusqa caja",
@@ -269,8 +256,8 @@ const dict: Record<string, string> = {
     "Cajaqa programa hina chaniyuqmi. Llañu carton cajapiqa quñi ayqin: chiri tutapi foco tukuy tiempo hapisqa qipan, chaywanpas temperatura urman. Manam mayqin programapas chayta allichanchu. Rakta tecnoporñataq arí.",
   "Pruébalo en el simulador: la misma noche fría, con cartón y con tecnopor.":
     "Simuladorpi pruebay: kikin chiri tuta, cartonwan, tecnoporwanpas.",
-  "Arriba van los ajustes: const float META = 37.5, BANDA = 0.5, AJUSTE = -1.5; La temperatura que quieres, el ancho de la banda y la corrección de tu sensor. En los programas, los decimales se escriben con punto.":
-    "Hawapim ajustekuna rin: const float META = 37.5, BANDA = 0.5, AJUSTE = -1.5; Munasqayki temperatura, bandapa sayaynin, sensorniykipa allichayninpas. Programakunapiqa decimalkuna puntowanmi qillqakun.",
+  "Arriba van los ajustes: const float META = 37.5, BANDA = 0.5, AJUSTE = -0.5; La temperatura que quieres, el ancho de la banda y la corrección de tu sensor. En los programas, los decimales se escriben con punto.":
+    "Hawapim ajustekuna rin: const float META = 37.5, BANDA = 0.5, AJUSTE = -0.5; Munasqayki temperatura, bandapa sayaynin, sensorniykipa allichayninpas. Programakunapiqa decimalkuna puntowanmi qillqakun.",
   "En void setup() se preparan las piezas: dht.begin(); bandeja.attach(9); pinMode(7, OUTPUT); El sensor, el servo en el pin 9 y el relé en el pin 7. Lo que sigue va dentro de void loop() { }.":
     "void setup() ukupim piezakuna allichakun: dht.begin(); bandeja.attach(9); pinMode(7, OUTPUT); Sensor, 9 pinpi servo, 7 pinpi rele. Qatiqninkunaqa void loop() { } ukupim rin.",
   "float t = dht.readTemperature() + AJUSTE; Lee el sensor y le suma la corrección.":
@@ -285,14 +272,14 @@ const dict: Record<string, string> = {
     "int dia = millis() / 86400000 + 1; millis kamachiymi milisegundokunata yupan Arduino hapisqanmantapacha. Huk punchawqa 86 400 000 milisegundoyuqmi. Chaynapim programa yachan mayqin punchawpi kasqanta.",
   "if (dia <= 18 && tocaVoltear()) inclinar(); Hasta el día 18, cada 8 horas inclina la bandeja hacia el otro lado, despacio, grado por grado. Desde el día 19 la deja quieta.":
     "if (dia <= 18 && tocaVoltear()) inclinar(); 18 kaq punchawkama, sapa 8 horamanta bandejata huknin lawman tiksuchin, allillamanta, gradomanta grado. 19 kaq punchawmantañataq mana kuyuchispa saqin.",
-  "delay(2000); El DHT11 necesita 2 segundos entre una lectura y la siguiente.":
-    "delay(2000); DHT11-qa huk tupuymanta qatiqninkama 2 segundotam munan.",
+  "delay(2000); El DHT22 necesita 2 segundos entre una lectura y la siguiente.":
+    "delay(2000); DHT22-qa huk tupuymanta qatiqninkama 2 segundotam munan.",
   "Primero, sin huevos. Enciende todo y deja la caja cerrada un día y una noche enteros. Anota lo que marca el termómetro bueno cada hora que puedas, sobre todo de madrugada.":
     "Ñawpaqtaqa, mana runtuyuq. Llapanta hapichiy, cajatañataq huk punchaw huk tuta hunta wichqasqata saqiy. Allin termometropa rikuchisqanta qillqay, atisqaykiman hina sapa hora, aswantaqa tutapayta.",
   "Si la temperatura se queda entre 37 y 38 °C también en la hora más fría, la caja sirve. Si cae, abriga más: más tecnopor, una frazada encima, un lugar sin corrientes de aire. Si sube demasiado, usa un foco más chico.":
     "Temperatura aswan chiri horapipas 37 °C-manta 38 °C-kama qipaptinqa, cajaqa allinmi. Urmaptinqa, aswanta pistuy: aswan tecnopor, hawanpi huk frazada, wayra mana pasanan kiti. Anchata wichaptinqa, aswan uchuy focota llamkachiy.",
-  "Mira la humedad que da el DHT11: si marca menos de 50 %, usa un plato más ancho. Y cuenta los volteos: la bandeja debe cambiar de lado 3 veces al día.":
-    "DHT11-pa qusqan humedadta qaway: 50 %-manta pisita rikuchiptinqa, aswan hatun platota llamkachiy. Tikraykunatapas yupay: bandejaqa punchawpi 3 kutitam lawninta tikranan.",
+  "Mira la humedad que da el DHT22: si marca menos de 50 %, usa un plato más ancho. Y cuenta los volteos: la bandeja debe cambiar de lado 3 veces al día.":
+    "DHT22-pa qusqan humedadta qaway: 50 %-manta pisita rikuchiptinqa, aswan hatun platota llamkachiy. Tikraykunatapas yupay: bandejaqa punchawpi 3 kutitam lawninta tikranan.",
   "Recién entonces pon los huevos. Deben ser frescos, de menos de una semana, de gallinas que viven con gallo. Al día 7, míralos al trasluz con una linterna en un cuarto oscuro: en los que llevan pollito se ven venitas rojas.":
     "Chayraqmi runtukunata churanki. Musuqmi kananku, huk semanamanta pisi punchawniyuq, utuluwan kawsaq wallpakunapa. 7 kaq punchawpi, tutayasqa cuartopi linternawan kancharispa qaway: chiwchiyuq kaqkunapiqa puka sirkachakunam rikukun.",
   Cuidados: "Cuidanapaq",
@@ -314,14 +301,8 @@ const dict: Record<string, string> = {
     "Servo manam bandejata atinchu: mana allin equilibrasqam kachkan. Ejeqa chawpi kikintam pasanan.",
   "No nació ninguno: pasa hasta en las mejores incubadoras. Revisa tus apuntes del termómetro: ahí verás qué noche faltó calor. Mejora la caja y vuelve a intentar con pocos huevos.":
     "Manam mayqinpas paqarirqachu: aswan allin runtu uqllanakunapipas chaynam pasan. Termometromanta qillqasqaykikunata qawapay: chaypim rikunki mayqin tuta quñi pisisqanta. Cajata allinyachiy, hinaspa pisi runtullawan huktawan pruebay.",
-  "El DHT11 marca 37,5 °C. ¿Cuánto calor hay de verdad dentro de la caja?":
-    "DHT11-qa 37,5 °C-tam rikuchin. ¿Hayka quñitaq chiqaptapuni cajapa ukunpi kachkan?",
   "Exactamente 37,5 °C": "Kikin 37,5 °C",
-  "Puede haber entre 35,5 y 39,5 °C: hay que comparar con un termómetro bueno":
-    "35,5 °C-manta 39,5 °C-kama kanman: allin termometrowanmi tupachina",
   "Siempre menos de 30 °C": "Sapa kuti 30 °C-manta pisi",
-  "El DHT11 puede errar unos 2 grados. Para un huevo eso es mucho, y por eso se compara y se corrige.":
-    "DHT11-qa yaqa 2 gradopim pantanman. Runtupaqqa chayqa achkam, chayraykum tupachikun, allichakun.",
   "¿Por qué el foco de 12 V tiene su propia fuente y pasa por un relé?":
     "¿Imanasqataq 12 V-niyuq foco kikinpa fuenteyuq, relentataq pasan?",
   "Porque un pin del Arduino no puede darle tanta corriente, y así los 12 V no tocan la placa":
@@ -405,8 +386,8 @@ const dict: Record<string, string> = {
     "Foco mana wañunchu, cajañataq chaywanpas chiriyan: {r} °C. Cartonmi quñita ayqichin.",
   "Demasiado calor: llega a {r} °C. Sobre 38,5 °C los embriones sufren.":
     "Ancha quñi: {r} °C-man chayan. 38,5 °C-manta hawapiqa embrionkuna ñakarinku.",
-  "El DHT11 marca {s} °C, pero el termómetro bueno marca {r} °C. Corrige con el ajuste.":
-    "DHT11-qa {s} °C-tam rikuchin, allin termometroñataq {r} °C-ta. Ajustewan allichay.",
+  "El DHT22 marca {s} °C, pero el termómetro bueno marca {r} °C. Corrige con el ajuste.":
+    "DHT22-qa {s} °C-tam rikuchin, allin termometroñataq {r} °C-ta. Ajustewan allichay.",
   "La temperatura sube y baja {d} °C. Estrecha la banda.":
     "Temperatura {d} °C-ta wichan uraykun. Bandata kichkiyachiy.",
   "Nadie voltea los huevos: el embrión se pega a la cáscara.":
@@ -424,7 +405,7 @@ const dict: Record<string, string> = {
   POLLITOS: "CHIWCHI",
   HUEVOS: "RUNTU",
   "21 días en la incubadora": "Runtu uqllanapi 21 punchaw",
-  "DHT11 · relé · servo": "DHT11 · rele · servo",
+  "DHT22 · relé · servo": "DHT22 · rele · servo",
   "Incubadora en el día {d} de 21. El termómetro bueno marca {r} °C y el cuarto está a {o} °C.":
     "Runtu uqllana, 21 punchawmanta {d} kaq punchawpi. Allin termometro {r} °C-ta rikuchin, cuartoñataq {o} °C-pi kachkan.",
   CUARTO: "CUARTO",
@@ -438,6 +419,50 @@ const dict: Record<string, string> = {
   Siempre: "Tukuy",
   "Hasta día 18": "18-kama",
   "Ajuste del sensor": "Sensorpa ajusten",
+  "El DHT22 se calibra con un termómetro clínico antes de poner huevos":
+    "DHT22-qa manaraq runtuta churachkaspam termometro clinicowan calibrakun",
+  "Hacen falta la caja de tecnopor y la banda de 0,5 °C. Con el sensor calibrado, el calor queda justo en 37,5 °C.":
+    "Tecnopor cajawan 0,5 °C-niyuq bandawanmi munakun. Calibrasqa sensorwanqa quñiy kikin 37,5 °C-pim qipan.",
+  "Mide la temperatura y la humedad dentro de la caja. Se equivoca medio grado como máximo, y aun así se calibra con un termómetro clínico.":
+    "Cajapa ukunpi temperaturata humedadtapas tupun. Kuskan gradollapim pantan, chaywanpas termometro clinicowanmi calibrakun.",
+  "1. Sin conectar ninguna energía, lleva el DHT22 a la protoboard: la pata de energía a 5 V, la de tierra a GND y la de datos al pin 2. Es el mismo armado del DHT11 de Temperatura y humedad. Si tu DHT22 viene suelto, con 4 patas, una queda libre y hace falta una resistencia de 10 kΩ entre la pata de datos y 5 V. Si viene en módulo, con 3 patas, ya la trae.":
+    "1. Ima kallpatapas manaraq tinkispa, DHT22-ta protoboardman apay: kallpa chakinta 5 V-man, tierra chakinta GND-man, datos chakintañataq 2 pinman. Temperatura, humedad yachanapi DHT11-ta armasqayki kikinmi. DHT22-niyki sapallan, 4 chakiyuq kaptinqa, huk chakinmi mana tinkisqa qipan, datos chakimanta 5 V-kamataq 10 kΩ resistencia munakun. Modulopi, 3 chakiyuq kaptinqa, chayta apamunñam.",
+  "Por qué el DHT22 y no el DHT11": "Imanasqataq DHT22, manataq DHT11",
+  "Por eso aquí se usa el DHT22. Es el hermano mayor del DHT11: se equivoca medio grado como máximo, nota cambios de una décima de grado y mide mejor la humedad. Cuesta un poco más y se conecta casi igual.":
+    "Chayraykum kaypi DHT22 llamkachikun. DHT11-pa kuraq wawqinmi: kuskan gradollapim pantan, gradopa chunka kaq rakinta tikraptinpas musyanmi, humedadtapas aswan allintam tupun. Aslla aswan chaniyuqmi, yaqa kikillantataq tinkikun.",
+  "En el programa solo cambia una palabra: donde decía DHT11 ahora dice DHT22. Así: DHT dht(2, DHT22);":
+    "Programapiqa huk simillam tikrakun: DHT11 nisqanpi kunanqa DHT22 nin. Kaynata: DHT dht(2, DHT22);",
+  "Medio grado todavía importa para un huevo. Por eso, antes de poner huevos, se calibra: se compara el sensor con un termómetro clínico y se corrige la diferencia. Es la sección que sigue.":
+    "Kuskan gradopas runtupaqqa imananraqmi. Chayraykum, manaraq runtuta churachkaspa, calibrakun: sensorta termometro clinicowan tupachispa, hukniraq kasqanta allichakun. Chaytam qatiq rakipi qawasun.",
+  "Calibra el sensor con un termómetro clínico":
+    "Sensorta termometro clinicowan calibray",
+  "Calibrar es comparar tu sensor con un instrumento en el que confías y corregir la diferencia. El termómetro clínico sirve muy bien: está hecho para medir justo alrededor de 37 °C.":
+    "Calibrayqa sensorniykita iñisqayki instrumentowan tupachiymi, hukniraq kasqanta allichaymi. Termometro clinicoqa ancha allinmi: 37 °C-pa muyuriqninpi tupunapaq ruwasqam.",
+  "1. Arma la caja sin huevos, enciéndela y espera a que el sensor marque cerca de 37,5 °C.":
+    "1. Cajata mana runtuyuqta armay, hapichiy, hinaspa sensor yaqa 37,5 °C-ta rikuchinankama suyay.",
+  "2. Pon el termómetro clínico a la altura de los huevos, pegado al DHT22 pero sin tocarlo. Cierra la caja y espera 30 minutos.":
+    "2. Termometro clinicota runtukunapa sayayninpi churay, DHT22-pa waqtallanpi, mana tupaykuspa. Cajata wichqay, 30 minutota suyay.",
+  "3. Abre, lee rápido el termómetro clínico y anota los dos números: el del termómetro y el que muestra el Arduino en ese momento.":
+    "3. Kichay, termometro clinicota utqaylla ñawinchay, iskaynin yupayta qillqay: termometropa yupayninta, chay ratopi Arduinopa rikuchisqantapas.",
+  "4. Repite la medida 3 veces, en distintos momentos del día, y saca el promedio de las diferencias.":
+    "4. Tupuyta 3 kutita ruway, punchawpa hukniraq horankunapi, hinaspa hukniraq kasqankunapa promedionta hurquy.",
+  "5. Escribe la corrección en el programa. Si el DHT22 marca 38,0 y el termómetro 37,5, tu sensor marca 0,5 de más: AJUSTE = -0.5. Si marcara de menos, el ajuste sería positivo.":
+    "5. Allichayta programapi qillqay. DHT22 38,0-ta, termometroñataq 37,5-ta rikuchiptinqa, sensorniykiqa 0,5-ta yapasqatam rikuchin: AJUSTE = -0.5. Pisita rikuchiptinqa, ajusteqa positivom kanman.",
+  "6. Sube el programa y compara otra vez. Los dos números deben quedar a menos de 0,2 °C uno del otro.":
+    "6. Programata Arduinoman apachiy, hinaspa huktawan tupachiy. Iskaynin yupaymi 0,2 °C-manta pisipi hukniraq kanan.",
+  "Ojo con el termómetro: el de vidrio guarda la temperatura más alta que sintió, así que sacúdelo para bajarlo antes de cada medida. El digital está hecho para tocar el cuerpo: en el aire tarda más y puede dar un número algo distinto. Si puedes, usa uno de vidrio o compara con dos termómetros.":
+    "Termometrowan cuidakuy: vidriomanta kaqqa aswan hatun temperatura musyasqantam waqaychan; chayraykum sapa tupuypa ñawpaqninta maywispa uraykachinayki. Digital kaqqa cuerpota tupananpaq ruwasqam: wayrapiqa aswan unaytam suyachin, yupayninpas asllata hukniraqmi kanman. Atispaqa, vidriomanta kaqta llamkachiy utaq iskay termometrowan tupachiy.",
+  "Repite la calibración antes de cada nueva tanda de huevos: los sensores cambian un poco con el tiempo.":
+    "Sapa musuq runtu churaypa ñawpaqninta huktawan calibray: sensorkunaqa tiempowan asllata tikrakunku.",
+  "Pruébalo en el simulador: el DHT22 de la caja marca 0,5 °C de más. Mueve el ajuste hasta que el programa use el mismo número que el termómetro.":
+    "Simuladorpi pruebay: cajapi DHT22-qa 0,5 °C-ta yapasqatam rikuchin. Ajusteta kuyuchiy, programa termometropa kikin yupayninta llamkachinankama.",
+  "El DHT22 sin calibrar marca 37,5 °C. ¿Cuánto calor hay de verdad dentro de la caja?":
+    "Mana calibrasqa DHT22-qa 37,5 °C-tam rikuchin. ¿Hayka quñitaq chiqaptapuni cajapa ukunpi kachkan?",
+  "Puede haber entre 37 y 38 °C: hay que calibrarlo con un termómetro clínico":
+    "37 °C-manta 38 °C-kama kanman: termometro clinicowanmi calibrana",
+  "El DHT22 puede errar medio grado. Para un huevo eso cuenta, y por eso se compara con el termómetro clínico y se corrige.":
+    "DHT22-qa kuskan gradopim pantanman. Runtupaqqa chayqa imananmi, chayraykum termometro clinicowan tupachikun, allichakun.",
+  "Sensor DHT22": "DHT22 sensor",
 };
 
 export default dict;

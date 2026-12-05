@@ -18,7 +18,7 @@ const DAYS = 21;
 const STEPS = DAYS * 24; // un paso = una hora
 const EGGS = 12;
 const GOAL = 37.5; // °C
-const SENSOR_ERROR = 1.5; // este DHT11 marca 1,5 °C de más (cada uno tiene su error)
+const SENSOR_ERROR = 0.5; // este DHT22 marca 0,5 °C de más (cada uno tiene su error)
 const STOP_DAY = 18; // desde aquí ya no se voltea
 const COLD_NIGHTS = [7, 14]; // las noches del día 8 y del día 15 son muy frías
 const NIGHT_END = 192; // fin del día 8
@@ -34,7 +34,7 @@ type Params = {
   box: Box;
   band: number; // ancho de la banda (°C)
   turn: Turn;
-  adjust: number; // corrección que se suma a la lectura del DHT11
+  adjust: number; // corrección que se suma a la lectura del DHT22
 };
 type Sim = {
   step: number;
@@ -115,7 +115,7 @@ function advance(sim: Sim, params: Params): Sim {
   }
   const avg = sum / 60;
   let damage = sim.damage;
-  if (avg < 37) damage += (37 - avg) * 0.0016;
+  if (avg < 37.2) damage += (37.2 - avg) * 0.0016; // medio grado de menos ya atrasa al embrión
   if (hi > 38.5) damage += (hi - 38.5) * 0.0012;
   if (hi - lo > 1.5) damage += (hi - lo - 1.5) * 0.0008;
   const early = sim.step >= 2 && sim.step < NIGHT_END;
@@ -211,7 +211,8 @@ export default function IncubatorSimulator({ onFlags }: SimProps) {
   const hour = hourOf(step);
   const outside = Math.round(room(step));
   const coldNight = room(step) < 3;
-  const reading = sim.temp + SENSOR_ERROR; // lo que marca el DHT11
+  const reading = sim.temp + SENSOR_ERROR; // lo que marca el DHT22
+  const calibrated = params.adjust === -SENSOR_ERROR;
   const used = reading + params.adjust; // lo que usa el programa
   const turning =
     params.turn === "always" || (params.turn === "stop" && day < STOP_DAY);
@@ -265,11 +266,11 @@ export default function IncubatorSimulator({ onFlags }: SimProps) {
         },
       ),
     };
-  } else if (sim.avg < 36.8) {
+  } else if (sim.avg < 36.8 || (!calibrated && sim.avg < 37.2)) {
     status = {
       tone: "warn",
       text: t(
-        "El DHT11 marca {s} °C, pero el termómetro bueno marca {r} °C. Corrige con el ajuste.",
+        "El DHT22 marca {s} °C, pero el termómetro bueno marca {r} °C. Corrige con el ajuste.",
         { s: one(reading), r: one(sim.temp) },
       ),
     };
@@ -336,7 +337,7 @@ export default function IncubatorSimulator({ onFlags }: SimProps) {
   return (
     <SimFrame
       title={t("21 días en la incubadora")}
-      caption={t("DHT11 · relé · servo")}
+      caption={t("DHT22 · relé · servo")}
       view={
         <>
           <svg
@@ -397,14 +398,14 @@ export default function IncubatorSimulator({ onFlags }: SimProps) {
               fill={sim.heat && !done ? "var(--ap-amber)" : "#e4e0d6"}
               className="ap-symbol ap-symbol-thin"
             />
-            {/* DHT11 */}
+            {/* DHT22 */}
             <rect
               x="162"
               y="56"
               width="13"
               height="16"
               rx="1.500"
-              fill="#4f8fd0"
+              fill="#f6f4ee"
               className="ap-symbol ap-symbol-thin"
             />
             <path
@@ -610,7 +611,7 @@ export default function IncubatorSimulator({ onFlags }: SimProps) {
             ))}
           </svg>
           <div className="ap-sim-formula">
-            DHT11 <b>{one(reading)}</b>
+            DHT22 <b>{one(reading)}</b>
             {params.adjust !== 0 && (
               <>
                 {" "}
