@@ -121,6 +121,90 @@ def plane(c, size, material, normal="z"):
     return _new(material)
 
 
+
+def lathe(profile, material, c=(0, 0, 0), axis="z", steps=48, bevel=0.0):
+    """Sólido de revolución: `profile` es una lista de (radio, altura) de abajo hacia arriba.
+
+    Sirve para todo lo torneado: cúpulas de LED, ampollas de foco, roscas, ejes, perillas.
+    Un radio 0 al principio o al final cierra la punta. `c` es el punto donde queda altura = 0.
+    """
+    verts, faces = [], []
+    n = len(profile)
+    for r, h in profile:
+        for k in range(steps):
+            a = 2 * math.pi * k / steps
+            verts.append((r * S * math.cos(a), r * S * math.sin(a), h * S))
+    for i in range(n - 1):
+        for k in range(steps):
+            a, b = i * steps + k, i * steps + (k + 1) % steps
+            faces.append((a, b, b + steps, a + steps))
+    if profile[0][0] > 0:
+        faces.append(tuple(reversed(range(steps))))
+    if profile[-1][0] > 0:
+        faces.append(tuple(range((n - 1) * steps, n * steps)))
+    mesh = bpy.data.meshes.new("torneado")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    o = bpy.data.objects.new("torneado", mesh)
+    bpy.context.collection.objects.link(o)
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.remove_doubles(threshold=1e-7)
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    o.rotation_euler = [math.radians(a) for a in _AXIS[axis]]
+    o.location = (c[0] * S, c[1] * S, c[2] * S)
+    return _new(material, bevel)
+
+
+def prism(outline, height, material, c=(0, 0, 0), bevel=0.0, axis="z"):
+    """Extruye un contorno 2D (lista de (x, y) en orden) hasta `height`. La base queda en `c`.
+
+    Sirve para siluetas que no son rectángulos: la placa del Arduino, el cuerpo en D de un
+    transistor, tuercas hexagonales, terminales con forma. Usa `arc()` para tramos curvos.
+    """
+    n = len(outline)
+    verts = [(x * S, y * S, 0) for x, y in outline] + [(x * S, y * S, height * S) for x, y in outline]
+    faces = [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
+    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    mesh = bpy.data.meshes.new("prisma")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    o = bpy.data.objects.new("prisma", mesh)
+    bpy.context.collection.objects.link(o)
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    o.rotation_euler = [math.radians(a) for a in _AXIS[axis]]
+    o.location = (c[0] * S, c[1] * S, c[2] * S)
+    return _new(material, bevel)
+
+
+def arc(cx, cy, r, start, end, steps=12):
+    """Puntos (x, y) de un arco de circunferencia entre dos ángulos en grados, para `prism()`."""
+    return [
+        (cx + r * math.cos(math.radians(start + (end - start) * i / steps)), cy + r * math.sin(math.radians(start + (end - start) * i / steps)))
+        for i in range(steps + 1)
+    ]
+
+
+def torus(c, R, r, material, axis="z", segments=40, ring=12):
+    """Anillo de radio mayor R y grosor r: juntas, rebordes, arandelas redondeadas, cables enrollados."""
+    bpy.ops.mesh.primitive_torus_add(
+        major_radius=R * S, minor_radius=r * S, major_segments=segments, minor_segments=ring, rotation=[math.radians(a) for a in _AXIS[axis]]
+    )
+    o = bpy.context.object
+    o.location = (c[0] * S, c[1] * S, c[2] * S)
+    return _new(material)
+
+
 def wire(points, r, material, square=False):
     """Alambre o pata que pasa por una lista de puntos."""
     curve = bpy.data.curves.new("alambre", "CURVE")

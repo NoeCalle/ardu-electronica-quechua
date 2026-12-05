@@ -29,9 +29,11 @@ Si cambian `PAD` o `MAX_HEIGHT` en `iso-board.tsx`, hay que cambiarlos también 
 Todas las piezas sueltas salen de una sola biblioteca:
 
 - `partlib.py`: funciones comunes (cajas, cilindros, patas, texto, cortes, exportar y miniatura).
-- `parts.py`: una función por pieza, a escala real en milímetros, registrada con `@part("id")`.
-  También tiene bloques reutilizables (`dip`, `pin_header`, `tact`, `smd_cap`) con los que se arman
-  piezas más grandes: el Arduino Uno reutiliza el chip DIP, el pulsador y los condensadores.
+- `partlib.py` también trae `lathe` (sólidos torneados), `prism` + `arc` (siluetas extruidas) y `torus`.
+- `parts_<familia>.py`: una función por pieza, a escala real en milímetros, registrada con `@part("id")`.
+  Familias: `componentes`, `varios`, `placa`, `arduino`, `sensores` y `actuadores`. `parts.py` las reúne.
+  Hay bloques reutilizables (`dip`, `pin_header`, `tact`, `smd_cap`) con los que se arman piezas más
+  grandes: el Arduino Uno reutiliza el chip DIP, el pulsador y los condensadores.
 - `build_library.py`: genera por cada pieza `<id>.glb` (modelo) y `<id>.webp` (miniatura).
 
 ```bash
