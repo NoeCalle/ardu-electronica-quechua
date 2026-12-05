@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Programas de prueba y de modelado, fuera de la web:
+    "tools/**",
   ]),
 ]);
 
