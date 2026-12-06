@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { LedLamp, Segment, SimFrame, SimProps, Status, useFlags } from "./sim-kit";
+import { LedLamp, Segment, SimFrame, SimProps, Status, useFlags,
+  ProbePoints,
+} from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
 const GATES = {
@@ -114,6 +116,18 @@ export default function GatesSimulator({ onFlags }: SimProps) {
             <text x="52" y="170" textAnchor="middle" className="ap-sim-tick">
               {t("TOCA PARA CAMBIAR")}
             </text>
+            <ProbePoints
+              points={[
+                ...(single
+                  ? [{ id: "a", x: 110, y: 95, v: a ? 5 : 0 }]
+                  : [
+                      { id: "a", x: 100, y: 65, v: a ? 5 : 0 },
+                      { id: "b", x: 100, y: 125, v: b ? 5 : 0 },
+                    ]),
+                { id: "out", x: 240, y: 95, v: out ? 5 : 0 },
+                { id: "gnd", x: 290, y: 108, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {single ? `${labelOf("not")} ${bit(a)}` : `${bit(a)} ${labelOf(gate)} ${bit(b)}`} = <b className="is-ok">{bit(out)}</b>

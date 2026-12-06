@@ -4027,3 +4027,327 @@ a.ap-lesson-card:hover {
     margin-bottom: 8px;
   }
 }
+
+/* Multímetro y osciloscopio virtuales (components/instruments.tsx) */
+
+.ap-instrument-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+  /* Que los botones no hagan crecer la cabecera del simulador. */
+  margin-block: -4px;
+}
+
+.ap-sim-head {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ap-instrument-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 999px;
+  background: var(--ap-card-strong);
+  color: var(--ap-ink);
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ap-instrument-buttons button.is-active {
+  background: var(--ap-ink);
+  border-color: var(--ap-ink);
+  color: var(--ap-card);
+}
+
+.ap-probe-point {
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-probe-dot {
+  fill: var(--ap-card-strong);
+  stroke: var(--ap-teal-strong);
+  stroke-width: 1.6;
+  stroke-dasharray: 2.5 2;
+}
+
+.ap-probe-point:hover .ap-probe-dot,
+.ap-probe-point:focus-visible .ap-probe-dot,
+.ap-probe-point.is-target .ap-probe-dot {
+  stroke-dasharray: none;
+  stroke-width: 3;
+}
+
+.ap-probe-point.is-target .ap-probe-dot {
+  fill: var(--ap-teal);
+}
+
+.ap-probe-cable {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.ap-probe-pen {
+  cursor: grab;
+  touch-action: none;
+}
+
+.ap-probe-pen.is-dragging {
+  cursor: grabbing;
+}
+
+.ap-probe-pen.is-active rect:nth-of-type(2) {
+  stroke: var(--ap-ink);
+  stroke-width: 1.8;
+}
+
+.ap-probe-needle {
+  stroke: #9aa3ad;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.ap-probe-mark {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  fill: #fff;
+  pointer-events: none;
+}
+
+.ap-probe-tip {
+  pointer-events: none;
+}
+
+.ap-probe-tip text {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  fill: #fff;
+}
+
+.ap-instrument {
+  flex-shrink: 0;
+  width: min(760px, 100%);
+  padding: 14px 16px;
+  background: var(--ap-card);
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 18px;
+  box-shadow: var(--ap-shadow);
+  container-type: inline-size;
+}
+
+.ap-instrument-inner {
+  display: grid;
+  gap: 14px;
+}
+
+@container (min-width: 600px) {
+  .ap-instrument-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.ap-dmm-body {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f2a541;
+  border: 2px solid var(--ap-ink);
+}
+
+.ap-dmm-screen {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #1d2a2a;
+  color: #8ff0c0;
+  font-family: var(--ap-font-mono), monospace;
+}
+
+.ap-dmm-digits {
+  font-size: 2.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-dmm-unit {
+  font-size: 1.1rem;
+}
+
+.ap-dmm-mode {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ap-ink);
+}
+
+.ap-instrument-side {
+  display: grid;
+  gap: 10px;
+}
+
+.ap-tip-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ap-tip-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ap-tip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 999px;
+  background: var(--ap-card-strong);
+  color: var(--ap-ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.ap-tip-button.is-active {
+  border-color: var(--ap-tip);
+  box-shadow: 0 0 0 2px var(--ap-tip);
+}
+
+.ap-tip-button i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ap-tip);
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.ap-tip-button small {
+  color: var(--ap-muted);
+}
+
+.ap-tip-remove {
+  border: none;
+  background: none;
+  color: var(--ap-muted);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ap-instrument-note {
+  margin: 0;
+  color: var(--ap-ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.ap-instrument-note.is-warn {
+  color: #8c2c1c;
+  font-weight: 600;
+}
+
+.ap-scope-body {
+  display: grid;
+  gap: 6px;
+}
+
+.ap-scope-screen {
+  display: block;
+  width: 100%;
+}
+
+.ap-scope-screen rect {
+  fill: #14201f;
+}
+
+.ap-scope-screen line {
+  stroke: rgba(160, 220, 200, 0.16);
+  stroke-width: 1;
+}
+
+.ap-scope-screen line.is-axis {
+  stroke: rgba(160, 220, 200, 0.32);
+}
+
+.ap-scope-screen line.is-zero {
+  stroke: rgba(160, 220, 200, 0.5);
+  stroke-dasharray: 4 3;
+}
+
+.ap-scope-screen text {
+  fill: rgba(200, 240, 225, 0.8);
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 9px;
+}
+
+.ap-scope-trace {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ap-scope-readings {
+  display: grid;
+  gap: 2px;
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--ap-muted);
+}
+
+.ap-scope-readings span {
+  filter: brightness(0.8);
+}
+
+.ap-scope-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ap-scale {
+  display: grid;
+  gap: 2px;
+  font-size: 0.74rem;
+  color: var(--ap-muted);
+}
+
+.ap-scale select {
+  padding: 4px 8px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 8px;
+  background: var(--ap-card-strong);
+  color: var(--ap-ink);
+  font: inherit;
+  font-size: 0.85rem;
+}

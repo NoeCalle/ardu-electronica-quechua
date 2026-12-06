@@ -11,6 +11,8 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
+  pwmWave,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -143,6 +145,14 @@ export default function SensorSimulator({ onFlags }: SimProps) {
                   ? t("¡Alarma!")
                   : t("Tranquilo")}
             </text>
+            <ProbePoints
+              points={[
+                { id: "a0", x: 122, y: 84, v: volts },
+                // En modo brillo el pin 9 da PWM: 5 V solo una parte de cada ciclo.
+                { id: "pin9", x: 260, y: 84, v: mode === "brillo" ? pwmWave(pwm / 255) : alarm ? 5 : 0 },
+                { id: "gnd", x: 298, y: 99, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             <b>{fmt(volts, 2)} V</b> ÷ 5 V × 1023 ={" "}

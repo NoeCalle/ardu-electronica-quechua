@@ -13,6 +13,7 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -241,6 +242,21 @@ export default function PlantalertSimulator({ onFlags }: SimProps) {
             <text x="292" y="150" className="ap-sim-value" textAnchor="middle">
               {on ? t("Pide agua") : t("Apagado")}
             </text>
+            <ProbePoints
+              points={[
+                { id: "pos", x: 90, y: 30, v: SUPPLY },
+                { id: "base", x: 212, y: 100, v: baseVolts },
+                // Después de la resistencia de 470 Ω y del LED, según la corriente que pasa.
+                { id: "anode", x: 270, y: 30, v: SUPPLY - (milliamps / 1000) * LED_OHMS },
+                {
+                  id: "collector",
+                  x: 270,
+                  y: 84,
+                  v: milliamps > 0 ? Math.max(0.2, SUPPLY - LED_VOLTS - (milliamps / 1000) * LED_OHMS) : SUPPLY - 1.5,
+                },
+                { id: "gnd", x: 110, y: 170, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Tierra")}: <b>{fmtOhms(soil)}</b> · {t("Base")}:{" "}

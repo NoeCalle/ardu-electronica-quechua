@@ -12,6 +12,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 // --- modelo
@@ -655,6 +656,14 @@ export default function TroughSimulator({ onFlags }: SimProps) {
                 </g>
               );
             })}
+            <ProbePoints
+              points={[
+                { id: "pump", x: 40, y: 118, v: sim.pump ? 5 : 0 },
+                // La boya es un interruptor: cuando el agua la levanta, cierra y el pin lee 5 V.
+                { id: "boya", x: 214, y: yOf(BOYA), v: (sim.level / CAP) * 100 >= BOYA ? 5 : 0 },
+                { id: "gnd", x: 40, y: 146, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Bebedero")}{" "}

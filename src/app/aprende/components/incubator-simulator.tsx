@@ -11,6 +11,8 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  pwmWave,
 } from "./sim-kit";
 
 // --- modelo
@@ -609,6 +611,15 @@ export default function IncubatorSimulator({ onFlags }: SimProps) {
                 </text>
               </g>
             ))}
+            <ProbePoints
+              points={[
+                // El relé conecta el foco a 12 V cuando el Arduino pide calor.
+                { id: "foco", x: 52, y: 67, v: sim.heat && !done ? 12 : 0 },
+                // Pulso del servo: 1 ms a un lado, 2 ms al otro, cada 20 ms.
+                { id: "servo", x: 41, y: 104, v: pwmWave((1 + (tilt + 16) / 32) / 20, 50) },
+                { id: "gnd", x: 41, y: 124, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             DHT22 <b>{one(reading)}</b>

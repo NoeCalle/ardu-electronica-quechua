@@ -10,6 +10,7 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -561,6 +562,13 @@ export default function NightlightSimulator({ onFlags }: SimProps) {
                 {label}
               </text>
             ))}
+            <ProbePoints
+              points={[
+                { id: "pos", x: 250, y: 22, v: SUPPLY },
+                { id: "mid", x: 278, y: 56, v: divider },
+                { id: "gnd", x: 250, y: 90, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <Status tone={tone}>{message}</Status>
         </>

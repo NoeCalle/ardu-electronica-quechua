@@ -5,6 +5,7 @@ import {
   CodeBlock,
   fmt,
   LedLamp,
+  ProbePoints,
   SimFrame,
   SimProps,
   Slider,
@@ -131,6 +132,12 @@ export default function BlinkSimulator({ onFlags }: SimProps) {
             <text x="310" y="170" className="ap-sim-tick" textAnchor="end">
               {fmt((period * 2) / 1000, 2)} s
             </text>
+            <ProbePoints
+              points={[
+                { id: "pin13", x: 188, y: 40, v: lit ? 5 : 0 },
+                { id: "gnd", x: 240, y: 62, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Un ciclo dura")} <b>{onMs}</b> + <b>{offMs}</b> ={" "}

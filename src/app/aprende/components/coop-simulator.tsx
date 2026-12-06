@@ -11,6 +11,8 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  pwmWave,
 } from "./sim-kit";
 
 // --- modelo
@@ -618,6 +620,14 @@ export default function CoopSimulator({ onFlags }: SimProps) {
                 </text>
               </g>
             ))}
+            <ProbePoints
+              points={[
+                { id: "ldr", x: 138, y: 80, v: (reading / 1023) * 5 },
+                // El servo recibe un pulso cada 20 ms: de 1 ms (cerrada) a 2 ms (abierta).
+                { id: "servo", x: 96, y: 66, v: pwmWave((1 + sim.pos) / 20, 50) },
+                { id: "gnd", x: 66, y: 146, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Luz")} <b>{reading}</b> · {t("El programa cree")}{" "}

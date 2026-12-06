@@ -12,6 +12,8 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  dhtWave,
 } from "./sim-kit";
 
 const T_HIGH = 28; // sobre esto, ventilar
@@ -332,6 +334,14 @@ export default function DhtSimulator({ onFlags }: SimProps) {
             >
               {action}
             </text>
+            <ProbePoints
+              points={[
+                { id: "5v", x: 186, y: 134, v: 5 },
+                // Cada 2 s el Arduino pide una lectura y el sensor responde con 40 bits.
+                { id: "data", x: 210, y: 124, v: dhtWave(sensor.hum, sensor.temp) },
+                { id: "gnd", x: 226, y: 114, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Sensor")}:{" "}

@@ -2,6 +2,10 @@
 
 import { ReactNode, useCallback, useEffect, useRef } from "react";
 import { useLang } from "../lib/i18n";
+import { InstrumentButtons, InstrumentDock, ProbeProvider } from "./instruments";
+
+export { ProbePoints, dhtWave, pwmWave, toneWave } from "./instruments";
+export type { ProbePoint } from "./instruments";
 
 export type Tone = "ok" | "warn" | "danger" | "idle";
 export type SimProps = { onFlags?: (flags: string[]) => void };
@@ -84,18 +88,22 @@ export function SimFrame({
   }, []);
 
   return (
-    <div className="ap-stage ap-stage-sim">
-      <div className="ap-sim" ref={simRef}>
-        <div className="ap-sim-head">
-          <span className="ap-eyebrow-strong">{title ?? t("Esquema")}</span>
-          <span className="ap-eyebrow">{caption}</span>
+    <ProbeProvider>
+      <div className="ap-stage ap-stage-sim">
+        <div className="ap-sim" ref={simRef}>
+          <div className="ap-sim-head">
+            <span className="ap-eyebrow-strong">{title ?? t("Esquema")}</span>
+            <span className="ap-eyebrow">{caption}</span>
+            <InstrumentButtons />
+          </div>
+          <div className="ap-sim-body">
+            <div className="ap-sim-view">{view}</div>
+            <div className="ap-sim-panel">{children}</div>
+          </div>
         </div>
-        <div className="ap-sim-body">
-          <div className="ap-sim-view">{view}</div>
-          <div className="ap-sim-panel">{children}</div>
-        </div>
+        <InstrumentDock />
       </div>
-    </div>
+    </ProbeProvider>
   );
 }
 

@@ -11,6 +11,8 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
+  pwmWave,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -144,6 +146,12 @@ export default function PwmSimulator({ onFlags }: SimProps) {
             >
               {t("equivale a ≈ {v} V", { v: fmt(average, 2) })}
             </text>
+            <ProbePoints
+              points={[
+                { id: "pin", x: 92, y: device === "led" ? 106 : 98, v: pwmWave(duty / 100) },
+                { id: "gnd", x: 92, y: device === "led" ? 148 : 166, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             <b>{duty} %</b> {t("de 255")} = analogWrite(9,{" "}

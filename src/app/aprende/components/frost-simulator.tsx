@@ -11,6 +11,8 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  toneWave,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -509,6 +511,15 @@ export default function FrostSimulator({ onFlags }: SimProps) {
                 {t("HELADA")}
               </text>
             </g>
+            <ProbePoints
+              points={[
+                // LM35: 10 mV por grado (lo que lee analogRead en A0).
+                { id: "sensor", x: 96, y: 100, v: (night.reading * 5) / 1023 },
+                // El zumbador suena a ratos: recibe una onda de 2000 Hz cuando pita.
+                { id: "buzzer", x: 96, y: 72, v: beep ? toneWave(2000) : 0 },
+                { id: "gnd", x: 72, y: 112, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div
             className="ap-sim-toggles"

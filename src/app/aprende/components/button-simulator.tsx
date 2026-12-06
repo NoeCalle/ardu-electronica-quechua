@@ -9,6 +9,7 @@ import {
   SimProps,
   Status,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -173,6 +174,15 @@ export default function ButtonSimulator({ onFlags }: SimProps) {
             <text x="296" y="140" className="ap-sim-value" textAnchor="middle">
               {lit ? t("Encendido") : t("Apagado")}
             </text>
+            <ProbePoints
+              points={[
+                { id: "5v", x: 40, y: 50, v: 5 },
+                // La resistencia de 10 kΩ deja el pin 2 en 0 V mientras el botón está suelto.
+                { id: "pin2", x: 100, y: 120, v: pressed ? 5 : 0 },
+                { id: "pin13", x: 256, y: 100, v: lit ? 5 : 0 },
+                { id: "gnd", x: 40, y: 165, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             Pin 2 ={" "}

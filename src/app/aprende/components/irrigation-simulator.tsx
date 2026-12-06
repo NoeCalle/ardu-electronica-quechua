@@ -13,6 +13,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 // --- modelo
@@ -626,6 +627,15 @@ export default function IrrigationSimulator({ onFlags }: SimProps) {
                 </g>
               );
             })}
+            <ProbePoints
+              points={[
+                // Pin que manda el relé de la bomba.
+                { id: "pump", x: 40, y: 128, v: sim.pump ? 5 : 0 },
+                // Sensor de humedad: más seca la tierra, más voltaje (como en la lección del sensor de humedad).
+                { id: "sensor", x: 287, y: 93, v: 5 - (sim.soil / 100) * 3.5 },
+                { id: "gnd", x: 290, y: 115, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Gastado")} <b>{fmt(sim.used)} L</b> · {t("Perdido")}{" "}

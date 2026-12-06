@@ -10,6 +10,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -410,6 +411,14 @@ export default function CounterSimulator({ onFlags }: SimProps) {
             >
               {world.real}
             </text>
+            <ProbePoints
+              points={[
+                // El LDR forma un divisor: con luz da voltaje alto; si una alpaca corta el rayo, baja.
+                { id: "ldr", x: GATE + 12, y: 84, v: (reading / 1023) * 5 },
+                { id: "laser", x: GATE - 9, y: 126, v: 5 },
+                { id: "gnd", x: GATE - 9, y: 146, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div
             className="ap-sim-toggles"

@@ -11,6 +11,8 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
+  pwmWave,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -282,6 +284,13 @@ export default function DistanceSimulator({ onFlags }: SimProps) {
               >
                 {open ? t("Abierta") : t("Cerrada")}
               </text>
+              <ProbePoints
+                points={[
+                  { id: "a0", x: 112, y: 100, v: volts },
+                  { id: "pin9", x: 256, y: 84, v: open ? 5 : 0 },
+                  { id: "gnd", x: 56, y: 130, v: 0, gnd: true },
+                ]}
+              />
             </svg>
           )}
 
@@ -376,6 +385,13 @@ export default function DistanceSimulator({ onFlags }: SimProps) {
               <text x="30" y="146" className="ap-sim-tick" textAnchor="middle">
                 HC-SR04
               </text>
+              <ProbePoints
+                points={[
+                  // Pin ECHO: un pulso tan largo como el viaje de ida y vuelta del sonido.
+                  { id: "echo", x: 30, y: 58, v: pwmWave((echo * 1e-6) / 0.06, 1 / 0.06) },
+                  { id: "gnd", x: 30, y: 138, v: 0, gnd: true },
+                ]}
+              />
             </svg>
           )}
 
@@ -468,6 +484,13 @@ export default function DistanceSimulator({ onFlags }: SimProps) {
               >
                 {low ? t("¡POCA AGUA!") : t("TODO BIEN")}
               </text>
+              <ProbePoints
+                points={[
+                  { id: "echo", x: 180, y: 12, v: pwmWave((echo * 1e-6) / 0.06, 1 / 0.06) },
+                  { id: "led", x: 288, y: 147, v: low ? 5 : 0 },
+                  { id: "gnd", x: 236, y: 28, v: 0, gnd: true },
+                ]}
+              />
             </svg>
           )}
 

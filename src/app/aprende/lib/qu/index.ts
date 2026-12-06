@@ -14,6 +14,7 @@ import cuenta from "./cuenta";
 import data from "./data";
 import extra from "./extra";
 import home from "./home";
+import instrumentos from "./instrumentos";
 import proy1 from "./proy-1";
 import proy2 from "./proy-2";
 import proy3 from "./proy-3";
@@ -50,6 +51,7 @@ const qu: Record<string, string> = {
   ...data,
   ...extra,
   ...home,
+  ...instrumentos,
   ...simsA,
   ...simsB,
   ...simsC,

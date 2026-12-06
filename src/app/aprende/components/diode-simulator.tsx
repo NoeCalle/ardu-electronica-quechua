@@ -2,7 +2,9 @@
 
 import { CSSProperties, useState } from "react";
 import { useLang } from "../lib/i18n";
-import { Battery, fmt, ResistorSymbol, Segment, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { Battery, fmt, ResistorSymbol, Segment, SimFrame, SimProps, Slider, Status, useFlags,
+  ProbePoints,
+} from "./sim-kit";
 
 const RESISTANCE = 330;
 
@@ -94,6 +96,14 @@ export default function DiodeSimulator({ onFlags }: SimProps) {
                 {reversed ? t("BLOQUEADO") : t("AÚN CERRADO")}
               </text>
             )}
+            <ProbePoints
+              points={[
+                { id: "pos", x: 100, y: 30, v: voltage },
+                // Sin corriente, la resistencia no gasta voltaje y la pieza recibe todo.
+                { id: "part", x: 250, y: 30, v: conducting ? part.drop : voltage },
+                { id: "gnd", x: 200, y: 160, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {reversed ? (

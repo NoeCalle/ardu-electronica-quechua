@@ -11,6 +11,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 const PEAK = 200; // mA del panel a pleno sol
@@ -391,6 +392,15 @@ export default function SolarSimulator({ onFlags }: SimProps) {
                   ? `−${device.ma} mA`
                   : "0 mA"}
             </text>
+            <ProbePoints
+              points={[
+                // El panel da más voltaje con más sol; de noche, nada.
+                { id: "panel", x: 116, y: 160, v: sun > 0 ? Math.min(6, 2 + 4 * sun) * (cloudy ? 0.8 : 1) : 0 },
+                // Batería de litio: unos 3 V vacía y 4,2 V llena.
+                { id: "battery", x: 226, y: 160, v: 3 + (1.2 * sim.battery) / CAPACITY },
+                { id: "gnd", x: 66, y: 168, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Entra")} ≈ <b className="is-ok">{expectedIn} mAh</b> ·{" "}

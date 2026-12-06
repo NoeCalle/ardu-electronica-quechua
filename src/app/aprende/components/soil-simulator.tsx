@@ -10,6 +10,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 const TICK_MS = 250;
@@ -316,6 +317,13 @@ export default function SoilSimulator({ onFlags }: SimProps) {
             >
               {percent} %
             </text>
+            <ProbePoints
+              points={[
+                // El sensor da más voltaje cuanto más seca está la tierra.
+                { id: "a0", x: 150, y: 84, v: (raw / 1023) * 5 },
+                { id: "gnd", x: 78, y: 168, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             map(<b>{raw}</b>, {cal.dry}, {cal.wet}, 0, 100) ={" "}
