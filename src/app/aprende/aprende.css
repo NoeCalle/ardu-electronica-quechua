@@ -3639,3 +3639,391 @@ a.ap-lesson-card:hover {
     flex-wrap: wrap;
   }
 }
+
+/* Cuentas: entrar, perfil, aulas y panel del docente */
+
+.ap-home-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-account-link {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ap-account-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 28px auto 0;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 24px;
+  background: var(--ap-card);
+  box-shadow: var(--ap-shadow);
+}
+
+.ap-account-card.is-wide {
+  max-width: 980px;
+}
+
+.ap-account-title {
+  margin: 0 0 16px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.ap-account-box h2 {
+  margin: 0 0 12px;
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 1.3rem;
+}
+
+.ap-account-note {
+  margin: 0 0 14px;
+  color: var(--ap-ink-soft);
+}
+
+.ap-account-small,
+.ap-account-back {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+}
+
+.ap-account-back {
+  text-align: center;
+}
+
+.ap-account a:not(.ap-button):not(.ap-brand) {
+  color: var(--ap-teal-strong);
+  font-weight: 600;
+}
+
+.ap-account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 14px;
+  background: var(--ap-card-strong);
+}
+
+.ap-account-tabs button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-family: var(--ap-font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ap-account-tabs button.is-on {
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+}
+
+.ap-form {
+  display: grid;
+  gap: 14px;
+}
+
+.ap-form-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.ap-form-row .ap-button {
+  margin-top: 27px;
+}
+
+.ap-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ap-field > span,
+.ap-field legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.ap-field small {
+  color: var(--ap-muted);
+  font-size: 0.86rem;
+}
+
+.ap-field input:not([type="radio"]) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 12px;
+  background: var(--ap-card-strong);
+  color: var(--ap-ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.ap-field input:focus {
+  border-color: var(--ap-teal);
+}
+
+.ap-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.ap-choice legend {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.ap-choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.ap-choice input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ap-teal-strong);
+}
+
+.ap-code-input {
+  font-family: var(--ap-font-mono), monospace !important;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.ap-account-msg {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.ap-account-msg.is-error {
+  background: var(--ap-red-soft);
+  color: var(--ap-red);
+}
+
+.ap-account-msg.is-ok {
+  background: var(--ap-teal-soft);
+  color: var(--ap-teal-strong);
+}
+
+.ap-account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+}
+
+.ap-account-box {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  border: 1.5px solid var(--ap-line);
+  border-radius: 18px;
+  background: var(--ap-card-strong);
+}
+
+.ap-account-box .ap-account-note {
+  margin: 0;
+}
+
+.ap-account-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.ap-account-facts dt {
+  color: var(--ap-muted);
+}
+
+.ap-account-facts dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ap-account-import {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--ap-teal-soft);
+}
+
+.ap-account-import p {
+  margin: 0;
+}
+
+.ap-account-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-account-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--ap-line);
+  border-radius: 10px;
+}
+
+.ap-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ap-teal-strong) !important;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.ap-teacher {
+  display: grid;
+  gap: 16px;
+}
+
+.ap-classroom-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ap-classroom-head h2 {
+  margin-bottom: 4px;
+}
+
+.ap-classroom-code {
+  margin: 0;
+  padding: 8px 16px;
+  border: 2px dashed var(--ap-teal);
+  border-radius: 12px;
+  font-family: var(--ap-font-mono), monospace;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  letter-spacing: 0.25em;
+  color: var(--ap-teal-strong);
+}
+
+.ap-classroom-code.is-off {
+  border-color: var(--ap-line-strong);
+  color: var(--ap-muted);
+  text-decoration: line-through;
+}
+
+.ap-classroom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ap-table-wrap {
+  overflow-x: auto;
+}
+
+.ap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.ap-table th,
+.ap-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ap-line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ap-table th {
+  color: var(--ap-muted);
+  font-weight: 600;
+}
+
+.ap-meter {
+  display: inline-block;
+  width: 70px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 99px;
+  background: var(--ap-line);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.ap-meter span {
+  display: block;
+  height: 100%;
+  background: var(--ap-teal);
+}
+
+.ap-table-detail ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 18px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  white-space: normal;
+}
+
+.ap-table-detail li {
+  display: flex;
+  gap: 10px;
+}
+
+.ap-table-count {
+  min-width: 3.2em;
+  font-family: var(--ap-font-mono), monospace;
+  font-size: 0.85rem;
+  color: var(--ap-teal-strong);
+}
+
+@media (max-width: 560px) {
+  .ap-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-form-row .ap-button {
+    margin-top: 0;
+  }
+
+  .ap-home-top .ap-brand-tagline {
+    display: none;
+  }
+
+  .ap-account-facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ap-account-facts dd {
+    margin-bottom: 8px;
+  }
+}

@@ -15,6 +15,10 @@ quedó como copia antigua: ya no se trabaja ahí.
 - Todo el curso en español y en quechua chanka (Ayacucho): diccionarios en `lib/qu/`, reglas y
   términos en `lib/qu/GLOSARIO.md`.
 - Pruebas en navegador en `tools/pruebas/` (ver su README).
+- Cuentas con Supabase (proyecto «aprende»): registro, perfil, aulas con código, panel del docente y
+  progreso guardado en la tabla `progreso`. Esquema en `supabase/migrations/`, cliente en
+  `lib/supabase.ts`, `lib/account.ts` y `lib/progress.ts`. Sin las variables `NEXT_PUBLIC_SUPABASE_*`
+  el curso funciona como antes, solo en el navegador. Ver «Cuentas de alumnos» en el README.
 
 ## Cómo se trabaja
 
@@ -36,6 +40,9 @@ quedó como copia antigua: ya no se trabaja ahí.
 3. **Probar los programas de Arduino en una placa real.** Ninguno se ha compilado ni cargado.
 4. **Vista previa del sitio:** falta decidir cómo publicarlo desde el repositorio propio.
 5. **Retos de los 16 proyectos:** no hay prueba automática de que cada uno se pueda resolver.
+6. **Cuentas:** probadas solo con un Supabase simulado (`tools/pruebas/cuentas.js`). Falta probarlas
+   con el proyecto real y decidir el envío de correos (el correo gratis de Supabase solo llega al
+   equipo del proyecto). Los textos de cuenta en quechua también necesitan revisión.
 
 ## Límites conocidos
 

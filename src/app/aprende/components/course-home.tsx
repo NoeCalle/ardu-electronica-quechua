@@ -14,6 +14,7 @@ import { models } from "../lib/models";
 import { useProgress } from "../lib/progress";
 import { ProjectTheme, projectThemes, projects } from "../lib/projects";
 import { ArrowRightIcon, BrandMark, CheckIcon, LockIcon } from "./icons";
+import { AccountLink } from "./account-shell";
 import LangSwitch from "./lang-switch";
 import ProjectIcon from "./project-icon";
 
@@ -62,7 +63,10 @@ export default function CourseHome() {
             </span>
           </span>
         </Link>
-        <LangSwitch />
+        <div className="ap-home-tools">
+          <AccountLink />
+          <LangSwitch />
+        </div>
       </header>
 
       <section className="ap-hero">
