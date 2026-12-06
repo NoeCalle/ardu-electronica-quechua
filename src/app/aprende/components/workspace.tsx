@@ -16,6 +16,7 @@ import {
   modules,
   readyLessons,
 } from "../lib/curriculum";
+import { useAccount } from "../lib/account";
 import { useLang } from "../lib/i18n";
 import { useClock, useProgress } from "../lib/progress";
 import {
@@ -1039,11 +1040,7 @@ export default function Workspace({
           <div className="ap-settings">
             <p>{t("Idioma del curso: español o quechua chanka (Ayacucho).")}</p>
             <LangSwitch />
-            <p>
-              {t(
-                "Tu progreso se guarda solo en este navegador. Si cambias de dispositivo, empezarás de cero.",
-              )}
-            </p>
+            <ProgressWhere />
             <button
               type="button"
               className="ap-button ap-button-ghost"
@@ -1062,5 +1059,29 @@ export default function Workspace({
         </SheetFrame>
       )}
     </div>
+  );
+}
+
+/** Dónde se guarda el progreso: en la cuenta o solo en este navegador. */
+function ProgressWhere() {
+  const { t } = useLang();
+  const { enabled, user, perfil } = useAccount();
+  if (user)
+    return (
+      <p>
+        {t("Tu progreso se guarda en tu cuenta ({apodo}).", { apodo: perfil?.apodo ?? "…" })}{" "}
+        <Link href="/aprende/cuenta">{t("Mi cuenta")}</Link>
+      </p>
+    );
+  return (
+    <p>
+      {t("Tu progreso se guarda solo en este navegador. Si cambias de dispositivo, empezarás de cero.")}
+      {enabled && (
+        <>
+          {" "}
+          <Link href="/aprende/cuenta">{t("Crea una cuenta o entra para guardarlo.")}</Link>
+        </>
+      )}
+    </p>
   );
 }

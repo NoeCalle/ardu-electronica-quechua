@@ -26,6 +26,8 @@ git las ignora.
 | `armar.js` | El modo «armar» paso a paso de las lecciones con circuito                                            | `node tools/pruebas/armar.js`                                  |
 | `view.js`  | Visor 3D de la biblioteca de piezas (captura por pieza)                                              | `node tools/pruebas/view.js "Arduino Uno" "Relé"`              |
 | `sheet.py` | Hoja con las miniaturas de las piezas, para compararlas de un vistazo                                | `python3 tools/pruebas/sheet.py hoja.png arduino-uno rele led` |
+| `cuentas.js` | Registro, perfil, unirse a un aula, panel del docente y recuperar contraseña, con un Supabase simulado | ver nota abajo |
+| `cuentas-qu.js` | Textos sin traducir en las páginas de cuenta, en quechua | ver nota abajo |
 
 El `slug` es el nombre del archivo de la lección en `src/app/aprende/lib/lessons/` sin `.ts`
 (por ejemplo `proyecto-incubadora`).
@@ -33,3 +35,8 @@ El `slug` es el nombre del archivo de la lección en `src/app/aprende/lib/lesson
 Resultado esperado en `qu.js` y `home.js`: `MISSING 0` y `errors []`.
 
 Los retos de las 16 lecciones de proyectos (`proyecto-*`) todavía no tienen prueba automática.
+
+Las pruebas de cuentas no usan el Supabase real: `cuentas-mock.js` responde como Supabase. Compila con
+`NEXT_PUBLIC_SUPABASE_URL=http://sb.test NEXT_PUBLIC_SUPABASE_ANON_KEY=anon-test npm run build`, levanta
+el servidor en el puerto 3100 y corre `node tools/pruebas/cuentas.js` (resultado esperado: solo `OK`)
+y `node tools/pruebas/cuentas-qu.js` (`MISSING 0`). Después vuelve a compilar sin esas variables.

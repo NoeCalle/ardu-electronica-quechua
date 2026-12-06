@@ -10,6 +10,7 @@ import cur1 from "./cur-1";
 import cur2 from "./cur-2";
 import cur3 from "./cur-3";
 import cur4 from "./cur-4";
+import cuenta from "./cuenta";
 import data from "./data";
 import extra from "./extra";
 import home from "./home";
@@ -45,6 +46,7 @@ const qu: Record<string, string> = {
   ...cur2,
   ...cur3,
   ...cur4,
+  ...cuenta,
   ...data,
   ...extra,
   ...home,
