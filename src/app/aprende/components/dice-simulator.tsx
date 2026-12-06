@@ -9,6 +9,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -420,6 +421,17 @@ export default function DiceSimulator({ onFlags }: SimProps) {
                 {list(first)}
               </tspan>
             </text>
+            <ProbePoints
+              points={[
+                ...[3, 4, 5, 6].map((pin, i) => ({
+                  id: `pin${pin}`,
+                  x: 56 + i * 17,
+                  y: 113,
+                  v: pinHigh(pin, face) ? 5 : 0,
+                })),
+                { id: "gnd", x: 62, y: 104, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div
             className="ap-sim-toggles"

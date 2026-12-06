@@ -2,6 +2,7 @@
 
 import { CSSProperties, useState } from "react";
 import { useLang } from "../lib/i18n";
+import { InstrumentButtons, InstrumentDock, ProbePoints, ProbeProvider } from "./instruments";
 
 const LED_VOLTAGE = 2;
 const LED_MAX_MA = 20;
@@ -45,11 +46,13 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
   const flowStyle = { "--ap-flow-duration": `${flowDuration}s` } as CSSProperties;
 
   return (
+    <ProbeProvider>
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
           <span className="ap-eyebrow-strong">{t("Esquema")}</span>
           <span className="ap-eyebrow">{t("Batería · resistencia · LED")}</span>
+          <InstrumentButtons />
         </div>
 
         <div className="ap-sim-body">
@@ -118,6 +121,14 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
               <text x="180" y="150" className="ap-sim-current" textAnchor="middle">
                 I = {milliamps.toLocaleString("es", { maximumFractionDigits: 1 })} mA
               </text>
+              <ProbePoints
+                points={[
+                  { id: "pos", x: 100, y: 30, v: voltage },
+                  // Un LED quemado queda abierto: no pasa corriente y la resistencia no gasta voltaje.
+                  { id: "led", x: 300, y: 50, v: burnt || milliamps === 0 ? voltage : LED_VOLTAGE },
+                  { id: "gnd", x: 110, y: 160, v: 0, gnd: true },
+                ]}
+              />
             </svg>
 
             <div className="ap-sim-formula">
@@ -176,6 +187,8 @@ export default function OhmSimulator({ onReading }: { onReading?: (reading: OhmR
           </div>
         </div>
       </div>
+      <InstrumentDock />
     </div>
+    </ProbeProvider>
   );
 }

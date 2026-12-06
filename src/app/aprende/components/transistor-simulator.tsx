@@ -1,7 +1,9 @@
 "use client";
 
 import { CSSProperties, useState } from "react";
-import { fmt, ResistorSymbol, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { fmt, ResistorSymbol, SimFrame, SimProps, Slider, Status, useFlags,
+  ProbePoints,
+} from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
 const SUPPLY = 9;
@@ -121,6 +123,17 @@ export default function TransistorSimulator({ onFlags }: SimProps) {
             <text x="120" y="150" className="ap-sim-value" textAnchor="middle" fill="var(--ap-teal-strong)">
               {t("{ma} mA en la base", { ma: fmt(baseMa, 2) })}
             </text>
+            <ProbePoints
+              points={[
+                { id: "signal", x: 40, y: 110, v: control },
+                // Con corriente en la base, la base se queda en unos 0,7 V.
+                { id: "base", x: 180, y: 110, v: baseMa > 0 ? BASE_DROP : control },
+                { id: "pos", x: 230, y: 26, v: SUPPLY },
+                // El foco gasta voltaje según la corriente que pasa; lo que sobra queda en el colector.
+                { id: "collector", x: 230, y: 80, v: Math.max(0.1, SUPPLY - (collectorMa / 1000) * LOAD_OHMS) },
+                { id: "gnd", x: 230, y: 160, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Base")} <b>{fmt(baseMa, 2)} mA</b> × 100 → {t("foco")} <b className="is-ok">{fmt(collectorMa, 0)} mA</b>

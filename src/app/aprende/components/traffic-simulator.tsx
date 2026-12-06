@@ -9,6 +9,7 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -186,6 +187,19 @@ export default function TrafficSimulator({ onFlags }: SimProps) {
             <text x="34" y="98" textAnchor="middle" className="ap-sim-tick">
               {fmt(duration / 1000, 1)} s
             </text>
+            <ProbePoints
+              points={[
+                ...LAMPS.map((lamp) => ({
+                  id: lamp.phase,
+                  x: 132,
+                  y: lamp.y,
+                  v: lamp.phase === phase ? 5 : 0,
+                })),
+                { id: "walk-no", x: 254, y: 64, v: walk ? 0 : 5 },
+                { id: "walk-yes", x: 254, y: 106, v: walk ? 5 : 0 },
+                { id: "gnd", x: 112, y: 146, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-phase" aria-hidden>
             <div

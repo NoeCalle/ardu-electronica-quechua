@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CodeBlock, Segment, SimFrame, SimProps, Status, useFlags } from "./sim-kit";
+import { CodeBlock, Segment, SimFrame, SimProps, Status, useFlags,
+  ProbePoints,
+  toneWave,
+} from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
 const NOTES = [
@@ -224,6 +227,13 @@ export default function BuzzerSimulator({ onFlags }: SimProps) {
               {pad(line)}
             </text>
           ))}
+          <ProbePoints
+            points={[
+              // El pin sube y baja tantas veces por segundo como la nota que suena.
+              { id: "pin", x: 64, y: 90, v: toneWave(sounding === null ? 0 : NOTES[sounding].hz) },
+              { id: "gnd", x: 44, y: 90, v: 0, gnd: true },
+            ]}
+          />
         </svg>
       }
     >

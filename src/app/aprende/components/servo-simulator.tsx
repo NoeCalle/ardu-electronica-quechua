@@ -11,6 +11,8 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  pwmWave,
 } from "./sim-kit";
 
 const TICK = 30; // ms por paso
@@ -339,6 +341,14 @@ export default function ServoSimulator({ onFlags }: SimProps) {
                 />
               </g>
             )}
+            <ProbePoints
+              points={[
+                { id: "5v", x: 200, y: 144, v: 5 },
+                { id: "gnd", x: 180, y: 156, v: 0, gnd: true },
+                // Pulso cada 20 ms: 1 ms pide 0°, 1,5 ms pide 90° y 2 ms pide 180°.
+                { id: "pin9", x: 200, y: 168, v: pwmWave((1 + goal / 180) / 20, 50) },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {mode === "angulo" ? (

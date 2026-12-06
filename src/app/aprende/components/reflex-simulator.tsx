@@ -10,6 +10,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -408,6 +409,14 @@ export default function ReflexSimulator({ onFlags }: SimProps) {
                 strokeWidth="1.5"
               />
             ))}
+            <ProbePoints
+              points={[
+                { id: "led-a", x: 78, y: 50, v: winner === "A" ? 5 : 0 },
+                { id: "pin5", x: 192, y: 50, v: phase === "go" ? 5 : 0 },
+                { id: "led-b", x: 306, y: 50, v: winner === "B" ? 5 : 0 },
+                { id: "gnd", x: 230, y: 92, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-press-row" style={{ flexWrap: "nowrap" }}>
             {pressButton("A")}

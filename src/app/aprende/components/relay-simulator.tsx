@@ -11,6 +11,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 const TICK = 100; // ms por paso
@@ -364,6 +365,15 @@ export default function RelaySimulator({ onFlags }: SimProps) {
             <text x="206" y="82" textAnchor="middle" className="ap-sim-tick">
               {t("BOMBA")}
             </text>
+            <ProbePoints
+              points={[
+                // Pin del Arduino que mueve la bobina del relé.
+                { id: "pin", x: 90, y: 100, v: pumpOn ? 5 : 0 },
+                // Con el contacto cerrado, los 6 V de las pilas llegan a la bomba.
+                { id: "pump", x: 206, y: 26, v: pumpOn ? 6 : 0 },
+                { id: "gnd", x: 175, y: 160, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {pumpOn ? (

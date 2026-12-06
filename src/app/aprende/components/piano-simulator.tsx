@@ -10,6 +10,8 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  toneWave,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -550,6 +552,13 @@ export default function PianoSimulator({ onFlags }: SimProps) {
             <text x="308" y="194" textAnchor="middle" className="ap-sim-tick">
               PIN 8
             </text>
+            <ProbePoints
+              points={[
+                // El zumbador recibe una onda cuadrada: sube y baja tantas veces por segundo como la nota.
+                { id: "buzzer", x: 308, y: 156, v: toneWave(hz ?? 0) },
+                { id: "gnd", x: 329, y: 120, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div
             className="ap-sim-toggles"

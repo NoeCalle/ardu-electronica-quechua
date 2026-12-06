@@ -13,6 +13,7 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -185,6 +186,13 @@ export default function DividerSimulator({ onFlags }: SimProps) {
             <text x="292" y="150" className="ap-sim-value" textAnchor="middle">
               {on ? t("Encendida") : t("Apagada")}
             </text>
+            <ProbePoints
+              points={[
+                { id: "pos", x: 80, y: 30, v: SUPPLY },
+                { id: "mid", x: 212, y: 100, v: out },
+                { id: "gnd", x: 80, y: 170, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {SUPPLY} V × <b>{fmtOhms(ldr)}</b> ÷ ({fmtOhms(fixed)} +{" "}

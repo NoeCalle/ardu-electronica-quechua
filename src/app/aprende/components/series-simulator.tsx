@@ -2,6 +2,7 @@
 
 import { CSSProperties, useState } from "react";
 import { useLang } from "../lib/i18n";
+import { InstrumentButtons, InstrumentDock, ProbePoints, ProbeProvider } from "./instruments";
 
 const VOLTAGE = 9;
 const RESISTORS = [50, 100, 150, 220, 330];
@@ -109,11 +110,13 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
   );
 
   return (
+    <ProbeProvider>
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
           <span className="ap-eyebrow-strong">{t("Esquema")}</span>
           <span className="ap-eyebrow">{series ? t("Batería · dos focos · en serie") : t("Batería · dos focos · en paralelo")}</span>
+          <InstrumentButtons />
         </div>
 
         <div className="ap-sim-body">
@@ -166,6 +169,22 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
               <text x={series ? 180 : 115} y="150" className="ap-sim-current" textAnchor="middle">
                 I = {format(milliamps)} mA
               </text>
+              <ProbePoints
+                points={[
+                  ...(series
+                    ? [
+                        { id: "pos", x: 100, y: 30, v: VOLTAGE },
+                        // Entre los dos focos queda lo que no gastó el foco 1.
+                        { id: "mid", x: 190, y: 30, v: VOLTAGE - bulbs[0].volts },
+                        { id: "after", x: 300, y: 90, v: 0 },
+                      ]
+                    : [
+                        { id: "pos", x: 120, y: 30, v: VOLTAGE },
+                        { id: "mid", x: 220, y: 30, v: VOLTAGE },
+                      ]),
+                  { id: "gnd", x: 120, y: 160, v: 0, gnd: true },
+                ]}
+              />
             </svg>
 
             <div className="ap-sim-formula">{formula}</div>
@@ -251,6 +270,8 @@ export default function SeriesSimulator({ onFlags }: { onFlags?: (flags: string[
           </div>
         </div>
       </div>
+      <InstrumentDock />
     </div>
+    </ProbeProvider>
   );
 }

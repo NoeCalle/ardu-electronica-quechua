@@ -2,6 +2,7 @@
 
 import { CSSProperties, useState } from "react";
 import { useLang } from "../lib/i18n";
+import { InstrumentButtons, InstrumentDock, ProbePoints, ProbeProvider } from "./instruments";
 
 const RESISTORS = [10, 22, 47, 100, 220, 470, 1000];
 const RATINGS = [0.25, 0.5, 1, 2];
@@ -75,11 +76,13 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
   const glow = burnt ? 0 : Math.min(1, Math.max(0, (ratio - 0.5) / 1.5));
 
   return (
+    <ProbeProvider>
     <div className="ap-stage ap-stage-sim">
       <div className="ap-sim">
         <div className="ap-sim-head">
           <span className="ap-eyebrow-strong">{t("Esquema")}</span>
           <span className="ap-eyebrow">{t("Batería · resistencia de {w}", { w: RATING_LABELS[ratingIndex] })}</span>
+          <InstrumentButtons />
         </div>
 
         <div className="ap-sim-body">
@@ -164,6 +167,13 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
                   ≈ {temperature} °C
                 </text>
               )}
+              <ProbePoints
+                points={[
+                  { id: "pos", x: 110, y: 30, v: voltage },
+                  { id: "after", x: 300, y: 90, v: 0 },
+                  { id: "gnd", x: 120, y: 160, v: 0, gnd: true },
+                ]}
+              />
             </svg>
 
             <div className="ap-sim-formula">
@@ -239,6 +249,8 @@ export default function PowerSimulator({ onFlags }: { onFlags?: (flags: string[]
           </div>
         </div>
       </div>
+      <InstrumentDock />
     </div>
+    </ProbeProvider>
   );
 }

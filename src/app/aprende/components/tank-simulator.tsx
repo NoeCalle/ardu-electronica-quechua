@@ -11,6 +11,9 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
+  toneWave,
+  pwmWave,
 } from "./sim-kit";
 
 // --- modelo: un reservorio de 4 m × 5 m visto de costado
@@ -445,6 +448,20 @@ export default function TankSimulator({ onFlags }: SimProps) {
                 fill="none"
               />
             )}
+            <ProbePoints
+              points={[
+                // Pin ECHO del HC-SR04: un pulso de 58 µs por cada centímetro, unas 16 veces por segundo.
+                { id: "echo", x: 161, y: 48, v: pwmWave((d * 58e-6) / 0.06, 1 / 0.06) },
+                ...LED_COLORS.map((_, i) => ({
+                  id: `led${i}`,
+                  x: 296,
+                  y: 150 - i * 22,
+                  v: i < leds ? 5 : 0,
+                })),
+                { id: "buzzer", x: 296, y: 180, v: buzzer ? toneWave(2000) : 0 },
+                { id: "gnd", x: 82, y: 36, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <p className="ap-sim-formula">
             <b>{Math.max(0, nivel)} cm</b> ÷ {GASTO} cm/h ={" "}

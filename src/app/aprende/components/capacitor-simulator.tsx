@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../lib/i18n";
-import { fmt, fmtOhms, Segment, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { fmt, fmtOhms, Segment, SimFrame, SimProps, Slider, Status, useFlags,
+  ProbePoints,
+} from "./sim-kit";
 
 const SUPPLY = 9;
 const RESISTORS = [1000, 2200, 4700, 10000];
@@ -109,6 +111,12 @@ export default function CapacitorSimulator({ onFlags }: SimProps) {
             <text x="175" y="184" className="ap-sim-value" textAnchor="middle">
               {t("Voltaje del condensador en el tiempo")}
             </text>
+            <ProbePoints
+              points={[
+                { id: "cap", x: 60, y: 6, v: volts },
+                { id: "gnd", x: 60, y: 34, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             τ = R × C = <b>{fmtOhms(resistance)}</b> × <b>{microfarads} µF</b> = <b className="is-ok">{fmt(tau, 2)} s</b>

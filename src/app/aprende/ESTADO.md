@@ -12,6 +12,14 @@ quedó como copia antigua: ya no se trabaja ahí.
 - 16 de esas lecciones son proyectos (`proyecto-*`), enlazados desde las tarjetas de `lib/projects.ts`.
 - Biblioteca de 38 piezas en 3D (`public/aprende/models/`, catálogo en `lib/models.ts`), generadas con
   Blender desde `tools/blender/` (ver su README).
+- Multímetro y osciloscopio virtuales (`components/instruments.tsx`): botones en la cabecera de cada
+  simulador con circuito. El alumno toca un punto del esquema para poner las puntas; el multímetro
+  marca el voltaje entre dos puntos (el promedio si la señal es rápida, como el PWM) y el osciloscopio
+  dibuja el voltaje en el tiempo de uno o dos puntos, con disparo y escalas que se ajustan solas.
+  Cada simulador declara sus puntos con `<ProbePoints>` al final de su SVG: voltaje respecto a GND,
+  como número o como función del tiempo (`pwmWave`, `toneWave`, `dhtWave`). Sin puntos (y sin
+  botones): placa madre, resistencias, señales digitales, Arduino, multímetro (ya tiene el suyo),
+  protoboard, guardar datos, carrito y lámpara solar.
 - Todo el curso en español y en quechua chanka (Ayacucho): diccionarios en `lib/qu/`, reglas y
   términos en `lib/qu/GLOSARIO.md`.
 - Pruebas en navegador en `tools/pruebas/` (ver su README).
@@ -27,7 +35,7 @@ quedó como copia antigua: ya no se trabaja ahí.
 - Público: niñas, niños y jóvenes de la sierra que quizá no pueden comprar las piezas. Lenguaje
   sencillo, ejemplos del campo y piezas lo más parecidas posible a las reales.
 - Una lección nueva: archivo en `lib/lessons/`, simulador en `components/`, alta en
-  `lib/curriculum.ts` y `components/workspace.tsx`, y su diccionario en `lib/qu/` (la clave es el
+  `lib/curriculum.ts` y `components/workspace.tsx`, sus puntos de medida (`<ProbePoints>`), y su diccionario en `lib/qu/` (la clave es el
   texto exacto en español) sumado en `lib/qu/index.ts`.
 - Antes de subir: compilar, revisar tipos y pasar `qu.js`, `fit.js` y `home.js`.
 

@@ -10,6 +10,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 // --- modelo: una semana de la chacra, hora por hora
@@ -711,6 +712,13 @@ export default function WeatherSimulator({ onFlags }: SimProps) {
             <text x="334" y="194" textAnchor="end" className="ap-sim-value">
               {reading.hum} %
             </text>
+            <ProbePoints
+              points={[
+                // El módulo de lluvia da 0 V cuando la placa se moja y 5 V cuando está seca.
+                { id: "rain", x: 196, y: 98, v: reading.rain ? 0 : 5 },
+                { id: "gnd", x: 188, y: 110, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-toggles" style={{ marginTop: 10 }}>
             <Segment

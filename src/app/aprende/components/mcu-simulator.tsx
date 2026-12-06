@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CodeBlock, SimFrame, SimProps, Slider, Status, useFlags } from "./sim-kit";
+import { CodeBlock, SimFrame, SimProps, Slider, Status, useFlags,
+  ProbePoints,
+} from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
 type State = { temperature: number; limit: number };
@@ -97,6 +99,14 @@ export default function McuSimulator({ onFlags }: SimProps) {
                 {t("VENTILADOR")}
               </text>
             </g>
+            <ProbePoints
+              points={[
+                // Un sensor como el LM35 da 10 mV por cada grado.
+                { id: "sensor", x: 100, y: 95, v: temperature * 0.01 },
+                { id: "out", x: 240, y: 95, v: fanOn ? 5 : 0 },
+                { id: "gnd", x: 200, y: 142, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             ¿<b>{temperature}</b> &gt; <b>{limit}</b>? → <b className={fanOn ? "is-ok" : "is-warn"}>{t(fanOn ? "sí: encender" : "no: apagar")}</b>

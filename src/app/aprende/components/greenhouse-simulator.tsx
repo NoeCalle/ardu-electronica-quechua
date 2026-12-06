@@ -12,6 +12,7 @@ import {
   Status,
   Tone,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 
 // --- modelo
@@ -522,6 +523,14 @@ export default function GreenhouseSimulator({ onFlags }: SimProps) {
                 </text>
               </g>
             ))}
+            <ProbePoints
+              points={[
+                // Pines que mandan los relés del ventilador y de la bomba.
+                { id: "fan", x: 250, y: 82, v: sim.fan ? 5 : 0 },
+                { id: "pump", x: 80, y: 136, v: sim.pump ? 5 : 0 },
+                { id: "gnd", x: 66, y: 146, v: 0, gnd: true },
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {t("Dentro")}{" "}

@@ -10,6 +10,7 @@ import {
   Slider,
   Status,
   useFlags,
+  ProbePoints,
 } from "./sim-kit";
 import { useLang } from "../lib/i18n";
 
@@ -32,7 +33,7 @@ function solve({ count, wiring, boiled, metals }: State) {
   const volts = wiring === "serie" ? cell * count : cell;
   const ohms = wiring === "serie" ? inner * count : inner / count;
   const milliamps = Math.max(0, ((volts - LED_VOLTS) / ohms) * 1000);
-  return { volts, milliamps };
+  return { volts, ohms, milliamps };
 }
 
 function flagsOf(state: State) {
@@ -64,7 +65,7 @@ export default function PotatoSimulator({ onFlags }: SimProps) {
   const report = useFlags(onFlags);
   const { t } = useLang();
   const { count, wiring, boiled, metals } = state;
-  const { volts, milliamps } = solve(state);
+  const { volts, ohms, milliamps } = solve(state);
   const lit = milliamps >= LIT_MA;
   const level = milliamps < 0.05 ? 0 : Math.min(1, 0.15 + milliamps * 0.6);
   const series = wiring === "serie";
@@ -308,6 +309,21 @@ export default function PotatoSimulator({ onFlags }: SimProps) {
             <text x="170" y="180" className="ap-sim-tick" textAnchor="middle">
               {boiled ? t("PAPAS HERVIDAS") : t("PAPAS CRUDAS")}
             </text>
+            <ProbePoints
+              points={[
+                { id: "neg", x: first - 9, y: 64, v: 0, gnd: true },
+                // Con corriente, cada papa pierde un poco de voltaje dentro de sí misma.
+                { id: "pos", x: last + 9, y: 64, v: volts - (milliamps / 1000) * ohms },
+                ...(series
+                  ? xs.slice(0, -1).map((x, i) => ({
+                      id: `union-${i}`,
+                      x: x + 25,
+                      y: 89,
+                      v: ((i + 1) * (volts - (milliamps / 1000) * ohms)) / count,
+                    }))
+                  : []),
+              ]}
+            />
           </svg>
           <div className="ap-sim-formula">
             {series ? (
