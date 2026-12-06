@@ -3,6 +3,7 @@
 import {
   createContext,
   KeyboardEvent,
+  PointerEvent as ReactPointerEvent,
   ReactNode,
   useCallback,
   useContext,
@@ -112,6 +113,10 @@ type Ctx = {
   setActive: (tip: Tip) => void;
   setTip: (tip: Tip, id: string | null) => void;
   place: (id: string) => void;
+  /** Dónde quedó cada punta que no toca ningún punto (coordenadas del esquema). */
+  free: Record<Tip, { x: number; y: number } | null>;
+  /** Suelta una punta: sobre un punto (id) o en el aire (id null, en la posición dada). */
+  drop: (tip: Tip, id: string | null, at: { x: number; y: number }) => void;
   register: (points: ProbePoint[]) => void;
   unregister: () => void;
   valueAt: (id: string, t: number) => number | null;
@@ -266,9 +271,27 @@ export function ProbeProvider({ children }: { children: ReactNode }) {
     setTips((current) => ({ ...current, [tip]: id }));
   }, []);
 
+  const [free, setFree] = useState<Ctx["free"]>({
+    red: null,
+    black: null,
+    ch1: null,
+    ch2: null,
+  });
+
+  const drop = useCallback(
+    (tip: Tip, id: string | null, at: { x: number; y: number }) => {
+      setTips((current) => ({ ...current, [tip]: id }));
+      setFree((current) => ({ ...current, [tip]: id ? null : at }));
+      setActive(tip);
+      if (tip === "ch1" && id) autoScale(id);
+    },
+    [autoScale],
+  );
+
   const place = useCallback(
     (id: string) => {
       setTips((current) => ({ ...current, [active]: id }));
+      setFree((current) => ({ ...current, [active]: null }));
       if (active === "ch1") autoScale(id);
       // Después de la punta roja toca la negra, y al revés.
       if (active === "red") setActive("black");
@@ -287,6 +310,8 @@ export function ProbeProvider({ children }: { children: ReactNode }) {
       setActive,
       setTip,
       place,
+      free,
+      drop,
       register,
       unregister,
       valueAt,
@@ -304,6 +329,8 @@ export function ProbeProvider({ children }: { children: ReactNode }) {
       setTool,
       setTip,
       place,
+      free,
+      drop,
       register,
       unregister,
       valueAt,
@@ -321,10 +348,21 @@ export function ProbeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Puntos de medida dibujados encima del esquema. Va al final del SVG. */
+const SNAP = 22; // distancia (en unidades del esquema) a la que una punta se pega a un punto
+
+type Drag = { tip: Tip; x: number; y: number; moved: boolean };
+
+/**
+ * Puntos de medida y puntas del instrumento, dibujados encima del esquema. Va al
+ * final del SVG. Las puntas se arrastran como las de verdad: al soltarlas cerca
+ * de un cable se pegan a él; si no, quedan en el aire y no miden nada.
+ */
 export function ProbePoints({ points }: { points: ProbePoint[] }) {
   const ctx = useContext(InstrumentContext);
   const { t } = useLang();
+  const layer = useRef<SVGGElement | null>(null);
+  const [box, setBox] = useState({ x: 0, y: 0, w: 340, h: 190 });
+  const [drag, setDrag] = useState<Drag | null>(null);
 
   useLayoutEffect(() => {
     ctx?.register(points);
@@ -332,60 +370,144 @@ export function ProbePoints({ points }: { points: ProbePoint[] }) {
   const unregister = ctx?.unregister;
   useEffect(() => () => unregister?.(), [unregister]);
 
+  // Al aparecer la capa se lee el tamaño del esquema, para guardar las puntas y sus cables.
+  const attach = useCallback((element: SVGGElement | null) => {
+    layer.current = element;
+    const view = element?.ownerSVGElement?.viewBox.baseVal;
+    if (view && view.width)
+      setBox({ x: view.x, y: view.y, w: view.width, h: view.height });
+  }, []);
+
   if (!ctx?.tool) return null;
-  const tipsHere = (id: string) =>
-    (Object.keys(ctx.tips) as Tip[]).filter(
-      (tip) =>
-        ctx.tips[tip] === id &&
-        (ctx.tool === "dmm"
-          ? tip === "red" || tip === "black"
-          : tip === "ch1" || tip === "ch2"),
+  const tipList: Tip[] = ctx.tool === "dmm" ? ["red", "black"] : ["ch1", "ch2"];
+
+  const toSvg = (event: ReactPointerEvent) => {
+    const svg = layer.current?.ownerSVGElement;
+    const matrix = svg?.getScreenCTM();
+    if (!matrix) return null;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+      matrix.inverse(),
     );
+    return {
+      x: Math.min(box.x + box.w, Math.max(box.x, point.x)),
+      y: Math.min(box.y + box.h, Math.max(box.y, point.y)),
+    };
+  };
+  const nearest = (x: number, y: number) => {
+    let best: ProbePoint | null = null;
+    let bestDistance = SNAP;
+    for (const point of points) {
+      const distance = Math.hypot(point.x - x, point.y - y);
+      if (distance < bestDistance) {
+        best = point;
+        bestDistance = distance;
+      }
+    }
+    return best;
+  };
+
+  // Dónde está cada punta: pegada a su punto, en el aire o guardada al pie del esquema.
+  const parked = (tip: Tip) => ({
+    x: box.x + box.w * (tip === "red" || tip === "ch1" ? 0.42 : 0.58),
+    y: box.y + box.h - 42,
+  });
+  const positionOf = (tip: Tip) => {
+    if (drag?.tip === tip) return { x: drag.x, y: drag.y };
+    const point = points.find((item) => item.id === ctx.tips[tip]);
+    if (point) return { x: point.x, y: point.y };
+    return ctx.free[tip] ?? parked(tip);
+  };
+
+  const onDown = (tip: Tip) => (event: ReactPointerEvent<SVGGElement>) => {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const at = positionOf(tip);
+    setDrag({ tip, x: at.x, y: at.y, moved: false });
+  };
+  const onMove = (event: ReactPointerEvent<SVGGElement>) => {
+    if (!drag) return;
+    const at = toSvg(event);
+    if (!at) return;
+    const moved =
+      drag.moved || Math.hypot(at.x - drag.x, at.y - drag.y) > 3;
+    if (moved) setDrag({ ...drag, x: at.x, y: at.y, moved });
+  };
+  const onUp = () => {
+    if (!drag) return;
+    if (drag.moved) {
+      const point = nearest(drag.x, drag.y);
+      ctx.drop(drag.tip, point?.id ?? null, { x: drag.x, y: drag.y });
+    } else ctx.setActive(drag.tip);
+    setDrag(null);
+  };
   const onKey = (event: KeyboardEvent, id: string) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       ctx.place(id);
     }
   };
+  const target = drag?.moved ? nearest(drag.x, drag.y) : null;
 
   return (
-    <g className="ap-probe-layer">
-      {points.map((point, index) => {
-        const here = tipsHere(point.id);
+    <g className="ap-probe-layer" ref={attach}>
+      {points.map((point, index) => (
+        <g
+          key={point.id}
+          className={`ap-probe-point${target?.id === point.id ? " is-target" : ""}`}
+          role="button"
+          tabIndex={0}
+          aria-label={t("Punto {n}", { n: index + 1 })}
+          transform={`translate(${point.x} ${point.y})`}
+          onClick={() => ctx.place(point.id)}
+          onKeyDown={(event) => onKey(event, point.id)}
+        >
+          <circle r="9" fill="transparent" stroke="none" />
+          <circle r="4" className="ap-probe-dot" />
+        </g>
+      ))}
+      {tipList.map((tip) => {
+        const at = positionOf(tip);
+        const anchor = {
+          x: box.x + box.w * (tip === "red" || tip === "ch1" ? 0.46 : 0.54),
+          y: box.y + box.h,
+        };
+        const lean = tip === "red" || tip === "ch1" ? -16 : 16;
+        const tail = {
+          x: at.x + Math.sin((lean * Math.PI) / 180) * -34,
+          y: at.y + Math.cos((lean * Math.PI) / 180) * 34,
+        };
         return (
-          <g
-            key={point.id}
-            className="ap-probe-point"
-            role="button"
-            tabIndex={0}
-            aria-label={t("Punto {n}", { n: index + 1 })}
-            transform={`translate(${point.x} ${point.y})`}
-            onClick={() => ctx.place(point.id)}
-            onKeyDown={(event) => onKey(event, point.id)}
-          >
-            <circle r="9" fill="transparent" stroke="none" />
-            <circle
-              r="4.5"
-              className="ap-probe-dot"
-              stroke={TIP_COLOR[ctx.active]}
+          <g key={tip} className="ap-probe-lead">
+            <path
+              d={`M${tail.x} ${tail.y} C${tail.x} ${tail.y + 30} ${anchor.x} ${anchor.y - 30} ${anchor.x} ${anchor.y}`}
+              stroke={TIP_COLOR[tip]}
+              className="ap-probe-cable"
             />
-            {here.map((tip, i) => (
-              <g
-                key={tip}
-                transform={`translate(${here.length > 1 ? (i ? 8 : -8) : 0} -15)`}
-                className="ap-probe-tip"
-              >
-                <path
-                  d="M0 9 L-6 -1 A7.5 7.5 0 1 1 6 -1 Z"
-                  fill={TIP_COLOR[tip]}
-                  stroke="var(--ap-card)"
-                  strokeWidth="1.5"
-                />
-                <text y="2.5" textAnchor="middle">
-                  {TIP_MARK[tip]}
-                </text>
-              </g>
-            ))}
+            <g
+              className={`ap-probe-pen${ctx.active === tip ? " is-active" : ""}${drag?.tip === tip ? " is-dragging" : ""}`}
+              transform={`translate(${at.x} ${at.y}) rotate(${lean})`}
+              onPointerDown={onDown(tip)}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
+            >
+              <rect x="-9" y="-4" width="18" height="42" fill="transparent" />
+              <line x1="0" y1="0" x2="0" y2="9" className="ap-probe-needle" />
+              <rect
+                x="-4.5"
+                y="9"
+                width="9"
+                height="25"
+                rx="3"
+                fill={TIP_COLOR[tip]}
+                stroke="var(--ap-card)"
+                strokeWidth="1.2"
+              />
+              <rect x="-6" y="12" width="12" height="2.5" rx="1" fill={TIP_COLOR[tip]} />
+              <text y="27" textAnchor="middle" className="ap-probe-mark">
+                {TIP_MARK[tip]}
+              </text>
+            </g>
           </g>
         );
       })}
@@ -541,9 +663,14 @@ function Multimeter({ ctx }: { ctx: Ctx }) {
           <TipButton ctx={ctx} tip="red" label={t("Punta roja")} />
           <TipButton ctx={ctx} tip="black" label={t("Punta negra")} />
         </div>
+        {reading === null && (
+          <p className="ap-instrument-note is-warn">
+            {t("Una punta no toca ningún cable: acércala a uno hasta que se pegue.")}
+          </p>
+        )}
         <p className="ap-instrument-note">
           {t(
-            "Elige una punta y toca un punto del circuito. El multímetro marca el voltaje entre sus dos puntas; si la señal cambia muy rápido, marca el promedio.",
+            "Arrastra las puntas roja y negra a dos puntos del circuito. El multímetro marca el voltaje entre ellas; si la señal cambia muy rápido, marca el promedio.",
           )}
         </p>
       </div>
@@ -752,7 +879,7 @@ function Scope({ ctx }: { ctx: Ctx }) {
         </div>
         <p className="ap-instrument-note">
           {t(
-            "Elige un canal y toca un punto del circuito. El osciloscopio dibuja cómo cambia el voltaje de ese punto con el tiempo, medido desde GND.",
+            "Arrastra la punta de un canal a un punto del circuito. El osciloscopio dibuja cómo cambia el voltaje de ese punto con el tiempo, medido desde GND.",
           )}
         </p>
       </div>

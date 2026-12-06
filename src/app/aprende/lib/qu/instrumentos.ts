@@ -4,8 +4,10 @@ const dict: Record<string, string> = {
   "Instrumentos de medida": "Tupunakuna",
   "Punto {n}": "Punto {n}",
   "Sin poner": "Mana churasqa",
-  "Elige una punta y toca un punto del circuito. El multímetro marca el voltaje entre sus dos puntas; si la señal cambia muy rápido, marca el promedio.":
-    "Huk puntata akllay, hinaspa circuitopa huk puntonta llamiy. Multimetroqa iskaynin puntanpa chawpinpi voltajeta rikuchin; señal ancha utqaylla tikrakuptinqa, chawpi chaninta (promediota) rikuchin.",
+  "Arrastra las puntas roja y negra a dos puntos del circuito. El multímetro marca el voltaje entre ellas; si la señal cambia muy rápido, marca el promedio.":
+    "Puka yana puntakunata circuitopa iskay puntonman aysay. Multimetroqa chaykunapa chawpinpi voltajeta rikuchin; señal ancha utqaylla tikrakuptinqa, chawpi chaninta (promediota) rikuchin.",
+  "Una punta no toca ningún cable: acércala a uno hasta que se pegue.":
+    "Huk puntaqa manam ima cabletapas llamichkanchu: huk cableman asuykachiy, hapipakunankama.",
   "Canal 1": "Canal 1",
   "Canal 2": "Canal 2",
   "Tiempo por cuadro": "Sapa cuadropa tiempon",
@@ -15,8 +17,8 @@ const dict: Record<string, string> = {
     "Canal 1-ta circuitopa huk puntonpi churay.",
   "máx.": "máx.",
   "mín.": "mín.",
-  "Elige un canal y toca un punto del circuito. El osciloscopio dibuja cómo cambia el voltaje de ese punto con el tiempo, medido desde GND.":
-    "Huk canalta akllay, hinaspa circuitopa huk puntonta llamiy. Osciloscopioqa chay puntopa voltajen tiempowan imayna tikrakusqanta dibujan, GND-manta tupusqa.",
+  "Arrastra la punta de un canal a un punto del circuito. El osciloscopio dibuja cómo cambia el voltaje de ese punto con el tiempo, medido desde GND.":
+    "Huk canalpa puntanta circuitopa huk puntonman aysay. Osciloscopioqa chay puntopa voltajen tiempowan imayna tikrakusqanta dibujan, GND-manta tupusqa.",
 };
 
 export default dict;

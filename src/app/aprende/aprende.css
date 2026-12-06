@@ -4075,14 +4075,56 @@ a.ap-lesson-card:hover {
 
 .ap-probe-dot {
   fill: var(--ap-card-strong);
-  stroke-width: 2;
-  stroke-dasharray: 3 2;
+  stroke: var(--ap-teal-strong);
+  stroke-width: 1.6;
+  stroke-dasharray: 2.5 2;
 }
 
 .ap-probe-point:hover .ap-probe-dot,
-.ap-probe-point:focus-visible .ap-probe-dot {
+.ap-probe-point:focus-visible .ap-probe-dot,
+.ap-probe-point.is-target .ap-probe-dot {
   stroke-dasharray: none;
   stroke-width: 3;
+}
+
+.ap-probe-point.is-target .ap-probe-dot {
+  fill: var(--ap-teal);
+}
+
+.ap-probe-cable {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.ap-probe-pen {
+  cursor: grab;
+  touch-action: none;
+}
+
+.ap-probe-pen.is-dragging {
+  cursor: grabbing;
+}
+
+.ap-probe-pen.is-active rect:nth-of-type(2) {
+  stroke: var(--ap-ink);
+  stroke-width: 1.8;
+}
+
+.ap-probe-needle {
+  stroke: #9aa3ad;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.ap-probe-mark {
+  font-family: var(--ap-font-display), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  fill: #fff;
+  pointer-events: none;
 }
 
 .ap-probe-tip {
@@ -4227,6 +4269,11 @@ a.ap-lesson-card:hover {
   color: var(--ap-ink-soft);
   font-size: 0.84rem;
   line-height: 1.45;
+}
+
+.ap-instrument-note.is-warn {
+  color: #8c2c1c;
+  font-weight: 600;
 }
 
 .ap-scope-body {
