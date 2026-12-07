@@ -80,6 +80,7 @@ hablante de quechua ayacuchano antes de publicarse.
 | proyecto | proyecto |
 | sierra | sallqa |
 | chacra / regar / sembrar | chakra / parquy / tarpuy |
+| campo (zona rural, vida campesina) | chakra (zona agrícola, vida del campo) |
 | helada / lluvia / frío | qasa / para / chiri |
 | planta / tierra, suelo / agua | yura / allpa / yaku |
 | animales (de crianza) / corral | uywakuna / kancha |

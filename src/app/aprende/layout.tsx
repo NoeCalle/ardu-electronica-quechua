@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s · Aprende electrónica",
   },
   description:
-    "Curso interactivo de electrónica para niñas, niños y adolescentes, en español y quechua: de las piezas y la electricidad básica a Arduino y proyectos para la vida en la sierra.",
+    "Curso interactivo de electrónica para niñas, niños y adolescentes, en español y quechua: de las piezas y la electricidad básica a Arduino y proyectos para la vida en el campo.",
   // Sección en construcción: no indexar hasta que esté lista para publicarse.
   robots: { index: false, follow: false },
 };

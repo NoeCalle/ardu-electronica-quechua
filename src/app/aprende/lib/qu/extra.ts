@@ -2,7 +2,7 @@
 const dict: Record<string, string> = {
   "Taller y sensores": "Taller, sensorkuna",
   "Manos a la obra": "Makiwan ruraspa",
-  "Proyectos de la sierra": "Sallqapa proyectonkuna",
+  "Proyectos del campo": "Chakrapa proyectonkuna",
   "Primeros proyectos": "Ñawpaq proyectokuna",
   "Proyectos con Arduino": "Arduinowan proyectokuna",
   "Más proyectos": "Aswan proyectokuna",

@@ -39,7 +39,7 @@ export type Project = {
 };
 
 export const projectThemes: { id: ProjectTheme; title: string }[] = [
-  { id: "sierra", title: "Vida en la sierra" },
+  { id: "sierra", title: "Vida en el campo" },
   { id: "juego", title: "Para jugar" },
   { id: "casa", title: "Casa y escuela" },
 ];
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     theme: "sierra",
     icon: "gota",
     title: "Riego que no desperdicia",
-    hook: "En la sierra el agua vale oro: hay que regar solo cuando hace falta.",
+    hook: "En el campo el agua vale oro: hay que regar solo cuando hace falta.",
     build:
       "Un sensor en la tierra enciende una pequeña bomba solo cuando el suelo está seco.",
     parts: [
@@ -300,7 +300,7 @@ export const projects: Project[] = [
     theme: "casa",
     icon: "sol",
     title: "Lámpara solar para estudiar",
-    hook: "El sol de la sierra es fuerte: guarda su energía de día para leer de noche.",
+    hook: "El sol del campo es fuerte: guarda su energía de día para leer de noche.",
     build:
       "Una lámpara que carga su batería con un panel solar y se enciende cuando oscurece.",
     parts: [
