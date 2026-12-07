@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un pin del Arduino apenas tiene fuerza para un LED. Una bomba de agua o un ventilador piden mucha más corriente. Para mandarlos hace falta un ayudante: un interruptor que el Arduino maneja con una señal pequeña.",
+  assembly: "rele",
   widget: "relay",
   widgetHint:
     "Prueba primero en Manual. Luego pasa a Auto (automático) y mueve los dos límites para ver cuántos clics hace el relé.",

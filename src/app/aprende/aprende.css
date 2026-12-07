@@ -4351,3 +4351,30 @@ a.ap-lesson-card:hover {
   font: inherit;
   font-size: 0.85rem;
 }
+
+/* Foto del circuito ya armado, en el resumen de la lección. */
+.ap-final {
+  margin: 14px 0 0;
+}
+
+.ap-final button {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 14px;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.ap-final img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ap-final figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

@@ -465,3 +465,30 @@ def greenhouse():
     door_box(leaf_w - 0.6, 15.5, 1.2, 30.0, wood)
     for z in (1.1, 15.5, 29.9):
         door_box(leaf_w / 2, z, leaf_w, 1.2, wood)
+
+
+# ───────────────────────── Mini bomba de agua sumergible ─────────────────────────
+
+
+@part("bomba")
+def pump():
+    """Mini bomba sumergible de 3–6 V: cuerpo de 24 mm de diámetro y 33 mm de alto.
+
+    El agua entra por la rejilla de abajo y sale por la boquilla de arriba. Los cables salen por
+    arriba, en (−5, 6) el rojo y (−1, 8) el negro, a 33 mm de alto.
+    """
+    m = M()
+    shell = mat("bomba", "#f0ece2", 0.45)
+    dark = mat("bomba-base", "#1d1f23", 0.55)
+    lathe([(0, 0), (12.0, 0), (12.0, 8.0), (11.4, 8.6)], dark, steps=48)
+    for k in range(10):  # rejilla de entrada
+        a = math.radians(36 * k)
+        box((12.0 * math.cos(a), 12.0 * math.sin(a), 4.2), (1.2, 2.2, 4.4), m["black"], rot=(0, 0, 36 * k))
+    lathe([(11.4, 8.6), (12.0, 9.2), (12.0, 30.5), (10.8, 33.0), (0, 33.0)], shell, steps=48)
+    # Boquilla de salida, con la manguera transparente.
+    cyl((4.5, -2.0, 37.5), 3.4, 9.0, shell, verts=24)
+    tube = mat("manguera", "#cfe6ef", 0.15, alpha=0.55)
+    wire([(4.5, -2.0, 40.0), (4.5, -2.0, 52.0), (10.0, -4.0, 62.0), (22.0, -6.0, 66.0)], 4.0, tube)
+    text("DC 3-6V", (0, -12.05, 20.0), 3.0, m["mark"], rot=(90, 0, 0), depth=0.1)
+    for x, y, color in ((-5.0, 6.0, "#c8362b"), (-1.0, 8.0, "#22262c")):
+        cyl((x, y, 34.0), 1.3, 2.4, mat("cable-" + color, color, 0.45), verts=12)

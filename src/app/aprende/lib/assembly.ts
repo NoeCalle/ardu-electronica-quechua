@@ -15,16 +15,20 @@ export type AssemblyScene = {
   doneText: string;
   // Imagen opcional que reemplaza al conjunto cuando todo está en su sitio.
   finished?: string;
+  // Foto del circuito ya armado (render_scenes.py la genera como <escena>-final.webp).
+  final?: string;
   pieces: AssemblyPiece[];
 };
 
 type Layout = Record<string, { aspect: number; layers: Record<string, number[]> }>;
 
-function scene(id: string, info: Omit<AssemblyScene, "id" | "base" | "aspect" | "pieces">, pieces: [string, string, string][]): AssemblyScene {
+function scene(id: string, info: Omit<AssemblyScene, "id" | "base" | "aspect" | "pieces" | "final">, pieces: [string, string, string][]): AssemblyScene {
   const data = (layout as Layout)[id];
   return {
     id,
     ...info,
+    // La placa madre se arma con otro script y no tiene foto final.
+    final: id === "placa" ? undefined : `/aprende/armar/${id}-final.webp`,
     base: `/aprende/armar/${id}-base.webp`,
     aspect: data?.aspect ?? 1.5,
     // El orden de la lista es el de dibujo: primero lo que queda al fondo.
@@ -93,6 +97,22 @@ export const assemblyScenes: Record<string, AssemblyScene> = {
       ["cable-5v", "Cable rojo", "Lleva 5 V a una pata del extremo del potenciómetro."],
       ["cable-a0", "Cable amarillo", "Une la pata del centro con la entrada analógica A0."],
       ["cable-gnd", "Cable negro de la perilla", `Conecta la otra pata del extremo con GND. ${CABLE}`],
+    ],
+  ),
+  rele: scene(
+    "rele",
+    {
+      title: "Un relé en el pin 7 que prende una bomba",
+      baseAlt: "Arduino Uno sobre la mesa",
+      doneText: "El Arduino solo manda la orden por el pin 7. La fuerza para la bomba sale de las pilas, y el relé une o separa ese camino.",
+    },
+    [
+      ["cable-gnd", "Cable negro", "Une un pin GND del Arduino con el pin GND del relé."],
+      ["cable-7", "Cable amarillo", "Lleva la orden del pin 7 hasta el pin IN del relé."],
+      ["cable-5v", "Cable rojo", "Lleva 5 V del Arduino al pin VCC del relé, para su electroimán."],
+      ["rele", "Módulo relé", "Sus tres pines miran al Arduino; la bornera verde, hacia la bomba y las pilas."],
+      ["portapilas", "Portapilas de 6 V", "Cuatro pilas AA solo para la bomba. Su cable rojo va al borne COM del relé."],
+      ["bomba", "Bomba en su vaso de agua", "Su cable rojo va al borne NO del relé; el negro, al negativo de las pilas."],
     ],
   ),
 };

@@ -413,6 +413,26 @@ const dict: Record<string, string> = {
     "Botonpa señalninta 2 pinkama apan; chay pinmi señalta qawan.",
   "Va montado sobre el canal central de la protoboard, con dos patas a cada lado.":
     "Protoboardpa chawpi canalninpa hawanpim churakun, sapa waqtanman iskay chakiyuq.",
+  "Así queda armado": "Kaynam huñusqa kanqa",
+  "Así queda el circuito armado": "Kaynam circuito huñusqa kanqa",
+  "Un relé en el pin 7 que prende una bomba": "7 pinpi huk rele, bombata hapichinanpaq",
+  "Arduino Uno sobre la mesa": "Arduino Uno mesa hawapi",
+  "El Arduino solo manda la orden por el pin 7. La fuerza para la bomba sale de las pilas, y el relé une o separa ese camino.":
+    "Arduinoqa 7 pinllawanmi kamachin. Bombapa kallpanqa pilakunamantam lluqsin, releñataq chay ñanta huñun utaq rakin.",
+  "Une un pin GND del Arduino con el pin GND del relé.":
+    "Arduinopa GND pinninta relepa GND pinninwan huñun.",
+  "Lleva la orden del pin 7 hasta el pin IN del relé.":
+    "7 pinpa kamachiyninta relepa IN pinninkama apan.",
+  "Lleva 5 V del Arduino al pin VCC del relé, para su electroimán.":
+    "Arduinomanta 5 V-ta relepa VCC pinninman apan, electroimanninpaq.",
+  "Sus tres pines miran al Arduino; la bornera verde, hacia la bomba y las pilas.":
+    "Kimsa pinninmi Arduinota qawan; qumir borneranñataq bombata, pilakunatawan qawan.",
+  "Portapilas de 6 V": "6 V portapila",
+  "Cuatro pilas AA solo para la bomba. Su cable rojo va al borne COM del relé.":
+    "Tawa AA pila, bombapaqlla. Puka cablenmi relepa COM bornenman rin.",
+  "Bomba en su vaso de agua": "Bomba, unu vasonpi",
+  "Su cable rojo va al borne NO del relé; el negro, al negativo de las pilas.":
+    "Puka cablenmi relepa NO bornenman rin; yanañataq pilakunapa negativonman.",
   "Resistencia de 10 kΩ": "10 kΩ resistencia",
   "Une la salida del botón con GND: es la resistencia pull-down.":
     "Botonpa lluqsinanta GND-wan tinkichin: pull-down resistenciam.",

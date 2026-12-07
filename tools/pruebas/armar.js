@@ -8,7 +8,7 @@ const S = __dirname;
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(tag + ' ' + e.message));
     p.on('console', m => m.type() === 'error' && errs.push(tag + ' ' + m.text()));
-    for (const slug of ['conoce-la-placa-madre', 'lee-un-sensor', 'parpadea-un-led', 'pulsa-un-boton']) {
+    for (const slug of ['conoce-la-placa-madre', 'lee-un-sensor', 'parpadea-un-led', 'pulsa-un-boton', 'reles-y-bombas']) {
       await p.goto('http://localhost:3100/aprende/leccion/' + slug, { waitUntil: 'networkidle' });
       if (slug === 'conoce-la-placa-madre') await p.screenshot({ path: `${S}/a-${tag}-lesson.png` });
       const t = p.locator('.ap-build-toggle').first();

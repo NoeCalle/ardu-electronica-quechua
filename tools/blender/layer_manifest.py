@@ -20,7 +20,7 @@ for path in sorted(glob.glob(os.path.join(folder, f"{prefix}-*.webp"))):
     image = Image.open(path)
     w, h = image.size
     manifest["aspect"] = round(w / h, 4)
-    if layer == base:
+    if layer in (base, "final"):  # la foto final no es una capa
         continue
     box = image.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
     if box:
