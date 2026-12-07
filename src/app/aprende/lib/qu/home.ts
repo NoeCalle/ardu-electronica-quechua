@@ -4,11 +4,11 @@ const dict: Record<string, string> = {
   "piezas en 3D": "3D piezakuna",
   proyectos: "proyectokuna",
   idiomas: "simikuna",
-  "Para niñas, niños y adolescentes": "Warmakunapaq, wayna sipaskunapaq",
+  "Para escolares y jóvenes": "Yachakuqkunapaq, wayna sipaskunapaq",
   "Electrónica para armar, jugar y ayudar":
     "Electronica: huñunapaq, pukllanapaq, yanapanapaq",
-  "Empieza sin saber nada y termina construyendo inventos que sirven: una maceta que avisa cuando tiene sed, una alarma de helada o un semáforo de verdad.":
-    "Mana imatapas yachaspa qallariy, hinaspa yanapakuq ruwaykunata ruwaspa tukuy: yakunayaptin willakuq macetata, qasapaq alarmata utaq chiqap semaforota.",
+  "Empieza sin saber nada y termina construyendo proyectos que sirven: una maceta que avisa cuando tiene sed, una alarma de helada o un semáforo de verdad.":
+    "Mana imatapas yachaspa qallariy, hinaspa yanapakuq proyectokunata ruwaspa tukuy: yakunayaptin willakuq macetata, qasapaq alarmata utaq chiqap semaforota.",
   "Continuar: {titulo}": "Qatipay: {titulo}",
   "Empezar la primera lección": "Ñawpaq kaq yachanata qallariy",
   "Ver los proyectos": "Proyectokunata qaway",

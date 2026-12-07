@@ -32,7 +32,7 @@ quedó como copia antigua: ya no se trabaja ahí.
 
 - Leer `AGENTS.md`: este Next.js tiene cambios; consultar `node_modules/next/dist/docs/` antes de
   escribir código.
-- Público: niñas, niños y jóvenes de la sierra que quizá no pueden comprar las piezas. Lenguaje
+- Público: escolares y jóvenes del campo que quizá no pueden comprar las piezas. Lenguaje
   sencillo, ejemplos del campo y piezas lo más parecidas posible a las reales.
 - Una lección nueva: archivo en `lib/lessons/`, simulador en `components/`, alta en
   `lib/curriculum.ts` y `components/workspace.tsx`, sus puntos de medida (`<ProbePoints>`), y su diccionario en `lib/qu/` (la clave es el
