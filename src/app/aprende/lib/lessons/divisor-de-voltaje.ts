@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Dos resistencias en fila se reparten el voltaje de la pila, y la más grande se lleva la parte más grande. Si una de ellas cambia con la luz, ese reparto se convierte en un sensor. Con eso y un transistor harás una luz que se enciende sola de noche, sin programar nada.",
+  assembly: "divisor",
   widget: "divider",
   widgetHint:
     "Baja la luz con el deslizador y mira cómo sube el voltaje del medio. Luego cambia R1 para elegir cuándo se enciende el LED.",

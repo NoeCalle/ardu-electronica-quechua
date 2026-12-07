@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "En muchas casas de la sierra la luz se corta o todavía no llega. Pero sol hay de sobra. En este proyecto armas una lámpara que guarda el sol del día en una batería y lo devuelve de noche, justo sobre tu cuaderno. Antes de comprar nada, diseña la tuya en el simulador.",
+  assembly: "lampara",
   widget: "lamp",
   widgetHint:
     "La semana corre sola: de día carga y de noche alumbra. La línea verde es la batería. Toca los días para cambiar el clima y prueba con más o menos LEDs, horas de estudio y lugares para el panel.",

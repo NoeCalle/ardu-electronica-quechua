@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "¿Lloverá? ¿Helará esta noche? Los mayores lo saben mirando el cielo, el viento y las señas. Tú vas a sumar algo más: los números de tu propia chacra. Con tres sensores y una pantalla armarás una estación que mide la temperatura, la humedad, la luz y la lluvia, y guarda lo que pasó cada día.",
+  assembly: "estacion",
   widget: "weather",
   widgetHint:
     "Mira pasar una semana en la chacra. Cambia el lugar de la estación y compara lo que marca el sensor con el aire de verdad. Luego toca los días del cuaderno.",

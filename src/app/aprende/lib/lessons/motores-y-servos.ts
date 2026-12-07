@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un motor común gira y gira mientras tenga energía. Un servo es distinto: va hasta el ángulo que le pides y se queda ahí. Con eso puedes abrir una puerta, mover una palanca o voltear los huevos de una incubadora.",
+  assembly: "servo",
   widget: "servo",
   widgetHint:
     "Mueve el ángulo y mira el brazo. Luego cambia a Puerta y haz de día y de noche.",

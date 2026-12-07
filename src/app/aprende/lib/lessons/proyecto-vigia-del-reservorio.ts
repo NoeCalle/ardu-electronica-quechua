@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "En la sierra el agua llega por turnos y se guarda en el reservorio. ¿Cuánta queda para regar? ¿Ya está por rebalsar? Con un sensor de ultrasonido que mira el agua desde arriba, cinco luces y un zumbador, vas a armar un vigía que lo dice sin que nadie tenga que subir a mirar.",
+  assembly: "vigia",
   widget: "tank",
   widgetHint:
     "Abre el turno de agua para llenar y riega para vaciar. Mira cómo las olas mueven la medida y prueba el promedio. La cuenta de abajo dice para cuántas horas de riego alcanza.",

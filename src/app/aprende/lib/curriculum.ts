@@ -2020,6 +2020,7 @@ export const modules: Module[] = [
     lessons: [
       {
         slug: "regula-con-pwm",
+        assembly: "pwm",
         image: "/aprende/models/motor.webp",
         thumb: "pwm",
         title: "Regula con PWM",
@@ -2130,6 +2131,7 @@ export const modules: Module[] = [
       },
       {
         slug: "proyecto-semaforo",
+        assembly: "semaforo",
         image: "/aprende/models/semaforo.webp",
         thumb: "traffic",
         title: "Proyecto: semáforo",

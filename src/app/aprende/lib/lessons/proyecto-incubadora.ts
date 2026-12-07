@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un huevo necesita 21 días de calor parejo para convertirse en pollito. La gallina clueca lo consigue sin estudiar. En este proyecto vas a construir una caja que intenta imitarla: mantiene 37,5 °C y voltea los huevos sola. Y vas a descubrir por qué es tan difícil hacerlo bien.",
+  assembly: "incubadora",
   widget: "incubator",
   widgetHint:
     "Deja correr los 21 días y mira cuántos pollitos nacen. Cambia la caja, la banda, el volteo y el ajuste del sensor, y prueba de nuevo.",

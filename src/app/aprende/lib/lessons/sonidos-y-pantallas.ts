@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un LED avisa solo si lo estás mirando. Un sonido te despierta aunque duermas, y una pantalla te dice exactamente qué pasa. Con un zumbador y una pantalla LCD, tu Arduino aprende a avisar.",
+  assembly: "zumbador",
   widget: "buzzer",
   widgetHint:
     "Toca las teclas y mira cómo cambia la onda. Luego elige qué muestra la pantalla.",

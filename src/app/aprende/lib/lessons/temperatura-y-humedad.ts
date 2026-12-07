@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "¿Hace frío o calor? ¿El aire está seco o húmedo? Las plantas y los animales lo sienten todo el día. Con un sensor DHT11, tu Arduino también puede saberlo y avisarte a tiempo.",
+  assembly: "dht",
   widget: "dht",
   widgetHint:
     "Cambia el clima con las escenas o con los controles. El sensor tarda hasta 2 segundos en enterarse.",

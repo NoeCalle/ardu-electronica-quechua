@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Los animales necesitan agua limpia todo el día, también cuando no estás. Este bebedero se llena solo: un sensor mira el nivel del agua y una bomba pequeña trae más desde un bidón. Y si el bidón se acaba, el programa apaga la bomba y te avisa.",
+  assembly: "bebedero",
   widget: "trough",
   widgetHint:
     "Deja correr un día entero y mira los clics del relé. Luego cambia el sensor, el clima o el seguro: cada cambio empieza un día nuevo.",

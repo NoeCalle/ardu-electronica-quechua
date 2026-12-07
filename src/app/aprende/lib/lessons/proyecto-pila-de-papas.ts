@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "¿Puede una papa encender una luz? Una sola no. Cuatro en fila, sí. En este proyecto vas a fabricar tu propia pila con papas, clavos y cobre. No va a alumbrar tu casa, pero vas a ver con tus ojos de dónde sale el voltaje de cualquier pila.",
+  assembly: "papas",
   widget: "potato",
   widgetHint:
     "Agrega papas y cambia la forma de conectarlas. Mira el voltaje y la corriente, y busca cuándo enciende el LED.",

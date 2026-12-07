@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Vas a armar una lámpara que nadie tiene que prender. Cuando el sol se va, un sensor de luz lo nota y un transistor enciende el LED. Cuando amanece, se apaga sola. No lleva Arduino ni programa: solo cinco piezas y una pila.",
+  assembly: "noche",
   widget: "nightlight",
   widgetHint:
     "Elige dónde pones la lámpara y coloca el LDR en su sitio. Luego gira la perilla y mueve la hora para recorrer el día. Las barras naranjas muestran cuándo alumbra, y arriba ves cuántas noches dura la pila.",
