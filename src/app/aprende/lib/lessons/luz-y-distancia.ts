@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un Arduino no tiene ojos, pero puede saber si es de día y a qué distancia está algo. Para la luz usa un LDR. Para la distancia hace lo mismo que un murciélago: lanza un sonido y cuenta cuánto tarda en volver el eco.",
+  assembly: "distancia",
   widget: "distance",
   widgetHint:
     "Empieza en el modo Luz y haz que amanezca. Después cambia a Distancia y mueve el objeto para ver cuánto tarda el eco.",

@@ -1,6 +1,7 @@
 // Diccionario español → quechua chanka. Cada archivo cubre una parte del curso.
 // La clave es el texto en español tal como aparece en el código.
 import adv1 from "./adv-1";
+import armar from "./armar";
 import adv2 from "./adv-2";
 import adv3 from "./adv-3";
 import adv4 from "./adv-4";
@@ -29,6 +30,7 @@ import simsC from "./sims-c";
 import ui from "./ui";
 
 const qu: Record<string, string> = {
+  ...armar,
   ...proy1,
   ...proy2,
   ...proy3,

@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Las gallinas madrugan más que tú, y de noche hay que protegerlas del zorro. En este proyecto vas a construir una puerta que se abre sola al amanecer y se cierra sola al anochecer. Usarás un sensor de luz, un servo y dos ideas nuevas: dos límites distintos y una espera.",
+  assembly: "gallinero",
   widget: "coop",
   widgetHint:
     "Deja correr el día con los ajustes como están y mira el fallo. Luego cambia los dos límites y la espera hasta que todas las gallinas duerman a salvo.",

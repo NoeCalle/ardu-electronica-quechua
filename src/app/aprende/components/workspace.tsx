@@ -679,6 +679,31 @@ export default function Workspace({
                 {lesson.widgetHint && (
                   <p className="ap-hint">{lesson.widgetHint}</p>
                 )}
+                {buildScene?.final && !building && (
+                  <figure className="ap-final">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBuilding(true);
+                        // En el celular el armado queda arriba del resumen: hay que subir a verlo.
+                        document
+                          .querySelector(".ap-stage-area")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      aria-label={t("Armar el circuito pieza por pieza")}
+                    >
+                      <img
+                        src={buildScene.final}
+                        alt={t("Así queda el circuito armado")}
+                        loading="lazy"
+                      />
+                    </button>
+                    <figcaption>
+                      <b>{t("Así queda armado")}</b>{" "}
+                      {buildScene.title}
+                    </figcaption>
+                  </figure>
+                )}
                 {buildScene && buildScene.pieces.length > 0 && (
                   <button
                     type="button"

@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Regar de menos seca la planta. Regar de más pudre la raíz y gasta agua. Un sensor clavado en la tierra le dice al Arduino cuánta agua queda, para regar solo cuando hace falta.",
+  assembly: "suelo",
   widget: "soil",
   widgetHint:
     "Riega, deja pasar el sol y guarda las lecturas de tierra seca y de tierra mojada. Luego mira el porcentaje.",

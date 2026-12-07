@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Al atardecer el rebaño vuelve de los pastos y entra al corral. ¿Volvieron todas? Quien pastorea las conoce una por una, pero contar cuarenta alpacas que caminan juntas no es fácil. En este proyecto la puerta ayuda: una barrera de luz siente cada animal que pasa y una pantalla muestra la cuenta.",
+  assembly: "contador",
   widget: "counter",
   widgetHint:
     "Suelta alpacas y compara la pantalla con las que entraron de verdad. Después cambia el programa y prueba otra vez con una sola, con dos pegadas y con un rebaño.",

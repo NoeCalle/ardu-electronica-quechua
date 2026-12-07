@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Toca un huayno… tocando papas. Cada papa es una tecla: al tocarla, el zumbador suena una nota distinta. El secreto está en tu cuerpo, que deja pasar una corriente pequeñísima, y en el Arduino, que sabe medirla.",
+  assembly: "piano",
   widget: "piano",
   widgetHint:
     "Toca las papas con el dedo o con las teclas 1 a 5. Cambia la piel y mueve el umbral para ver cuándo suena.",

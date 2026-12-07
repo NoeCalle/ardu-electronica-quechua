@@ -7,7 +7,7 @@ unitarias: abren la web ya compilada y miran lo que vería una persona.
 
 ```bash
 npm run build && npx tsc --noEmit   # debe compilar sin errores
-npx eslint src/app/aprende          # se esperan 0 errores y 8 avisos de no-img-element
+npx eslint src/app/aprende          # se esperan 0 errores y 9 avisos de no-img-element
 npx next start -p 3100 &            # las pruebas usan el puerto 3100
 ```
 

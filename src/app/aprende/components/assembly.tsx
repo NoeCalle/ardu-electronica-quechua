@@ -152,9 +152,9 @@ export default function Assembly({
                   draggable={false}
                 />
               ))}
-            {done && scene.finished && (
+            {done && (scene.finished ?? scene.final) && (
               <img
-                src={scene.finished}
+                src={scene.finished ?? scene.final}
                 alt=""
                 className="ap-build-layer"
                 draggable={false}

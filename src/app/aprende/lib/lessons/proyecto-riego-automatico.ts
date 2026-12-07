@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "En la sierra el agua vale oro: hay que regar solo cuando hace falta. En este proyecto armas un riego pequeño para tu almácigo o un surco. Un sensor mide la tierra y una bomba de 5 V riega con pulsos cortos, sin charcos y sin vaciar el balde.",
+  assembly: "riego",
   widget: "irrigation",
   widgetHint:
     "Prueba las tres formas de regar el mismo almácigo durante tres días. Al final de cada una, compara los litros gastados, los litros perdidos y las horas de sed.",

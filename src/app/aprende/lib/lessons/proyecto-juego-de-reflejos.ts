@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Dos jugadores, una luz sorpresa y un solo ganador. Nadie sabe cuándo se encenderá la luz amarilla. Cuando por fin se enciende, gana quien presiona primero su botón. El Arduino hace de juez: mide el tiempo en milésimas de segundo y descubre a quien se adelanta.",
+  assembly: "reflejos",
   widget: "reflex",
   widgetHint:
     "Pulsa «Empezar ronda» y espera la luz amarilla. Juega con los botones grandes o con las teclas A y L.",

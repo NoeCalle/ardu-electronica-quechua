@@ -8,7 +8,7 @@ const S = __dirname;
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(tag + ' ' + e.message));
     p.on('console', m => m.type() === 'error' && errs.push(tag + ' ' + m.text()));
-    for (const slug of ['conoce-la-placa-madre', 'lee-un-sensor', 'parpadea-un-led', 'pulsa-un-boton']) {
+    for (const slug of ['conoce-la-placa-madre', 'lee-un-sensor', 'parpadea-un-led', 'pulsa-un-boton', 'reles-y-bombas', 'regula-con-pwm', 'proyecto-semaforo', 'temperatura-y-humedad', 'luz-y-distancia', 'motores-y-servos', 'sonidos-y-pantallas', 'proyecto-dado-electronico', 'proyecto-juego-de-reflejos', 'proyecto-vigia-del-reservorio', 'proyecto-puerta-del-gallinero', 'proyecto-alarma-de-helada', 'proyecto-luz-de-noche', 'proyecto-maceta-que-avisa', 'humedad-del-suelo', 'proyecto-riego-automatico', 'proyecto-bebedero-automatico', 'proyecto-incubadora', 'proyecto-fitotoldo', 'proyecto-contador-de-alpacas', 'proyecto-estacion-del-clima', 'proyecto-piano-de-papas', 'proyecto-pila-de-papas', 'divisor-de-voltaje', 'proyecto-lampara-solar', 'guardar-datos']) {
       await p.goto('http://localhost:3100/aprende/leccion/' + slug, { waitUntil: 'networkidle' });
       if (slug === 'conoce-la-placa-madre') await p.screenshot({ path: `${S}/a-${tag}-lesson.png` });
       const t = p.locator('.ap-build-toggle').first();

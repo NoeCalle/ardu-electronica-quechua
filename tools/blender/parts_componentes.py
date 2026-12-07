@@ -96,9 +96,26 @@ def tact(size=6.0, cap="#17191d"):
             )
 
 
+# Colores de las tres primeras bandas según el valor (la cuarta, dorada, es la tolerancia).
+BANDS = {
+    "56": ("#2e8b57", "#3c6fd1", "#16181c"),
+    "220": ("#c8362b", "#c8362b", "#7a4a21"),
+    "330": ("#e07b24", "#e07b24", "#7a4a21"),
+    "470": ("#e8c12a", "#7d4bb3", "#7a4a21"),
+    "1k": ("#7a4a21", "#16181c", "#c8362b"),
+    "4k7": ("#e8c12a", "#7d4bb3", "#c8362b"),
+    "10k": ("#7a4a21", "#16181c", "#e07b24"),
+    "470k": ("#e8c12a", "#7d4bb3", "#e8c12a"),
+    "1M": ("#7a4a21", "#16181c", "#2e8b57"),
+}
+
+
 @part("resistencia")
-def resistor():
-    """Resistencia de película de carbón de 1/4 W (cuerpo de 6,3 × 2,4 mm), 220 Ω ±5 %."""
+def resistor(value="220", span=5):
+    """Resistencia de película de carbón de 1/4 W (cuerpo de 6,3 × 2,4 mm), 220 Ω ±5 %.
+
+    En las escenas: `value` cambia las bandas y `span` es cuántos agujeros (de 2,54 mm) separan las patas.
+    """
     m = M()
     z = 9
 
@@ -113,14 +130,15 @@ def resistor():
         return max(0.3, 1.2 * math.sqrt(max(0.0, 1 - ((a - 2.55) / 0.6) ** 2)))
 
     # 220 Ω ±5 %: rojo, rojo, marrón y, separada, la dorada.
-    bands = ((-2.6, -2.0, "#c8362b", 0), (-1.2, -0.65, "#c8362b", 0), (-0.15, 0.4, "#7a4a21", 0), (1.95, 2.55, "#c9a227", 1))
+    c1, c2, c3 = BANDS[value]
+    bands = ((-2.6, -2.0, c1, 0), (-1.2, -0.65, c2, 0), (-0.15, 0.4, c3, 0), (1.95, 2.55, "#c9a227", 1))
     edges = {round(v, 3) for a, b, _, _ in bands for v in (a, b)}
     heights = sorted({round(-3.15 + i * 0.105, 3) for i in range(61)} | edges)
     body = lathe([(radius(h), h) for h in heights], mat("cuerpo-resistencia", "#d8bb8a", 0.4), c=(0, 0, z), axis="x", steps=32)
     bpy.context.view_layer.update()
     for a, b, color, metallic in bands:
         paint(body, mat("banda-" + color, color, 0.4 if metallic else 0.5, float(metallic)), lambda c, n, a=a, b=b: a < c.x < b)
-    bent_leads(3.0, 9, 0.275, m["metal"], z=z, reach=3.4)
+    bent_leads(3.0, 9, 0.275, m["metal"], z=z, reach=span * 1.27 - 2.95)
 
 
 @part("condensador")
@@ -165,11 +183,17 @@ def diode():
     bent_leads(2.6, 9, 0.4, m["metal"], z=z, reach=3.4)
 
 
+LED_COLORS = {"rojo": "#e0323a", "amarillo": "#f2b51c", "verde": "#2fbf4f", "blanco": "#f3f1e6", "azul": "#2f6fe0"}
+
+
 @part("led")
-def led():
-    """LED rojo de 5 mm: 8,6 mm de alto con reborde de 5,8 mm. Patas a 2,54 mm."""
+def led(color="rojo", bend=(0.0, 0.0)):
+    """LED rojo de 5 mm: 8,6 mm de alto con reborde de 5,8 mm. Patas a 2,54 mm.
+
+    En las escenas, `bend` = (dx, dy) dobla la pata corta para llevarla a otro agujero (por ejemplo, al riel).
+    """
     m = M()
-    red = mat("led-rojo", "#e0323a", 0.1, alpha=0.45, emission=0.2)
+    red = mat("led-" + color, LED_COLORS[color], 0.1, alpha=0.45, emission=0.2)
     dome = [(2.5 * math.cos(math.radians(a)), 6.1 + 2.5 * math.sin(math.radians(a))) for a in range(0, 91, 9)]
     dome[-1] = (0, 8.6)
     body = lathe([(0, 0), (2.9, 0), (2.9, 1.0), (2.5, 1.0)] + dome, red, steps=40)
@@ -182,19 +206,25 @@ def led():
     box((-0.35, 0, 5.62), (0.32, 0.32, 0.2), mat("chip-led", "#ffd9a8", 0.3, emission=1.5))
     wire(_round_path([(-0.35, 0, 5.7), (0.6, 0, 6.25), (1.5, 0, 5.0)], 0.6), 0.03, m["gold"])  # hilo de oro
     for x, tip in ((1.27, -17), (-1.27, -14)):  # ánodo: la pata larga
-        wire([(x, 0, 0.2), (x, 0, tip)], 0.26, frame, square=True)
+        if x < 0 and bend != (0.0, 0.0):
+            dx, dy = bend
+            wire([(x, 0, 0.2), (x, 0, -3.0), (x + dx, dy, -3.0), (x + dx, dy, tip)], 0.26, frame, square=True)
+        else:
+            wire([(x, 0, 0.2), (x, 0, tip)], 0.26, frame, square=True)
         box((x, 0, -2.0), (0.95, 0.5, 0.7), frame)  # tope que frena la pata al enchufarla
 
 
 @part("transistor")
-def transistor():
-    """Transistor 2N2222 en cápsula TO-92: 4,8 mm de ancho, cara plana al frente."""
+def transistor(label=("2N", "2222")):
+    """Transistor 2N2222 en cápsula TO-92: 4,8 mm de ancho, cara plana al frente.
+
+    En las escenas, `label` cambia lo impreso: el LM35 usa la misma cápsula."""
     m = M()
     r, flat = 2.4, 1.3
     a = math.degrees(math.asin(flat / r))
     prism(arc(0, 0, r, -a, 180 + a, steps=24), 4.8, m["black"], bevel=0.22)  # cuerpo en D
-    text("2N", (0, -flat - 0.01, 3.35), 1.4, m["mark"], rot=(90, 0, 0), depth=0.02)
-    text("2222", (0, -flat - 0.01, 1.7), 1.3, m["mark"], rot=(90, 0, 0), depth=0.02)
+    text(label[0], (0, -flat - 0.01, 3.35), 1.4, m["mark"], rot=(90, 0, 0), depth=0.02)
+    text(label[1], (0, -flat - 0.01, 1.7), 1.3, m["mark"], rot=(90, 0, 0), depth=0.02)
     # Tres patas: salen juntas (1,27 mm) y se abren a 2,54 mm para entrar en la protoboard.
     for x in (-1.27, 0, 1.27):
         wire([(x, 0, 0.2), (x, 0, -1.3), (2 * x, 0, -3.4), (2 * x, 0, -13)], 0.24, m["metal"], square=True)

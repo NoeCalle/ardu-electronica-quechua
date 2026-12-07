@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Las plantas no hablan, pero su tierra puede avisar por ellas. Con dos clavos, un transistor y un LED vas a armar una luz que se enciende cuando la maceta está seca. Sin Arduino y sin programar: solo con lo que ya sabes de transistores y divisores de voltaje.",
+  assembly: "maceta",
   widget: "plantalert",
   widgetHint:
     "Cambia la humedad de la tierra y mira cuándo enciende el LED. Después prueba otra resistencia R1 para decidir qué tan seca debe estar la tierra antes de avisar.",

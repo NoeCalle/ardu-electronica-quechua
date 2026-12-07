@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un dado que nunca se pierde debajo de la mesa. Aprietas un botón y siete LEDs dibujan un número del 1 al 6. El Arduino lo elige al azar. O casi: vas a descubrir un truco que tienen todas las computadoras, y también cómo arreglarlo.",
+  assembly: "dado",
   widget: "dice",
   widgetHint:
     "Pulsa «Tirar» y mira qué pines se ponen en HIGH. Después tira 60 veces de golpe y mira las barras. Al final reinicia el Arduino y compara los números de AHORA con los de ANTES.",

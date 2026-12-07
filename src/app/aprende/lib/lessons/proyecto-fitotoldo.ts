@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un fitotoldo es un invernadero de plástico. Adentro crecen verduras aunque afuera caiga helada. Pero alguien tiene que cuidarlo: abrir cuando hace calor, abrigar cuando hiela y regar a tiempo. En este proyecto ese cuidador será un Arduino, con todo lo que ya aprendiste.",
+  assembly: "fitotoldo",
   widget: "greenhouse",
   widgetHint:
     "Deja correr el día y mira cómo están las plantas. Ajusta los tres límites y reinicia el día para probar de nuevo.",

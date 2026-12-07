@@ -318,3 +318,29 @@ def traffic_light():
     cyl((0, 0, top - 34.2), 2.6, 2.4, m["steel"], verts=24)
     cyl((0, 0, (top - 33) / 2 + 2), 1.7, top - 33 - 4, m["steel"], verts=24)
     lathe([(8.5, 0), (8.5, 1.4), (7.6, 2.2), (3.2, 2.8), (2.4, 5.5), (0, 5.5)], m["dark"], steps=40)
+
+
+@part("portapilas")
+def battery_holder():
+    """Portapilas de 4 pilas AA (6 V): caja abierta de 62 × 58 × 15 mm con las pilas puestas.
+
+    Los cables salen por el lado +Y: el rojo (+) en x = -6 y el negro (−) en x = +6, a 5 mm de alto.
+    """
+    m = M()
+    body = mat("portapilas", "#1b1d21", 0.55)
+    w, d, h = 62.0, 58.0, 15.0
+    shell = box((0, 0, h / 2), (w, d, h), body, bevel=1.2)
+    cut(shell, box((0, 0, h / 2 + 1.6), (w - 3.0, d - 3.0, h), body))
+    for k in range(1, 4):  # tabiques bajos entre pilas
+        box((-w / 2 + 1.5 + k * 14.75, 0, 3.0), (0.8, d - 3.2, 3.0), body)
+    jacket = (mat("pila-aa", "#2e6fd0", 0.35, 0.3), mat("pila-aa-2", "#d9a93a", 0.35, 0.3))
+    for k in range(4):
+        x = -w / 2 + 1.5 + 14.75 * (k + 0.5)
+        sign = 1 if k % 2 == 0 else -1
+        cyl((x, 0, 1.6 + 7.25), 7.25, 47.0, jacket[0], axis="y", verts=40, bevel=0.6)
+        cyl((x, sign * 12.0, 1.6 + 7.25), 7.3, 20.0, jacket[1], axis="y", verts=40)
+        cyl((x, sign * 24.3, 1.6 + 7.25), 2.6, 2.2, m["metal"], axis="y", verts=20, bevel=0.3)  # botón +
+        cyl((x, -sign * 23.9, 1.6 + 7.25), 6.6, 0.8, m["metal"], axis="y", verts=32)  # base −
+        cyl((x, -sign * 26.4, 1.6 + 7.25), 4.5, 3.0, m["steel"], axis="y", verts=8)  # resorte
+        text("AA", (x, -sign * 4, 1.6 + 14.45), 4.0, m["white"], rot=(0, 0, 90 * sign))
+    text("6V", (0, -d / 2 - 0.02, h * 0.5), 6.0, m["white"], rot=(90, 0, 0), depth=0.1)

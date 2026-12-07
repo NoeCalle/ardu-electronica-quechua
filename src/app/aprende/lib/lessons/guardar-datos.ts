@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "Un sensor mide lo que pasa ahora, pero no recuerda lo que pasó anoche. Si el Arduino anota cada medida, puedes saber a qué hora heló, cuánto calor hizo o cuándo conviene regar.",
+  assembly: "dht",
   widget: "logger",
   widgetHint:
     "Deja correr el día y mira el monitor serie. Luego cambia cada cuánto tiempo mide el programa.",

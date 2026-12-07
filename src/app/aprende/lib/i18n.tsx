@@ -69,6 +69,7 @@ const SKIP = new Set([
   "group",
   "base",
   "finished",
+  "final",
   "level",
   "theme",
   "lesson",

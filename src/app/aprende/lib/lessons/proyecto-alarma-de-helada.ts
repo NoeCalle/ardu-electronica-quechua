@@ -9,6 +9,7 @@ const lesson: Lesson = {
   ready: true,
   intro:
     "La helada llega de madrugada, cuando todos duermen, y quema los cultivos. Los abuelos la ven venir en el cielo limpio y en el aire quieto de la tarde. En este proyecto armas un ayudante que no duerme: un sensor mide el frío junto a las plantas y un zumbador te despierta antes de que la temperatura llegue a 0 °C.",
+  assembly: "helada",
   widget: "frost",
   widgetHint:
     "Deja correr la noche y mira cuándo suena la alarma y cuándo llega la helada. Cambia el cielo, el límite de aviso y el programa: la noche empieza de nuevo con cada cambio.",
