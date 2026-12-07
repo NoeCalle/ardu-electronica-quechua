@@ -245,7 +245,7 @@ export default function CourseHome() {
           </h2>
           <p>
             {t(
-              "Aquí se junta todo lo aprendido. Hay proyectos para jugar y proyectos pensados para la vida en la sierra: la chacra, los animales y el agua.",
+              "Aquí se junta todo lo aprendido. Hay proyectos para jugar y proyectos pensados para la vida en el campo: la chacra, los animales y el agua.",
             )}
           </p>
         </div>

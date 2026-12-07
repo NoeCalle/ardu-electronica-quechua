@@ -2290,7 +2290,7 @@ export const modules: Module[] = [
   {
     id: "proyectos-sierra",
     level: "avanzado",
-    title: "Proyectos de la sierra",
+    title: "Proyectos del campo",
     lessons: [
       proyectoFitotoldo,
       proyectoRiegoAutomatico,

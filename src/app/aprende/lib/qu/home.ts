@@ -18,8 +18,8 @@ const dict: Record<string, string> = {
   "Nivel {nombre}": "{nombre} nivel",
   "En preparación": "Ruwakuchkanraq",
   Proyectos: "Proyectokuna",
-  "Aquí se junta todo lo aprendido. Hay proyectos para jugar y proyectos pensados para la vida en la sierra: la chacra, los animales y el agua.":
-    "Kaypim llapa yachasqayki huñunakun. Pukllanapaq proyectokuna kan, sallqapi kawsaypaq proyectokunapas: chakrapaq, uywakunapaq, yakupaq.",
+  "Aquí se junta todo lo aprendido. Hay proyectos para jugar y proyectos pensados para la vida en el campo: la chacra, los animales y el agua.":
+    "Kaypim llapa yachasqayki huñunakun. Pukllanapaq proyectokuna kan, chakrapi kawsaypaq proyectokunapas: chakrapaq, uywakunapaq, yakupaq.",
   "Filtrar proyectos": "Proyectokunata akllay",
   "Qué necesitas y qué usarás": "Imakunatam munanki, imakunatam llamkachinki",
   "Lo que usarás del curso": "Yachaymanta llamkachinayki",
@@ -59,7 +59,7 @@ const dict: Record<string, string> = {
   "Electrónica lejos del enchufe": "Enchufemanta karupi electronica",
   "Guardar y enviar datos": "Willakuykunata waqaychay, kachay",
   "Que el Arduino lleve la cuenta": "Arduino yupachun",
-  "Vida en la sierra": "Sallqapi kawsay",
+  "Vida en el campo": "Chakrapi kawsay",
   "Para jugar": "Pukllanapaq",
   "Casa y escuela": "Wasi, yachay wasi",
   "Pila de papas": "Papa pila",
@@ -112,8 +112,8 @@ const dict: Record<string, string> = {
   "Un control que mide temperatura y humedad y enciende un ventilador o una luz para cuidar las plantas.":
     "Temperaturata humedadtapas tupuq control, yurakunata cuidananpaq ventiladorta utaq kanchayta hapichiq.",
   "Riego que no desperdicia": "Mana yakuta usuchiq parquy",
-  "En la sierra el agua vale oro: hay que regar solo cuando hace falta.":
-    "Sallqapiqa yakum quri hina chaniyuq: munakuptillanmi parquna.",
+  "En el campo el agua vale oro: hay que regar solo cuando hace falta.":
+    "Chakrapi yakum quri hina chaniyuq: munakuptillanmi parquna.",
   "Un sensor en la tierra enciende una pequeña bomba solo cuando el suelo está seco.":
     "Allpapi sensor uchuy bombata hapichin, allpa chaki kaptillan.",
   "Bebedero para cuyes y gallinas": "Quwikunapaq wallpakunapaq yaku upyana",
@@ -147,8 +147,8 @@ const dict: Record<string, string> = {
   "Un robot con dos motores que ve los obstáculos y gira antes de chocar.":
     "Iskay motorniyuq robot, harkaqkunata qawaspa manaraq takakuchkaspa muyuq.",
   "Lámpara solar para estudiar": "Yachakunapaq inti lampara",
-  "El sol de la sierra es fuerte: guarda su energía de día para leer de noche.":
-    "Sallqapa intinqa sinchim: punchaw kallpanta waqaychay, tuta ñawinchanaykipaq.",
+  "El sol del campo es fuerte: guarda su energía de día para leer de noche.":
+    "Chakrapa intinmi sinchi: punchaw kallpanta waqaychay, tuta ñawinchanaykipaq.",
   "Una lámpara que carga su batería con un panel solar y se enciende cuando oscurece.":
     "Inti panelwan baterianta huntachiq lampara, tutayaptin kanchariq.",
   "4 papas": "4 papa",
