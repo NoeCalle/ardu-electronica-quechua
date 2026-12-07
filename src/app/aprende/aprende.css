@@ -4378,3 +4378,81 @@ a.ap-lesson-card:hover {
   font-size: 0.85rem;
   opacity: 0.8;
 }
+
+/* Celular: si el título de la portada no cabe junto a «Entrar» y el interruptor de idioma
+   (pasa con «Electronicata yachakuy» en quechua), los botones bajan a su propia fila en vez
+   de montarse encima del título. */
+@media (max-width: 640px) {
+  .ap-home-top {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .ap-home-top .ap-brand {
+    min-width: auto;
+  }
+
+  .ap-home-tools {
+    margin-left: auto;
+  }
+
+  /* Espacio al final para que el sello de Netlify (abajo a la derecha) no tape lo último. */
+  .ap-home {
+    padding-bottom: 96px;
+  }
+}
+
+/* En celular y tableta, el instrumento queda pegado abajo de la pantalla mientras se ve el
+   simulador: así la lectura se ve al mismo tiempo que se mueven las puntas. */
+@media (max-width: 1099px) {
+  .ap-stage-sim {
+    overflow: clip;
+  }
+
+  .ap-stage-sim > .ap-instrument {
+    position: sticky;
+    bottom: calc(var(--ap-nav-height) + env(safe-area-inset-bottom) + 8px);
+    z-index: 6;
+    padding: 10px 12px;
+    box-shadow: 0 -4px 18px rgba(92, 72, 40, 0.18);
+  }
+
+  .ap-instrument .ap-instrument-inner {
+    gap: 8px;
+  }
+
+  .ap-instrument .ap-instrument-note:not(.is-warn) {
+    display: none;
+  }
+
+  .ap-dmm .ap-instrument-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .ap-dmm .ap-tip-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ap-dmm-body {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+
+  .ap-dmm-screen {
+    padding: 4px 10px;
+  }
+
+  .ap-dmm-digits {
+    font-size: 1.6rem;
+  }
+
+  .ap-scope-screen {
+    max-height: 140px;
+  }
+
+  .ap-scope-controls {
+    gap: 6px;
+  }
+}
