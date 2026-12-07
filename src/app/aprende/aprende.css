@@ -4352,6 +4352,29 @@ a.ap-lesson-card:hover {
   font-size: 0.85rem;
 }
 
+/* Celular: si el título de la portada no cabe junto a «Entrar» y el interruptor de idioma
+   (pasa con «Electronicata yachakuy» en quechua), los botones bajan a su propia fila en vez
+   de montarse encima del título. */
+@media (max-width: 640px) {
+  .ap-home-top {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .ap-home-top .ap-brand {
+    min-width: auto;
+  }
+
+  .ap-home-tools {
+    margin-left: auto;
+  }
+
+  /* Espacio al final para que el sello de Netlify (abajo a la derecha) no tape lo último. */
+  .ap-home {
+    padding-bottom: 96px;
+  }
+}
+
 /* En celular y tableta, el instrumento queda pegado abajo de la pantalla mientras se ve el
    simulador: así la lectura se ve al mismo tiempo que se mueven las puntas. */
 @media (max-width: 1099px) {
