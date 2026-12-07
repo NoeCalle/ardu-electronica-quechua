@@ -71,13 +71,13 @@ export default function CourseHome() {
 
       <section className="ap-hero">
         <div className="ap-hero-text">
-          <p className="ap-eyebrow">{t("Para niñas, niños y adolescentes")}</p>
+          <p className="ap-eyebrow">{t("Para escolares y jóvenes")}</p>
           <h1 className="ap-display">
             {t("Electrónica para armar, jugar y ayudar")}
           </h1>
           <p className="ap-lede">
             {t(
-              "Empieza sin saber nada y termina construyendo inventos que sirven: una maceta que avisa cuando tiene sed, una alarma de helada o un semáforo de verdad.",
+              "Empieza sin saber nada y termina construyendo proyectos que sirven: una maceta que avisa cuando tiene sed, una alarma de helada o un semáforo de verdad.",
             )}
           </p>
           <div className="ap-hero-actions">

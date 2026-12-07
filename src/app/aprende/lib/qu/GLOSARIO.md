@@ -61,6 +61,7 @@ hablante de quechua ayacuchano antes de publicarse.
 | ¡cuidado! / peligro | ¡paqtataq! / manchakuypaq |
 | lección / curso | yachana / yachay |
 | aprender / enseñar / entender | yachakuy / yachachiy / hamutay |
+| escolar, estudiante / joven | yachakuq / wayna sipas |
 | pregunta / respuesta | tapukuy / kutichiy |
 | correcto / incorrecto | allinmi / manam allinchu |
 | ejemplo / resumen / teoría | qawarichiy / pisillapi / yachay |
